@@ -28,4 +28,9 @@ Homestead.yaml
 Thumbs.db
 DEPLOY.md
 /autoissue/drafts/*
-!/autoissue/drafts/.gitkeepstatic-site/www/plugins/securimage-master/database/*.sq3
+!/autoissue/drafts/.gitkeep
+
+# 001 idle reviewer watermark — local memory only (must not push / trigger Stage CI)
+/autoagents/001-gh-reviewer/time-of-last-review.txt
+
+static-site/www/plugins/securimage-master/database/*.sq3

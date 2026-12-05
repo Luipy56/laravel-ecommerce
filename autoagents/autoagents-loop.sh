@@ -294,6 +294,35 @@ has_repo_uncommitted_changes() {
   ( cd "$REPO_ROOT" && { ! git diff --quiet 2>/dev/null || ! git diff --staged --quiet 2>/dev/null; } )
 }
 
+# Paths changed vs HEAD plus untracked (excluding ignored), one per line.
+changed_paths_vs_head() {
+  ( cd "$REPO_ROOT" && {
+    git diff --name-only HEAD 2>/dev/null || true
+    git ls-files --others --exclude-standard 2>/dev/null || true
+  } | sort -u )
+}
+
+# Idle-noise allowlist: 001 stamp / loop digest / accidental semver with no product work.
+is_idle_noise_path() {
+  case "$1" in
+    autoagents/001-gh-reviewer/time-of-last-review.txt) return 0 ;;
+    autoagents/var/loop/*) return 0 ;;
+    package.json|package-lock.json) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# True when every dirty path is idle noise (stamp and/or package.json bump alone).
+is_idle_noise_only_worktree() {
+  local f had=0
+  while IFS= read -r f; do
+    [[ -z "$f" ]] && continue
+    had=1
+    is_idle_noise_path "$f" || return 1
+  done < <(changed_paths_vs_head)
+  ((had == 1))
+}
+
 # True when the dirty tree is only 001 reviewer watermark / loop digest (no product work).
 is_watermark_only_worktree() {
   local f had=0
@@ -305,11 +334,27 @@ is_watermark_only_worktree() {
       autoagents/var/loop/*) ;;
       *) return 1 ;;
     esac
-  done < <( ( cd "$REPO_ROOT" && {
-    git diff --name-only HEAD 2>/dev/null || true
-    git ls-files --others --exclude-standard 2>/dev/null || true
-  } | sort -u ) )
+  done < <(changed_paths_vs_head)
   ((had == 1))
+}
+
+# Restore accidental package.json bumps from idle 001 runs. Leave stamp local (gitignored).
+# Returns 0 when the tree was idle-noise-only (after discard may be clean or stamp-only).
+discard_idle_001_noise() {
+  if ! is_idle_noise_only_worktree; then
+    return 1
+  fi
+  (
+    cd "$REPO_ROOT" || exit 1
+    if ! git diff --quiet -- package.json package-lock.json 2>/dev/null \
+      || ! git diff --staged --quiet -- package.json package-lock.json 2>/dev/null; then
+      git restore --staged --worktree -- package.json package-lock.json 2>/dev/null \
+        || git checkout -- package.json package-lock.json 2>/dev/null \
+        || true
+      echo "----- discarded idle package.json bump (001 noise; no product work)"
+    fi
+  )
+  return 0
 }
 
 run_agent() {
@@ -421,7 +466,7 @@ step_log_reviewer() {
     local msg
     msg="Run 001: Read the preflight digest first: autoagents/var/loop/001-latest-context.txt
 (absolute: ${ctx})
-Then follow 001-gh-reviewer.md — (A) GitHub → up to 3 × FEAT-<N>-*.md (issue_checker may have already created some). (B) Laravel logs / Docker → NEW-*.md only for real standing incidents. gh comment/label for any FEAT you create manually. Task conventions: autoagents/TASKS-README.md. Do your job."
+Then follow 001-gh-reviewer.md — (A) GitHub → up to 3 × FEAT-<N>-*.md (issue_checker may have already created some). (B) Laravel logs / Docker → NEW-*.md only for real standing incidents. gh comment/label for any FEAT you create manually. Task conventions: autoagents/TASKS-README.md. Hard ban: no git commit/push, no npm version, no package.json/CHANGELOG edits; stamp file is gitignored local memory. Do your job."
     run_agent "log reviewer (001)" \
       "true" \
       "001-gh-reviewer.md" \
@@ -432,6 +477,8 @@ Then follow 001-gh-reviewer.md — (A) GitHub → up to 3 × FEAT-<N>-*.md (issu
   else
     echo "----- log reviewer (001) (skip: nothing for 001)"
   fi
+  # Safety net: 001 cursor-agent must not leave version bumps or pushable stamp noise.
+  discard_idle_001_noise || true
 }
 
 step_feat() {
@@ -500,21 +547,23 @@ step_closing_review() {
 }
 
 step_committer() {
+  discard_idle_001_noise || true
   if ! has_repo_uncommitted_changes; then
     echo "----- committer (skip: no uncommitted changes)"
     return 0
   fi
-  if is_watermark_only_worktree; then
-    echo "----- committer (skip: 001 watermark only — local memory, no commit/push)"
+  if is_watermark_only_worktree || is_idle_noise_only_worktree; then
+    echo "----- committer (skip: 001 idle noise / watermark — local memory, no commit/push)"
     return 0
   fi
   if ! sync_repo; then return 0; fi
+  discard_idle_001_noise || true
   if ! has_repo_uncommitted_changes; then
     echo "----- committer (skip after sync: clean tree)"
     return 0
   fi
-  if is_watermark_only_worktree; then
-    echo "----- committer (skip after sync: 001 watermark only — local memory, no commit/push)"
+  if is_watermark_only_worktree || is_idle_noise_only_worktree; then
+    echo "----- committer (skip after sync: 001 idle noise / watermark — local memory, no commit/push)"
     return 0
   fi
   echo "-----> committer <----"
@@ -526,7 +575,7 @@ step_committer() {
   run_agent "committer" \
     "has_repo_uncommitted_changes" \
     "040-committer.md" \
-    "Check uncommitted changes on ${GIT_BRANCH}. Update CHANGELOG.md and root package.json per .cursor/rules/commit-changelog-version.mdc; commit and push origin ${GIT_BRANCH}. Merge to master only per .cursor/rules/git-agent-branch-workflow.mdc. Do your job."
+    "Check uncommitted changes on ${GIT_BRANCH}. If the only diffs are 001 stamp and/or package.json with no product/CHANGELOG/task work: restore package.json and stop (no commit). Otherwise update CHANGELOG.md and root package.json per .cursor/rules/commit-changelog-version.mdc; commit and push origin ${GIT_BRANCH}. Merge to master only per .cursor/rules/git-agent-branch-workflow.mdc. Do your job."
 }
 
 run_full_cycle() {
@@ -581,7 +630,7 @@ Environment:
   AGENT_COMMITTER_USE_CURSOR Set 1 to prefer full committer (default: 1 in .env.example)
   AGENT_GIT_AUTHOR_NAME      Commit author name (default: Luipy56)
   AGENT_GIT_AUTHOR_EMAIL     Commit author email (default: yoelberjaga@gmail.com)
-  001 watermarks in time-of-last-review.txt stay local; committer skips commit/push for those-only diffs
+  001 watermarks in time-of-last-review.txt stay local (gitignored); idle package.json bumps are discarded; no stamp-only push
   GH_TOKEN                   GitHub API token (or autoagents/.env)
 
 See docs/agent-loop.md

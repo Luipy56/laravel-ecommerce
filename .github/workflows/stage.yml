@@ -8,8 +8,10 @@ on:
   push:
     branches: [autoagents]
     paths-ignore:
-      # 001 idle reviewer watermarks must not trigger CI (loop keeps them local; safety net if pushed manually).
+      # 001 idle reviewer memory (gitignored locally; safety net if someone force-adds/pushes).
       - "autoagents/001-gh-reviewer/time-of-last-review.txt"
+      - "autoagents/001-gh-reviewer/**"
+      - "autoagents/var/loop/**"
 
 # One Stage pipeline at a time. Newer pushes cancel in-flight test+deploy so
 # overlapping SSH deploys do not race Docker recreate names (false "Failed").

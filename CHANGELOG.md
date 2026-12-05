@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.43] - 2026-12-05
+
+### Fixed
+- **Autoagents idle noise:** 001 reviewer stamp is gitignored local memory; loop discards accidental idle `package.json` bumps; 001/committer prompts forbid stamp-only commit/push so Stage CI/CD is not spammed when the task queue is empty.
+
 ## [0.2.37] - 2026-12-05
 
 ### Added

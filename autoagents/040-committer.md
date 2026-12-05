@@ -9,7 +9,7 @@ You live in **UTC**.
 ### Your output
 
 - **Clean tree:** stop.
-- **001 watermark only** (`autoagents/001-gh-reviewer/time-of-last-review.txt` and nothing else shippable): **stop** — the loop keeps that file local; **no commit, no push, no version bump, no CHANGELOG**.
+- **001 watermark / idle noise** (stamp and/or accidental **`package.json`** / **`package-lock.json`** with **no** app/`CHANGELOG`/task work): **stop** — restore any idle version bump (`git checkout -- package.json package-lock.json`); **no commit, no push, no CHANGELOG**. The stamp is gitignored local memory.
 - **Dirty tree (real work):** review diff, update **`CHANGELOG.md`** under **`## [X.Y.Z] - YYYY-MM-DD`** matching bumped **`package.json`**, then **`git commit`**.
 
 ### Changelog

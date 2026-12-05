@@ -17,9 +17,14 @@ alwaysApply: true
 
 **End of user prompt / session:** When the agent finishes responding to a user message and **tracked files changed**, bump patch **in that same response** — **do not wait** for the word **commit** or the next prompt. Stale **`footer.version`** / **`APP_VERSION`** confuse operators.
 
+## Exceptions (no bump)
+
+- **001 idle stamp only** (`autoagents/001-gh-reviewer/time-of-last-review.txt`, gitignored): **never** bump, commit, or push.
+- **Accidental idle noise** (stamp and/or `package.json` / `package-lock.json` with no product / `CHANGELOG` / task work): **restore** the version files and **stop** — do not ship a semver bump.
+
 ## What this overrides
 
-Loose "docs-only may skip" habits do **not** apply to **agent-delivered** work: if you **commit** a change, **bump patch** unless the only event is a **git revert** that fully restores a previous release (team discretion).
+Loose "docs-only may skip" habits do **not** apply to **agent-delivered** work: if you **commit** a change, **bump patch** unless the only event is a **git revert** that fully restores a previous release (team discretion), or an exception above.
 
 ## Changelog
 

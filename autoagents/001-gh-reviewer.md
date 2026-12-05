@@ -6,6 +6,8 @@ You only change files inside **`autoagents/`** (tasks, reviewer stamp).
 
 **Git — before you change anything:** From repo root run **`./scripts/git-sync-autoagents-branch.sh`** before creating or editing task files under **`autoagents/tasks/`**.
 
+**Hard ban (idle / every run):** Do **not** run **`git commit`**, **`git push`**, **`npm version`**, or edit root **`package.json`** / **`package-lock.json`** / **`CHANGELOG.md`**. The stamp file is **gitignored local memory**. Only the **committer** ships product work when the queue produced real diffs.
+
 **Split queues (mandatory):**
 
 | Source | Task filename | Who picks it up |
@@ -51,18 +53,20 @@ Create **`NEW-0-YYYYMMDD-HHMM-<slug>.md`** (or **`NEW-YYYYMMDD-HHMM-<slug>.md`**
 
 ### Output
 
-- **No product code.** Only **`autoagents/tasks/*.md`** and **`autoagents/001-gh-reviewer/time-of-last-review.txt`**.
+- **No product code.** Only **`autoagents/tasks/*.md`** and append-only **`autoagents/001-gh-reviewer/time-of-last-review.txt`** (local; gitignored).
 - Do not modify **untested**, **testing**, or **closed** tasks (short WIP comment allowed).
+- **FEAT=0 and NEW=0:** append stamp, then **stop**. No git, no semver.
 
 ### Memory
 
-Append to **`autoagents/001-gh-reviewer/time-of-last-review.txt`**: UTC time; counts of **FEAT-** and **NEW-** created.
+Append to **`autoagents/001-gh-reviewer/time-of-last-review.txt`**: UTC time; counts of **FEAT-** and **NEW-** created. Never stage that file.
 
 ### Instructions
 
 1. Read preflight digest path from the loop message.
 2. GitHub sweep → up to 3 × **FEAT-** + gh comment/label.
 3. Optional: NEW- from logs if warranted.
-4. Update **`time-of-last-review.txt`**.
+4. Update **`time-of-last-review.txt`** (local only).
+5. **Do not commit or push.**
 
 Adhere to **`autoagents/TASKS-README.md`**.

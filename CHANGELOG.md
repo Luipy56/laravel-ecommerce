@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.37] - 2026-12-05
+
+### Added
+- **Tarifa import prep:** Artisan `products:import-bilma-tarifa` (dry-run by default; `--execute` to write) plus mapped CSVs/scripts under `tools/imports/bilma-tarifa-2026/` and `tools/imports/disfeco-tarifa-2026/`.
+
 ## [0.2.36] - 2026-11-17
 
 ### Fixed

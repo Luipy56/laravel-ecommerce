@@ -1,0 +1,352 @@
+excel_row,code,name,description,locale,category_code,price,price_ex_vat,brand,is_installed,stock,is_active,source
+3,346,Acc. Arandela Especial 118 mm. Tipo 1: 38 mm. int.,BILMA Acc. Arandela Especial 118 mm. Tipo 1: 38 mm. int.,ca,accesorios,15.98,13.21,BILMA,0,0,1,bilma-tarifa-2026-01-08
+4,3151,Acc. Arandela Especial 118 mm. Tipo 2: 40 mm. int.,BILMA Acc. Arandela Especial 118 mm. Tipo 2: 40 mm. int.,ca,accesorios,15.98,13.21,BILMA,0,0,1,bilma-tarifa-2026-01-08
+5,2055,Acc. B-10 Cremallera,BILMA Acc. B-10 Cremallera,ca,accesorios,27.39,22.64,BILMA,0,0,1,bilma-tarifa-2026-01-08
+6,914,Acc. B-28 Soporte Hierro,BILMA Acc. B-28 Soporte Hierro,ca,accesorios,46.34,38.30,BILMA,0,0,1,bilma-tarifa-2026-01-08
+7,731,Acc. Broca Diamante 53 mm. Largo útil 100 mm Z=8,BILMA Acc. Broca Diamante 53 mm. Largo útil 100 mm Z=8,ca,accesorios,248.21,205.13,BILMA,0,0,1,bilma-tarifa-2026-01-08
+8,362,Acc. Broca Diamante Completa 53 mm con arrastre NORMAL,BILMA Acc. Broca Diamante Completa 53 mm con arrastre NORMAL,ca,accesorios,272.76,225.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+9,3517,Acc. Broca Eje de Arrastre COMPLETO NORMAL,BILMA Acc. Broca Eje de Arrastre COMPLETO NORMAL,ca,accesorios,24.55,20.29,BILMA,0,0,1,bilma-tarifa-2026-01-08
+10,2549,"Acc. Broca Eje de Arrastre COMPLETO SDS PLUS/ROSCA 1/2"" + guia centradora","BILMA Acc. Broca Eje de Arrastre COMPLETO SDS PLUS/ROSCA 1/2"" + guia centradora longitud total 175 mm",ca,accesorios,70.18,58.00,BILMA,0,0,1,bilma-tarifa-2026-01-08
+11,6431,Acc. Grueso B-01 1 mm. Alum. 45x65,BILMA Acc. Grueso B-01 1 mm. Alum. 45x65,ca,accesorios,2.87,2.37,BILMA,0,0,1,bilma-tarifa-2026-01-08
+12,6433,Acc. Grueso B-01 2 mm. Alum. 45x65,BILMA Acc. Grueso B-01 2 mm. Alum. 45x65,ca,accesorios,3.13,2.59,BILMA,0,0,1,bilma-tarifa-2026-01-08
+13,3514,Acc. Grueso B-01 DISEC 1 mm. Alum. 98*45,BILMA Acc. Grueso B-01 DISEC 1 mm. Alum. 98*45,ca,accesorios,2.87,2.37,BILMA,0,0,1,bilma-tarifa-2026-01-08
+14,3515,Acc. Grueso B-01 DISEC 2 mm. Alum. 98*45,BILMA Acc. Grueso B-01 DISEC 2 mm. Alum. 98*45,ca,accesorios,3.13,2.59,BILMA,0,0,1,bilma-tarifa-2026-01-08
+15,6420,Acc. Grueso B-01 KESO 1 mm. Alum. 40x68,BILMA Acc. Grueso B-01 KESO 1 mm. Alum. 40x68,ca,accesorios,2.87,2.37,BILMA,0,0,1,bilma-tarifa-2026-01-08
+16,6422,Acc. Grueso B-01 KESO 2 mm. Alum. 40x68,BILMA Acc. Grueso B-01 KESO 2 mm. Alum. 40x68,ca,accesorios,3.13,2.59,BILMA,0,0,1,bilma-tarifa-2026-01-08
+17,3340,Acc. HSP Asa Inox.,BILMA Acc. HSP Asa Inox.,ca,accesorios,24.20,20.00,BILMA,0,0,1,bilma-tarifa-2026-01-08
+18,4226,Acc. KIT Pieza Especial (Ref. BT-16) 40x68 - KESO,BILMA Acc. KIT Pieza Especial (Ref. BT-16) 40x68 - KESO,ca,kits,23.72,19.60,BILMA,0,0,1,bilma-tarifa-2026-01-08
+19,6200,Acc. KIT Pieza Especial (Ref. BT-16) 45x65,BILMA Acc. KIT Pieza Especial (Ref. BT-16) 45x65,ca,kits,24.50,20.25,BILMA,0,0,1,bilma-tarifa-2026-01-08
+20,4142,Acc. KIT Pieza Especial (Ref. BT-16) 45x98 - DISEC,BILMA Acc. KIT Pieza Especial (Ref. BT-16) 45x98 - DISEC,ca,kits,27.35,22.60,BILMA,0,0,1,bilma-tarifa-2026-01-08
+21,6676,Acc. KIT Pieza Especial (Ref. BT-24) 45x65,BILMA Acc. KIT Pieza Especial (Ref. BT-24) 45x65,ca,kits,24.50,20.25,BILMA,0,0,1,bilma-tarifa-2026-01-08
+22,2735,Acc. Pieza Especial (Ref. BT-35),BILMA Acc. Pieza Especial (Ref. BT-35),ca,accesorios,21.27,17.58,BILMA,0,0,1,bilma-tarifa-2026-01-08
+23,706,Acc. Pieza Especial (Ref. SR) --KT ( Soporte persiana + U desmontable ),BILMA Acc. Pieza Especial (Ref. SR) --KT ( Soporte persiana + U desmontable ),ca,accesorios,152.46,126.00,BILMA,0,0,1,bilma-tarifa-2026-01-08
+24,3748,Acc. Pieza Especial Inox. (Ref. CD-01) Sólo U Desmontable (Ref. SR),BILMA Acc. Pieza Especial Inox. (Ref. CD-01) Sólo U Desmontable (Ref. SR),ca,accesorios,68.16,56.33,BILMA,0,0,1,bilma-tarifa-2026-01-08
+25,292,Acc. Pieza Precinto T-1 (Por Dentro),BILMA Acc. Pieza Precinto T-1 (Por Dentro),ca,accesorios,30.26,25.01,BILMA,0,0,1,bilma-tarifa-2026-01-08
+26,467,Acc. Pieza Precinto T-2 (Por Dentro),BILMA Acc. Pieza Precinto T-2 (Por Dentro),ca,accesorios,30.26,25.01,BILMA,0,0,1,bilma-tarifa-2026-01-08
+27,371,Acc. Tornillo Cabeza de Rotura M10x17 mm.,BILMA Acc. Tornillo Cabeza de Rotura M10x17 mm.,ca,accesorios,2.18,1.80,BILMA,0,0,1,bilma-tarifa-2026-01-08
+28,203,Acc. Tornillo Cabeza de Rotura M10x25 mm.,BILMA Acc. Tornillo Cabeza de Rotura M10x25 mm.,ca,accesorios,2.18,1.80,BILMA,0,0,1,bilma-tarifa-2026-01-08
+29,2738,Acc. Tornillo Cabeza de Rotura M10x30 mm.,BILMA Acc. Tornillo Cabeza de Rotura M10x30 mm.,ca,accesorios,2.18,1.80,BILMA,0,0,1,bilma-tarifa-2026-01-08
+30,487,Base 01-04-28-44-46-47-48-50,BILMA Base 01-04-28-44-46-47-48-50,ca,bases,41.89,34.62,BILMA,0,0,1,bilma-tarifa-2026-01-08
+31,998,Base 01-04-28-44-46-47-48-50 Instalado,BILMA Base 01-04-28-44-46-47-48-50 Instalado,ca,bases,150.79,124.62,BILMA,1,0,1,bilma-tarifa-2026-01-08
+32,169,Base 05-06-11,BILMA Base 05-06-11,ca,bases,61.81,51.08,BILMA,0,0,1,bilma-tarifa-2026-01-08
+33,988,Base 05-06-11 Instalado,BILMA Base 05-06-11 Instalado,ca,bases,170.71,141.08,BILMA,1,0,1,bilma-tarifa-2026-01-08
+34,875,Base 10,BILMA Base 10,ca,bases,41.89,34.62,BILMA,0,0,1,bilma-tarifa-2026-01-08
+35,646,Base 10 Instalado,BILMA Base 10 Instalado,ca,bases,150.79,124.62,BILMA,1,0,1,bilma-tarifa-2026-01-08
+36,736,Base 12-13-20-39,BILMA Base 12-13-20-39,ca,bases,55.55,45.91,BILMA,0,0,1,bilma-tarifa-2026-01-08
+37,307,Base 12-13-20-39 Instalado,BILMA Base 12-13-20-39 Instalado,ca,bases,164.45,135.91,BILMA,1,0,1,bilma-tarifa-2026-01-08
+38,870,Base 16,BILMA Base 16,ca,bases,71.55,59.13,BILMA,0,0,1,bilma-tarifa-2026-01-08
+39,214,Base 16 Instalado,BILMA Base 16 Instalado,ca,bases,180.45,149.13,BILMA,1,0,1,bilma-tarifa-2026-01-08
+40,360,Base 29-31-32-33-49,BILMA Base 29-31-32-33-49,ca,bases,41.89,34.62,BILMA,0,0,1,bilma-tarifa-2026-01-08
+41,101,Base 29-31-32-33-49 Instalado,BILMA Base 29-31-32-33-49 Instalado,ca,bases,150.79,124.62,BILMA,1,0,1,bilma-tarifa-2026-01-08
+42,1003,Base 35-B,BILMA Base 35-B,ca,bases,16.46,13.60,BILMA,0,0,1,bilma-tarifa-2026-01-08
+43,1002,Base 35-C,BILMA Base 35-C,ca,bases,23.29,19.25,BILMA,0,0,1,bilma-tarifa-2026-01-08
+44,879,Base 36-37-38-45-C06,BILMA Base 36-37-38-45-C06,ca,bases,46.22,38.20,BILMA,0,0,1,bilma-tarifa-2026-01-08
+45,61,Base 36-37-38-45-C06 Instalado,BILMA Base 36-37-38-45-C06 Instalado,ca,bases,155.12,128.20,BILMA,1,0,1,bilma-tarifa-2026-01-08
+46,3697,Base 41-43,BILMA Base 41-43,ca,bases,88.95,73.51,BILMA,0,0,1,bilma-tarifa-2026-01-08
+47,3690,Base 41-43 Instalado,BILMA Base 41-43 Instalado,ca,bases,197.85,163.51,BILMA,1,0,1,bilma-tarifa-2026-01-08
+48,366,Base Especial 01-04-28-44-46-47-48-50,BILMA Base Especial 01-04-28-44-46-47-48-50,ca,bases,67.94,56.15,BILMA,0,0,1,bilma-tarifa-2026-01-08
+49,3125,Base Especial 01-04-28-44-46-47-48-50 Instalado,BILMA Base Especial 01-04-28-44-46-47-48-50 Instalado,ca,bases,176.84,146.15,BILMA,1,0,1,bilma-tarifa-2026-01-08
+50,3124,Base Especial 36-37-38-45,BILMA Base Especial 36-37-38-45,ca,bases,68.67,56.75,BILMA,0,0,1,bilma-tarifa-2026-01-08
+51,3116,Base Especial 36-37-38-45 Instalado,BILMA Base Especial 36-37-38-45 Instalado,ca,bases,177.57,146.75,BILMA,1,0,1,bilma-tarifa-2026-01-08
+52,3695,Base Inox 01-04-28-44-46-47-48-50,BILMA Base Inox 01-04-28-44-46-47-48-50,ca,bases,78.11,64.55,BILMA,0,0,1,bilma-tarifa-2026-01-08
+53,3746,Base Inox 01-04-28-44-46-47-48-50 Instalado,BILMA Base Inox 01-04-28-44-46-47-48-50 Instalado,ca,bases,187.01,154.55,BILMA,1,0,1,bilma-tarifa-2026-01-08
+54,6045,Cabezal B-01 DISEC (2k) de serie - sa:16,BILMA Cabezal B-01 DISEC (2k) de serie - sa:16,ca,cabezales,292.83,242.01,BILMA,0,0,1,bilma-tarifa-2026-01-08
+55,3224,Cabezal B-01 DISEC (2k) de serie - sa:16 Instalado,BILMA Cabezal B-01 DISEC (2k) de serie - sa:16 Instalado,ca,cabezales,353.33,292.01,BILMA,1,0,1,bilma-tarifa-2026-01-08
+56,1932,Cabezal B-01 KABA MATRIX de serie (2k) - sa:16,BILMA Cabezal B-01 KABA MATRIX de serie (2k) - sa:16,ca,cabezales,219.47,181.38,BILMA,0,0,1,bilma-tarifa-2026-01-08
+57,2430,Cabezal B-01 KABA MATRIX de serie (2k) - sa:16 Instalado,BILMA Cabezal B-01 KABA MATRIX de serie (2k) - sa:16 Instalado,ca,cabezales,279.97,231.38,BILMA,1,0,1,bilma-tarifa-2026-01-08
+58,2357,Cabezal B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 0 Llaves,BILMA Cabezal B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 0 Llaves,ca,cabezales,244.88,202.38,BILMA,0,0,1,bilma-tarifa-2026-01-08
+59,6644,Cabezal B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 3 Llaves,BILMA Cabezal B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 3 Llaves combi extralargas,ca,cabezales,268.82,222.16,BILMA,0,0,1,bilma-tarifa-2026-01-08
+60,2573,Cabezal B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 0,BILMA Cabezal B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 0 Llaves,ca,cabezales,305.38,252.38,BILMA,1,0,1,bilma-tarifa-2026-01-08
+61,6643,Cabezal B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 3,BILMA Cabezal B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 3 Llaves combi extralargas,ca,cabezales,329.32,272.16,BILMA,1,0,1,bilma-tarifa-2026-01-08
+62,4088,Cabezal B-01 KESO Sin Inserto - sa:16 + Juego 3 piezas,BILMA Cabezal B-01 KESO Sin Inserto - sa:16 + Juego 3 piezas,ca,cabezales,189.15,156.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+63,2233,Cabezal B-01 KESO Sin Inserto - sa:16 Instalado + Juego 3 piezas,BILMA Cabezal B-01 KESO Sin Inserto - sa:16 Instalado + Juego 3 piezas,ca,cabezales,249.65,206.32,BILMA,1,0,1,bilma-tarifa-2026-01-08
+64,2112,Cabezal B-01 KESO/MATRIX Sin Inserto Sin piezas - sa:16,BILMA Cabezal B-01 KESO/MATRIX Sin Inserto Sin piezas - sa:16,ca,cabezales,150.33,124.24,BILMA,0,0,1,bilma-tarifa-2026-01-08
+65,525,Cabezal B-01 PROTECT - sa:16,BILMA Cabezal B-01 PROTECT - sa:16,ca,cabezales,174.68,144.36,BILMA,0,0,1,bilma-tarifa-2026-01-08
+66,579,Cabezal B-01 PROTECT - sa:16 Instalado,BILMA Cabezal B-01 PROTECT - sa:16 Instalado,ca,cabezales,235.18,194.36,BILMA,1,0,1,bilma-tarifa-2026-01-08
+67,652,Cabezal B-01 PUNTOS de serie - sa:16,BILMA Cabezal B-01 PUNTOS de serie - sa:16,ca,cabezales,174.89,144.54,BILMA,0,0,1,bilma-tarifa-2026-01-08
+68,1590,Cabezal B-01 PUNTOS de serie - sa:16 Instalado,BILMA Cabezal B-01 PUNTOS de serie - sa:16 Instalado,ca,cabezales,235.39,194.54,BILMA,1,0,1,bilma-tarifa-2026-01-08
+69,155,Cabezal B-01 TUBULAR de serie - sa:16,BILMA Cabezal B-01 TUBULAR de serie - sa:16,ca,cabezales,165.43,136.72,BILMA,0,0,1,bilma-tarifa-2026-01-08
+70,1000,Cabezal B-01 TUBULAR de serie - sa:16 Instalado,BILMA Cabezal B-01 TUBULAR de serie - sa:16 Instalado,ca,cabezales,225.93,186.72,BILMA,1,0,1,bilma-tarifa-2026-01-08
+71,622,Cabezal B-04 PUNTOS de serie - sa:31,BILMA Cabezal B-04 PUNTOS de serie - sa:31,ca,cabezales,108.98,90.07,BILMA,0,0,1,bilma-tarifa-2026-01-08
+72,1012,Cabezal B-04 PUNTOS de serie - sa:31 Instalado,BILMA Cabezal B-04 PUNTOS de serie - sa:31 Instalado,ca,cabezales,169.48,140.07,BILMA,1,0,1,bilma-tarifa-2026-01-08
+73,166,Cabezal B-04 TUBULAR de serie - sa:31,BILMA Cabezal B-04 TUBULAR de serie - sa:31,ca,cabezales,98.41,81.33,BILMA,0,0,1,bilma-tarifa-2026-01-08
+74,1016,Cabezal B-04 TUBULAR de serie - sa:31 Instalado,BILMA Cabezal B-04 TUBULAR de serie - sa:31 Instalado,ca,cabezales,158.91,131.33,BILMA,1,0,1,bilma-tarifa-2026-01-08
+75,162,Cabezal B-04+ PUNTOS de serie - sa:31,BILMA Cabezal B-04+ PUNTOS de serie - sa:31,ca,cabezales,115.47,95.43,BILMA,0,0,1,bilma-tarifa-2026-01-08
+76,1014,Cabezal B-04+ PUNTOS de serie - sa:31 Instalado,BILMA Cabezal B-04+ PUNTOS de serie - sa:31 Instalado,ca,cabezales,175.97,145.43,BILMA,1,0,1,bilma-tarifa-2026-01-08
+77,856,Cabezal B-04+ TUBULAR de serie - sa:31,BILMA Cabezal B-04+ TUBULAR de serie - sa:31,ca,cabezales,104.79,86.60,BILMA,0,0,1,bilma-tarifa-2026-01-08
+78,1019,Cabezal B-04+ TUBULAR de serie - sa:31 Instalado,BILMA Cabezal B-04+ TUBULAR de serie - sa:31 Instalado,ca,cabezales,165.29,136.60,BILMA,1,0,1,bilma-tarifa-2026-01-08
+79,220,Cabezal B-06 PUNTOS de serie - sa:27,BILMA Cabezal B-06 PUNTOS de serie - sa:27,ca,cabezales,153.73,127.05,BILMA,0,0,1,bilma-tarifa-2026-01-08
+80,282,Cabezal B-06 PUNTOS de serie - sa:27 Instalado,BILMA Cabezal B-06 PUNTOS de serie - sa:27 Instalado,ca,cabezales,214.23,177.05,BILMA,1,0,1,bilma-tarifa-2026-01-08
+81,181,Cabezal B-06 TUBULAR de serie - sa:27,BILMA Cabezal B-06 TUBULAR de serie - sa:27,ca,cabezales,142.40,117.69,BILMA,0,0,1,bilma-tarifa-2026-01-08
+82,300,Cabezal B-06 TUBULAR de serie - sa:27 Instalado,BILMA Cabezal B-06 TUBULAR de serie - sa:27 Instalado,ca,cabezales,202.90,167.69,BILMA,1,0,1,bilma-tarifa-2026-01-08
+83,1628,Cabezal B-10 PUNTOS de serie - sa:20,BILMA Cabezal B-10 PUNTOS de serie - sa:20,ca,cabezales,141.13,116.64,BILMA,0,0,1,bilma-tarifa-2026-01-08
+84,1629,Cabezal B-10 PUNTOS de serie - sa:20 Instalado,BILMA Cabezal B-10 PUNTOS de serie - sa:20 Instalado,ca,cabezales,201.63,166.64,BILMA,1,0,1,bilma-tarifa-2026-01-08
+85,289,Cabezal B-10 TUBULAR de serie - sa:20,BILMA Cabezal B-10 TUBULAR de serie - sa:20,ca,cabezales,132.33,109.36,BILMA,0,0,1,bilma-tarifa-2026-01-08
+86,980,Cabezal B-10 TUBULAR de serie - sa:20 Instalado,BILMA Cabezal B-10 TUBULAR de serie - sa:20 Instalado,ca,cabezales,192.83,159.36,BILMA,1,0,1,bilma-tarifa-2026-01-08
+87,217,Cabezal B-11 TUBULAR de serie - sa:27,BILMA Cabezal B-11 TUBULAR de serie - sa:27,ca,cabezales,162.53,134.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+88,973,Cabezal B-11 TUBULAR de serie - sa:27 Instalado,BILMA Cabezal B-11 TUBULAR de serie - sa:27 Instalado,ca,cabezales,223.03,184.32,BILMA,1,0,1,bilma-tarifa-2026-01-08
+89,3485,Cabezal B-12 PUNTOS de serie - sa:16,BILMA Cabezal B-12 PUNTOS de serie - sa:16,ca,cabezales,115.01,95.05,BILMA,0,0,1,bilma-tarifa-2026-01-08
+90,3486,Cabezal B-12 PUNTOS de serie - sa:16 Instalado,BILMA Cabezal B-12 PUNTOS de serie - sa:16 Instalado,ca,cabezales,175.51,145.05,BILMA,1,0,1,bilma-tarifa-2026-01-08
+91,222,Cabezal B-12 TUBULAR de serie - sa:16,BILMA Cabezal B-12 TUBULAR de serie - sa:16,ca,cabezales,106.21,87.78,BILMA,0,0,1,bilma-tarifa-2026-01-08
+92,976,Cabezal B-12 TUBULAR de serie - sa:16 Instalado,BILMA Cabezal B-12 TUBULAR de serie - sa:16 Instalado,ca,cabezales,166.71,137.78,BILMA,1,0,1,bilma-tarifa-2026-01-08
+93,2428,Cabezal B-16 PUNTOS de serie - sa:25,BILMA Cabezal B-16 PUNTOS de serie - sa:25,ca,cabezales,154.77,127.91,BILMA,0,0,1,bilma-tarifa-2026-01-08
+94,3302,Cabezal B-16 PUNTOS de serie - sa:25 Instalado,BILMA Cabezal B-16 PUNTOS de serie - sa:25 Instalado,ca,cabezales,215.27,177.91,BILMA,1,0,1,bilma-tarifa-2026-01-08
+95,737,Cabezal B-16 TUBULAR de serie - sa:25,BILMA Cabezal B-16 TUBULAR de serie - sa:25,ca,cabezales,139.78,115.52,BILMA,0,0,1,bilma-tarifa-2026-01-08
+96,204,Cabezal B-16 TUBULAR de serie - sa:25 Instalado,BILMA Cabezal B-16 TUBULAR de serie - sa:25 Instalado,ca,cabezales,200.28,165.52,BILMA,1,0,1,bilma-tarifa-2026-01-08
+97,586,Cabezal B-20 TUBULAR de serie - sa:30,BILMA Cabezal B-20 TUBULAR de serie - sa:30,ca,cabezales,106.21,87.78,BILMA,0,0,1,bilma-tarifa-2026-01-08
+98,219,Cabezal B-20 TUBULAR de serie - sa:30 Instalado,BILMA Cabezal B-20 TUBULAR de serie - sa:30 Instalado,ca,cabezales,166.71,137.78,BILMA,1,0,1,bilma-tarifa-2026-01-08
+99,3481,Cabezal B-28 PUNTOS de serie - sa:24,BILMA Cabezal B-28 PUNTOS de serie - sa:24,ca,cabezales,88.41,73.07,BILMA,0,0,1,bilma-tarifa-2026-01-08
+100,591,Cabezal B-28 TUBULAR de serie - sa:24,BILMA Cabezal B-28 TUBULAR de serie - sa:24,ca,cabezales,84.25,69.63,BILMA,0,0,1,bilma-tarifa-2026-01-08
+101,707,Cabezal B-29 TUBULAR de serie - sa:36,BILMA Cabezal B-29 TUBULAR de serie - sa:36,ca,cabezales,217.82,180.02,BILMA,0,0,1,bilma-tarifa-2026-01-08
+102,801,Cabezal B-29 TUBULAR de serie - sa:36 Instalado,BILMA Cabezal B-29 TUBULAR de serie - sa:36 Instalado,ca,cabezales,278.32,230.02,BILMA,1,0,1,bilma-tarifa-2026-01-08
+103,620,Cabezal B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20,BILMA Cabezal B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20,ca,cabezales,169.51,140.09,BILMA,0,0,1,bilma-tarifa-2026-01-08
+104,245,Cabezal B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 Instalado,BILMA Cabezal B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 Instalado,ca,cabezales,230.01,190.09,BILMA,1,0,1,bilma-tarifa-2026-01-08
+105,3497,Cabezal B-33 PUNTOS de serie - sa:26,BILMA Cabezal B-33 PUNTOS de serie - sa:26,ca,cabezales,189.64,156.73,BILMA,0,0,1,bilma-tarifa-2026-01-08
+106,3496,Cabezal B-33 PUNTOS de serie - sa:26 Instalado,BILMA Cabezal B-33 PUNTOS de serie - sa:26 Instalado,ca,cabezales,250.14,206.73,BILMA,1,0,1,bilma-tarifa-2026-01-08
+107,595,Cabezal B-33 TUBULAR de serie - sa:26,BILMA Cabezal B-33 TUBULAR de serie - sa:26,ca,cabezales,180.30,149.01,BILMA,0,0,1,bilma-tarifa-2026-01-08
+108,260,Cabezal B-33 TUBULAR de serie - sa:26 Instalado,BILMA Cabezal B-33 TUBULAR de serie - sa:26 Instalado,ca,cabezales,240.80,199.01,BILMA,1,0,1,bilma-tarifa-2026-01-08
+109,3841,Cabezal B-35-B con Pomo Cristal 10 mm,BILMA Cabezal B-35-B con Pomo Cristal 10 mm,ca,cabezales,98.16,81.12,BILMA,0,0,1,bilma-tarifa-2026-01-08
+110,5769,Cabezal B-35-B EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,BILMA Cabezal B-35-B EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,ca,cabezales,122.54,101.27,BILMA,0,0,1,bilma-tarifa-2026-01-08
+111,777,Cabezal B-35-B PUNTOS de serie Cristal 10 mm,BILMA Cabezal B-35-B PUNTOS de serie Cristal 10 mm,ca,cabezales,106.53,88.04,BILMA,0,0,1,bilma-tarifa-2026-01-08
+112,567,Cabezal B-35-B TUBULAR de serie Cristal 10 mm,BILMA Cabezal B-35-B TUBULAR de serie Cristal 10 mm,ca,cabezales,102.15,84.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+113,3860,Cabezal B-35-C con Pomo Cristal 10 mm,BILMA Cabezal B-35-C con Pomo Cristal 10 mm,ca,cabezales,82.66,68.31,BILMA,0,0,1,bilma-tarifa-2026-01-08
+114,314,Cabezal B-35-C PUNTOS de serie Cristal 10 mm,BILMA Cabezal B-35-C PUNTOS de serie Cristal 10 mm,ca,cabezales,105.84,87.47,BILMA,0,0,1,bilma-tarifa-2026-01-08
+115,616,Cabezal B-35-C TUBULAR de serie Cristal 10 mm,BILMA Cabezal B-35-C TUBULAR de serie Cristal 10 mm,ca,cabezales,101.40,83.80,BILMA,0,0,1,bilma-tarifa-2026-01-08
+116,468,Cabezal B-36 PUNTOS de serie - sa:31,BILMA Cabezal B-36 PUNTOS de serie - sa:31,ca,cabezales,115.53,95.48,BILMA,0,0,1,bilma-tarifa-2026-01-08
+117,109,Cabezal B-36 PUNTOS de serie - sa:31 Instalado,BILMA Cabezal B-36 PUNTOS de serie - sa:31 Instalado,ca,cabezales,176.03,145.48,BILMA,1,0,1,bilma-tarifa-2026-01-08
+118,700,Cabezal B-36 TUBULAR de serie - sa:31,BILMA Cabezal B-36 TUBULAR de serie - sa:31,ca,cabezales,111.03,91.76,BILMA,0,0,1,bilma-tarifa-2026-01-08
+119,213,Cabezal B-36 TUBULAR de serie - sa:31 Instalado,BILMA Cabezal B-36 TUBULAR de serie - sa:31 Instalado,ca,cabezales,171.53,141.76,BILMA,1,0,1,bilma-tarifa-2026-01-08
+120,355,Cabezal B-45 EUROPERFIL SECUREMME de serie - sa:34,BILMA Cabezal B-45 EUROPERFIL SECUREMME de serie - sa:34,ca,cabezales,298.58,246.76,BILMA,0,0,1,bilma-tarifa-2026-01-08
+121,580,Cabezal B-45 EUROPERFIL SECUREMME de serie - sa:34 Instalado,BILMA Cabezal B-45 EUROPERFIL SECUREMME de serie - sa:34 Instalado,ca,cabezales,359.08,296.76,BILMA,1,0,1,bilma-tarifa-2026-01-08
+122,3745,Cabezal B-45 EUROPERFIL Sin Cilindro - sa:34,BILMA Cabezal B-45 EUROPERFIL Sin Cilindro - sa:34,ca,cabezales,249.36,206.08,BILMA,0,0,1,bilma-tarifa-2026-01-08
+123,3169,Cabezal B-45 EUROPERFIL Sin Cilindro - sa:34 Instalado,BILMA Cabezal B-45 EUROPERFIL Sin Cilindro - sa:34 Instalado,ca,cabezales,309.86,256.08,BILMA,1,0,1,bilma-tarifa-2026-01-08
+124,2692,Cabezal B-46 PUNTOS de serie - sa:22,BILMA Cabezal B-46 PUNTOS de serie - sa:22,ca,cabezales,174.89,144.54,BILMA,0,0,1,bilma-tarifa-2026-01-08
+125,2715,Cabezal B-46 PUNTOS de serie - sa:22 Instalado,BILMA Cabezal B-46 PUNTOS de serie - sa:22 Instalado,ca,cabezales,235.39,194.54,BILMA,1,0,1,bilma-tarifa-2026-01-08
+126,2669,Cabezal B-46 TUBULAR de serie - sa:22,BILMA Cabezal B-46 TUBULAR de serie - sa:22,ca,cabezales,165.43,136.72,BILMA,0,0,1,bilma-tarifa-2026-01-08
+127,2729,Cabezal B-46 TUBULAR de serie - sa:22 Instalado,BILMA Cabezal B-46 TUBULAR de serie - sa:22 Instalado,ca,cabezales,225.93,186.72,BILMA,1,0,1,bilma-tarifa-2026-01-08
+128,787,Cabezal B-47 PUNTOS de serie - sa:35,BILMA Cabezal B-47 PUNTOS de serie - sa:35,ca,cabezales,111.37,92.04,BILMA,0,0,1,bilma-tarifa-2026-01-08
+129,3235,Cabezal B-47 PUNTOS de serie - sa:35 Instalado,BILMA Cabezal B-47 PUNTOS de serie - sa:35 Instalado,ca,cabezales,171.87,142.04,BILMA,1,0,1,bilma-tarifa-2026-01-08
+130,3111,Cabezal B-47 TUBULAR de serie - sa:35,BILMA Cabezal B-47 TUBULAR de serie - sa:35,ca,cabezales,102.57,84.77,BILMA,0,0,1,bilma-tarifa-2026-01-08
+131,3236,Cabezal B-47 TUBULAR de serie - sa:35 Instalado,BILMA Cabezal B-47 TUBULAR de serie - sa:35 Instalado,ca,cabezales,163.07,134.77,BILMA,1,0,1,bilma-tarifa-2026-01-08
+132,3205,Cabezal B-48 PUNTOS de serie - sa:32,BILMA Cabezal B-48 PUNTOS de serie - sa:32,ca,cabezales,113.79,94.04,BILMA,0,0,1,bilma-tarifa-2026-01-08
+133,3237,Cabezal B-48 PUNTOS de serie - sa:32 Instalado,BILMA Cabezal B-48 PUNTOS de serie - sa:32 Instalado,ca,cabezales,174.29,144.04,BILMA,1,0,1,bilma-tarifa-2026-01-08
+134,3209,Cabezal B-48 TUBULAR de serie - sa:32,BILMA Cabezal B-48 TUBULAR de serie - sa:32,ca,cabezales,105.02,86.79,BILMA,0,0,1,bilma-tarifa-2026-01-08
+135,3238,Cabezal B-48 TUBULAR de serie - sa:32 Instalado,BILMA Cabezal B-48 TUBULAR de serie - sa:32 Instalado,ca,cabezales,165.52,136.79,BILMA,1,0,1,bilma-tarifa-2026-01-08
+136,3453,Cabezal B-50 PUNTOS de serie - sa:25,BILMA Cabezal B-50 PUNTOS de serie - sa:25,ca,cabezales,108.98,90.07,BILMA,0,0,1,bilma-tarifa-2026-01-08
+137,3499,Cabezal B-50 PUNTOS de serie - sa:25 Instalado,BILMA Cabezal B-50 PUNTOS de serie - sa:25 Instalado,ca,cabezales,169.48,140.07,BILMA,1,0,1,bilma-tarifa-2026-01-08
+138,3425,Cabezal B-50 TUBULAR de serie - sa:25,BILMA Cabezal B-50 TUBULAR de serie - sa:25,ca,cabezales,98.41,81.33,BILMA,0,0,1,bilma-tarifa-2026-01-08
+139,3498,Cabezal B-50 TUBULAR de serie - sa:25 Instalado,BILMA Cabezal B-50 TUBULAR de serie - sa:25 Instalado,ca,cabezales,158.91,131.33,BILMA,1,0,1,bilma-tarifa-2026-01-08
+140,6749,Cierre B-01 DISEC (2k) de serie - sa:16 (cabezal + base),BILMA Cierre B-01 DISEC (2k) de serie - sa:16 (cabezal + base),ca,cierres,334.72,276.63,BILMA,0,0,1,bilma-tarifa-2026-01-08
+141,6748,Cierre B-01 DISEC (2k) de serie - sa:16 Instalado (cabezal + base),BILMA Cierre B-01 DISEC (2k) de serie - sa:16 Instalado (cabezal + base),ca,cierres,391.59,323.63,BILMA,1,0,1,bilma-tarifa-2026-01-08
+142,5051,Cierre B-01 KABA MATRIX de serie (2k) - sa:16 (cabezal + base),BILMA Cierre B-01 KABA MATRIX de serie (2k) - sa:16 (cabezal + base),ca,cierres,261.36,216.00,BILMA,0,0,1,bilma-tarifa-2026-01-08
+143,2108,Cierre B-01 KABA MATRIX de serie (2k) - sa:16 Instalado (cabezal + base),BILMA Cierre B-01 KABA MATRIX de serie (2k) - sa:16 Instalado (cabezal + base),ca,cierres,318.23,263.00,BILMA,1,0,1,bilma-tarifa-2026-01-08
+144,5045,Cierre B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 0 Llaves,BILMA Cierre B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 0 Llaves (cabezal + base),ca,cierres,286.77,237.00,BILMA,0,0,1,bilma-tarifa-2026-01-08
+145,6645,Cierre B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 3 Llaves,BILMA Cierre B-01 KESO 8000S MASTER de serie - sa:16 + Juego 3 piezas + 3 Llaves combi extralargas (cabezal + base),ca,cierres,310.71,256.78,BILMA,0,0,1,bilma-tarifa-2026-01-08
+146,2251,Cierre B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 0,BILMA Cierre B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 0 Llaves (cabezal + base),ca,cierres,347.27,287.00,BILMA,1,0,1,bilma-tarifa-2026-01-08
+147,6642,Cierre B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 3,BILMA Cierre B-01 KESO 8000S MASTER de serie - sa:16 Instalado + Juego 3 piezas + 3 Llaves combi extralargas (cabezal + base),ca,cierres,371.21,306.78,BILMA,1,0,1,bilma-tarifa-2026-01-08
+148,5976,Cierre B-01 KESO Sin Inserto - sa:16 (cabezal + base) + Juego 3 piezas,BILMA Cierre B-01 KESO Sin Inserto - sa:16 (cabezal + base) + Juego 3 piezas,ca,cierres,231.04,190.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+149,2436,Cierre B-01 KESO Sin Inserto - sa:16 Instalado (cabezal + base) + Juego 3 piezas,BILMA Cierre B-01 KESO Sin Inserto - sa:16 Instalado (cabezal + base) + Juego 3 piezas,ca,cierres,287.91,237.94,BILMA,1,0,1,bilma-tarifa-2026-01-08
+150,630,Cierre B-01 PROTECT - sa:16 (cabezal + base),BILMA Cierre B-01 PROTECT - sa:16 (cabezal + base),ca,cierres,216.57,178.98,BILMA,0,0,1,bilma-tarifa-2026-01-08
+151,632,Cierre B-01 PROTECT - sa:16 Instalado (cabezal + base),BILMA Cierre B-01 PROTECT - sa:16 Instalado (cabezal + base),ca,cierres,273.44,225.98,BILMA,1,0,1,bilma-tarifa-2026-01-08
+152,689,Cierre B-01 PUNTOS de serie - sa:16 (cabezal + base),BILMA Cierre B-01 PUNTOS de serie - sa:16 (cabezal + base),ca,cierres,216.78,179.16,BILMA,0,0,1,bilma-tarifa-2026-01-08
+153,769,Cierre B-01 PUNTOS de serie - sa:16 Instalado (cabezal + base),BILMA Cierre B-01 PUNTOS de serie - sa:16 Instalado (cabezal + base),ca,cierres,273.65,226.16,BILMA,1,0,1,bilma-tarifa-2026-01-08
+154,1,Cierre B-01 TUBULAR de serie - sa:16 (cabezal + base),BILMA Cierre B-01 TUBULAR de serie - sa:16 (cabezal + base),ca,cierres,207.32,171.34,BILMA,0,0,1,bilma-tarifa-2026-01-08
+155,999,Cierre B-01 TUBULAR de serie - sa:16 Instalado (cabezal + base),BILMA Cierre B-01 TUBULAR de serie - sa:16 Instalado (cabezal + base),ca,cierres,264.19,218.34,BILMA,1,0,1,bilma-tarifa-2026-01-08
+156,621,Cierre B-04 PUNTOS de serie - sa:31 (cabezal + base),BILMA Cierre B-04 PUNTOS de serie - sa:31 (cabezal + base),ca,cierres,150.87,124.69,BILMA,0,0,1,bilma-tarifa-2026-01-08
+157,765,Cierre B-04 PUNTOS de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-04 PUNTOS de serie - sa:31 Instalado (cabezal + base),ca,cierres,219.84,181.69,BILMA,1,0,1,bilma-tarifa-2026-01-08
+158,32,Cierre B-04 TUBULAR de serie - sa:31 (cabezal + base),BILMA Cierre B-04 TUBULAR de serie - sa:31 (cabezal + base),ca,cierres,140.30,115.95,BILMA,0,0,1,bilma-tarifa-2026-01-08
+159,1015,Cierre B-04 TUBULAR de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-04 TUBULAR de serie - sa:31 Instalado (cabezal + base),ca,cierres,209.27,172.95,BILMA,1,0,1,bilma-tarifa-2026-01-08
+160,798,Cierre B-04+ PUNTOS de serie - sa:31 (cabezal + base),BILMA Cierre B-04+ PUNTOS de serie - sa:31 (cabezal + base),ca,cierres,157.36,130.05,BILMA,0,0,1,bilma-tarifa-2026-01-08
+161,1017,Cierre B-04+ PUNTOS de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-04+ PUNTOS de serie - sa:31 Instalado (cabezal + base),ca,cierres,226.33,187.05,BILMA,1,0,1,bilma-tarifa-2026-01-08
+162,189,Cierre B-04+ TUBULAR de serie - sa:31 (cabezal + base),BILMA Cierre B-04+ TUBULAR de serie - sa:31 (cabezal + base),ca,cierres,146.68,121.22,BILMA,0,0,1,bilma-tarifa-2026-01-08
+163,1018,Cierre B-04+ TUBULAR de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-04+ TUBULAR de serie - sa:31 Instalado (cabezal + base),ca,cierres,215.65,178.22,BILMA,1,0,1,bilma-tarifa-2026-01-08
+164,840,Cierre B-06 PUNTOS de serie - sa:27 (cabezal + base),BILMA Cierre B-06 PUNTOS de serie - sa:27 (cabezal + base),ca,cierres,215.54,178.13,BILMA,0,0,1,bilma-tarifa-2026-01-08
+165,960,Cierre B-06 PUNTOS de serie - sa:27 Instalado (cabezal + base),BILMA Cierre B-06 PUNTOS de serie - sa:27 Instalado (cabezal + base),ca,cierres,284.51,235.13,BILMA,1,0,1,bilma-tarifa-2026-01-08
+166,49,Cierre B-06 TUBULAR de serie - sa:27 (cabezal + base),BILMA Cierre B-06 TUBULAR de serie - sa:27 (cabezal + base),ca,cierres,204.21,168.77,BILMA,0,0,1,bilma-tarifa-2026-01-08
+167,82,Cierre B-06 TUBULAR de serie - sa:27 Instalado (cabezal + base),BILMA Cierre B-06 TUBULAR de serie - sa:27 Instalado (cabezal + base),ca,cierres,273.18,225.77,BILMA,1,0,1,bilma-tarifa-2026-01-08
+168,1764,Cierre B-10 PUNTOS de serie - sa:20 (cabezal + base + cremallera),BILMA Cierre B-10 PUNTOS de serie - sa:20 (cabezal + base + cremallera),ca,cierres,210.42,173.90,BILMA,0,0,1,bilma-tarifa-2026-01-08
+169,1766,Cierre B-10 PUNTOS de serie - sa:20 Instalado (cabezal + base + cremallera),BILMA Cierre B-10 PUNTOS de serie - sa:20 Instalado (cabezal + base + cremallera),ca,cierres,279.39,230.90,BILMA,1,0,1,bilma-tarifa-2026-01-08
+170,83,Cierre B-10 TUBULAR de serie - sa:20 (cabezal + base + cremallera),BILMA Cierre B-10 TUBULAR de serie - sa:20 (cabezal + base + cremallera),ca,cierres,201.61,166.62,BILMA,0,0,1,bilma-tarifa-2026-01-08
+171,970,Cierre B-10 TUBULAR de serie - sa:20 Instalado (cabezal + base + cremallera),BILMA Cierre B-10 TUBULAR de serie - sa:20 Instalado (cabezal + base + cremallera),ca,cierres,270.58,223.62,BILMA,1,0,1,bilma-tarifa-2026-01-08
+172,3488,Cierre B-12 PUNTOS de serie - sa:16 (cabezal + base),BILMA Cierre B-12 PUNTOS de serie - sa:16 (cabezal + base),ca,cierres,170.56,140.96,BILMA,0,0,1,bilma-tarifa-2026-01-08
+173,3487,Cierre B-12 PUNTOS de serie - sa:16 Instalado (cabezal + base),BILMA Cierre B-12 PUNTOS de serie - sa:16 Instalado (cabezal + base),ca,cierres,239.53,197.96,BILMA,1,0,1,bilma-tarifa-2026-01-08
+174,103,Cierre B-12 TUBULAR de serie - sa:16 (cabezal + base),BILMA Cierre B-12 TUBULAR de serie - sa:16 (cabezal + base),ca,cierres,161.76,133.69,BILMA,0,0,1,bilma-tarifa-2026-01-08
+175,985,Cierre B-12 TUBULAR de serie - sa:16 Instalado (cabezal + base),BILMA Cierre B-12 TUBULAR de serie - sa:16 Instalado (cabezal + base),ca,cierres,230.73,190.69,BILMA,1,0,1,bilma-tarifa-2026-01-08
+176,2758,Cierre B-16 PUNTOS de serie - sa:25 (cabezal + base),BILMA Cierre B-16 PUNTOS de serie - sa:25 (cabezal + base),ca,cierres,226.32,187.04,BILMA,0,0,1,bilma-tarifa-2026-01-08
+177,2764,Cierre B-16 PUNTOS de serie - sa:25 Instalado (cabezal + base),BILMA Cierre B-16 PUNTOS de serie - sa:25 Instalado (cabezal + base),ca,cierres,295.29,244.04,BILMA,1,0,1,bilma-tarifa-2026-01-08
+178,100,Cierre B-16 TUBULAR de serie - sa:25 (cabezal + base),BILMA Cierre B-16 TUBULAR de serie - sa:25 (cabezal + base),ca,cierres,211.33,174.65,BILMA,0,0,1,bilma-tarifa-2026-01-08
+179,209,Cierre B-16 TUBULAR de serie - sa:25 Instalado (cabezal + base),BILMA Cierre B-16 TUBULAR de serie - sa:25 Instalado (cabezal + base),ca,cierres,280.30,231.65,BILMA,1,0,1,bilma-tarifa-2026-01-08
+180,106,Cierre B-20 TUBULAR de serie - sa:30 (cabezal + base),BILMA Cierre B-20 TUBULAR de serie - sa:30 (cabezal + base),ca,cierres,161.76,133.69,BILMA,0,0,1,bilma-tarifa-2026-01-08
+181,224,Cierre B-20 TUBULAR de serie - sa:30 Instalado (cabezal + base),BILMA Cierre B-20 TUBULAR de serie - sa:30 Instalado (cabezal + base),ca,cierres,230.73,190.69,BILMA,1,0,1,bilma-tarifa-2026-01-08
+182,111,Cierre B-28 TUBULAR de serie - sa:24 (cabezal + base + soporte),BILMA Cierre B-28 TUBULAR de serie - sa:24 (cabezal + base + soporte),ca,cierres,172.49,142.55,BILMA,0,0,1,bilma-tarifa-2026-01-08
+183,852,Cierre B-28 TUBULAR de serie - sa:24 Instalado (cabezal + base + soporte),BILMA Cierre B-28 TUBULAR de serie - sa:24 Instalado (cabezal + base + soporte),ca,cierres,241.46,199.55,BILMA,1,0,1,bilma-tarifa-2026-01-08
+184,695,Cierre B-29 TUBULAR de serie - sa:36 (cabezal + base),BILMA Cierre B-29 TUBULAR de serie - sa:36 (cabezal + base),ca,cierres,259.71,214.64,BILMA,0,0,1,bilma-tarifa-2026-01-08
+185,594,Cierre B-29 TUBULAR de serie - sa:36 Instalado (cabezal + base),BILMA Cierre B-29 TUBULAR de serie - sa:36 Instalado (cabezal + base),ca,cierres,340.78,281.64,BILMA,1,0,1,bilma-tarifa-2026-01-08
+186,618,Cierre B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 (cabezal + base),BILMA Cierre B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 (cabezal + base),ca,cierres,211.40,174.71,BILMA,0,0,1,bilma-tarifa-2026-01-08
+187,744,Cierre B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 Instalado (cabezal +,BILMA Cierre B-32 EUROPERFIL Sin Cilindro - Leva 15 mm - sa:20 Instalado (cabezal + base),ca,cierres,280.37,231.71,BILMA,1,0,1,bilma-tarifa-2026-01-08
+188,3494,Cierre B-33 PUNTOS de serie - sa:26 (cabezal + base),BILMA Cierre B-33 PUNTOS de serie - sa:26 (cabezal + base),ca,cierres,231.53,191.35,BILMA,0,0,1,bilma-tarifa-2026-01-08
+189,3495,Cierre B-33 PUNTOS de serie - sa:26 Instalado (cabezal + base),BILMA Cierre B-33 PUNTOS de serie - sa:26 Instalado (cabezal + base),ca,cierres,300.50,248.35,BILMA,1,0,1,bilma-tarifa-2026-01-08
+190,584,Cierre B-33 TUBULAR de serie - sa:26 (cabezal + base),BILMA Cierre B-33 TUBULAR de serie - sa:26 (cabezal + base),ca,cierres,222.19,183.63,BILMA,0,0,1,bilma-tarifa-2026-01-08
+191,906,Cierre B-33 TUBULAR de serie - sa:26 Instalado (cabezal + base),BILMA Cierre B-33 TUBULAR de serie - sa:26 Instalado (cabezal + base),ca,cierres,291.16,240.63,BILMA,1,0,1,bilma-tarifa-2026-01-08
+192,3825,Cierre B-34 con Pomo Cristal 10 mm,BILMA Cierre B-34 con Pomo Cristal 10 mm,ca,cierres,111.24,91.93,BILMA,0,0,1,bilma-tarifa-2026-01-08
+193,5767,Cierre B-34 EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,BILMA Cierre B-34 EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,ca,cierres,151.21,124.97,BILMA,0,0,1,bilma-tarifa-2026-01-08
+194,749,Cierre B-34 PUNTOS de serie Cristal 10 mm,BILMA Cierre B-34 PUNTOS de serie Cristal 10 mm,ca,cierres,135.50,111.98,BILMA,0,0,1,bilma-tarifa-2026-01-08
+195,102,Cierre B-34 TUBULAR de serie Cristal 10 mm,BILMA Cierre B-34 TUBULAR de serie Cristal 10 mm,ca,cierres,135.21,111.74,BILMA,0,0,1,bilma-tarifa-2026-01-08
+196,3835,Cierre B-35-B con Pomo Cristal 10 mm,BILMA Cierre B-35-B con Pomo Cristal 10 mm,ca,cierres,114.61,94.72,BILMA,0,0,1,bilma-tarifa-2026-01-08
+197,5768,Cierre B-35-B EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,BILMA Cierre B-35-B EUROPERFIL Sin Cilindro - Leva 15 mm Cristal 10 mm,ca,cierres,138.99,114.87,BILMA,0,0,1,bilma-tarifa-2026-01-08
+198,721,Cierre B-35-B PUNTOS de serie (cabezal + base) Cristal 10 mm,BILMA Cierre B-35-B PUNTOS de serie (cabezal + base) Cristal 10 mm,ca,cierres,122.98,101.64,BILMA,0,0,1,bilma-tarifa-2026-01-08
+199,884,Cierre B-35-B TUBULAR de serie (cabezal + base) Cristal 10 mm,BILMA Cierre B-35-B TUBULAR de serie (cabezal + base) Cristal 10 mm,ca,cierres,118.60,98.02,BILMA,0,0,1,bilma-tarifa-2026-01-08
+200,3864,Cierre B-35-C con Pomo (cabezal + base) Cristal 10 mm,BILMA Cierre B-35-C con Pomo (cabezal + base) Cristal 10 mm,ca,cierres,105.95,87.56,BILMA,0,0,1,bilma-tarifa-2026-01-08
+201,834,Cierre B-35-C PUNTOS de serie (cabezal + base) Cristal 10 mm,BILMA Cierre B-35-C PUNTOS de serie (cabezal + base) Cristal 10 mm,ca,cierres,129.13,106.72,BILMA,0,0,1,bilma-tarifa-2026-01-08
+202,750,Cierre B-35-C TUBULAR de serie (cabezal + base) Cristal 10 mm,BILMA Cierre B-35-C TUBULAR de serie (cabezal + base) Cristal 10 mm,ca,cierres,124.69,103.05,BILMA,0,0,1,bilma-tarifa-2026-01-08
+203,347,Cierre B-36 PUNTOS de serie - sa:31 (cabezal + base),BILMA Cierre B-36 PUNTOS de serie - sa:31 (cabezal + base),ca,cierres,161.75,133.68,BILMA,0,0,1,bilma-tarifa-2026-01-08
+204,318,Cierre B-36 PUNTOS de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-36 PUNTOS de serie - sa:31 Instalado (cabezal + base),ca,cierres,230.72,190.68,BILMA,1,0,1,bilma-tarifa-2026-01-08
+205,725,Cierre B-36 TUBULAR de serie - sa:31 (cabezal + base),BILMA Cierre B-36 TUBULAR de serie - sa:31 (cabezal + base),ca,cierres,157.25,129.96,BILMA,0,0,1,bilma-tarifa-2026-01-08
+206,892,Cierre B-36 TUBULAR de serie - sa:31 Instalado (cabezal + base),BILMA Cierre B-36 TUBULAR de serie - sa:31 Instalado (cabezal + base),ca,cierres,226.22,186.96,BILMA,1,0,1,bilma-tarifa-2026-01-08
+207,242,Cierre B-45 EUROPERFIL SECUREMME de serie - sa:34 (cabezal + base),BILMA Cierre B-45 EUROPERFIL SECUREMME de serie - sa:34 (cabezal + base),ca,cierres,344.80,284.96,BILMA,0,0,1,bilma-tarifa-2026-01-08
+208,305,Cierre B-45 EUROPERFIL SECUREMME de serie - sa:34 Instalado (cabezal + base),BILMA Cierre B-45 EUROPERFIL SECUREMME de serie - sa:34 Instalado (cabezal + base),ca,cierres,425.87,351.96,BILMA,1,0,1,bilma-tarifa-2026-01-08
+209,3731,Cierre B-45 EUROPERFIL Sin Cilindro - sa:34 (cabezal + base),BILMA Cierre B-45 EUROPERFIL Sin Cilindro - sa:34 (cabezal + base),ca,cierres,295.58,244.28,BILMA,0,0,1,bilma-tarifa-2026-01-08
+210,3355,Cierre B-45 EUROPERFIL Sin Cilindro - sa:34 Instalado (cabezal + base),BILMA Cierre B-45 EUROPERFIL Sin Cilindro - sa:34 Instalado (cabezal + base),ca,cierres,376.65,311.28,BILMA,1,0,1,bilma-tarifa-2026-01-08
+211,2685,Cierre B-46 PUNTOS de serie - sa:22 (cabezal + base),BILMA Cierre B-46 PUNTOS de serie - sa:22 (cabezal + base),ca,cierres,216.78,179.16,BILMA,0,0,1,bilma-tarifa-2026-01-08
+212,2742,Cierre B-46 PUNTOS de serie - sa:22 Instalado (cabezal + base),BILMA Cierre B-46 PUNTOS de serie - sa:22 Instalado (cabezal + base),ca,cierres,273.65,226.16,BILMA,1,0,1,bilma-tarifa-2026-01-08
+213,2698,Cierre B-46 TUBULAR de serie - sa:22 (cabezal + base),BILMA Cierre B-46 TUBULAR de serie - sa:22 (cabezal + base),ca,cierres,207.32,171.34,BILMA,0,0,1,bilma-tarifa-2026-01-08
+214,2730,Cierre B-46 TUBULAR de serie - sa:22 Instalado (cabezal + base),BILMA Cierre B-46 TUBULAR de serie - sa:22 Instalado (cabezal + base),ca,cierres,264.19,218.34,BILMA,1,0,1,bilma-tarifa-2026-01-08
+215,3226,Cierre B-47 PUNTOS de serie - sa:35 (cabezal + base),BILMA Cierre B-47 PUNTOS de serie - sa:35 (cabezal + base),ca,cierres,153.26,126.66,BILMA,0,0,1,bilma-tarifa-2026-01-08
+216,3231,Cierre B-47 PUNTOS de serie - sa:35 Instalado (cabezal + base),BILMA Cierre B-47 PUNTOS de serie - sa:35 Instalado (cabezal + base),ca,cierres,222.23,183.66,BILMA,1,0,1,bilma-tarifa-2026-01-08
+217,3225,Cierre B-47 TUBULAR de serie - sa:35 (cabezal + base),BILMA Cierre B-47 TUBULAR de serie - sa:35 (cabezal + base),ca,cierres,144.46,119.39,BILMA,0,0,1,bilma-tarifa-2026-01-08
+218,3232,Cierre B-47 TUBULAR de serie - sa:35 Instalado (cabezal + base),BILMA Cierre B-47 TUBULAR de serie - sa:35 Instalado (cabezal + base),ca,cierres,213.43,176.39,BILMA,1,0,1,bilma-tarifa-2026-01-08
+219,3228,Cierre B-48 PUNTOS de serie - sa:32 (cabezal + base),BILMA Cierre B-48 PUNTOS de serie - sa:32 (cabezal + base),ca,cierres,155.68,128.66,BILMA,0,0,1,bilma-tarifa-2026-01-08
+220,3233,Cierre B-48 PUNTOS de serie - sa:32 Instalado (cabezal + base),BILMA Cierre B-48 PUNTOS de serie - sa:32 Instalado (cabezal + base),ca,cierres,224.65,185.66,BILMA,1,0,1,bilma-tarifa-2026-01-08
+221,3227,Cierre B-48 TUBULAR de serie - sa:32 (cabezal + base),BILMA Cierre B-48 TUBULAR de serie - sa:32 (cabezal + base),ca,cierres,146.91,121.41,BILMA,0,0,1,bilma-tarifa-2026-01-08
+222,3234,Cierre B-48 TUBULAR de serie - sa:32 Instalado (cabezal + base),BILMA Cierre B-48 TUBULAR de serie - sa:32 Instalado (cabezal + base),ca,cierres,215.88,178.41,BILMA,1,0,1,bilma-tarifa-2026-01-08
+223,3419,Cierre B-50 PUNTOS de serie - sa:25 (cabezal + base),BILMA Cierre B-50 PUNTOS de serie - sa:25 (cabezal + base),ca,cierres,150.87,124.69,BILMA,0,0,1,bilma-tarifa-2026-01-08
+224,3460,Cierre B-50 PUNTOS de serie - sa:25 Instalado (cabezal + base),BILMA Cierre B-50 PUNTOS de serie - sa:25 Instalado (cabezal + base),ca,cierres,219.84,181.69,BILMA,1,0,1,bilma-tarifa-2026-01-08
+225,3446,Cierre B-50 TUBULAR de serie - sa:25 (cabezal + base),BILMA Cierre B-50 TUBULAR de serie - sa:25 (cabezal + base),ca,cierres,140.30,115.95,BILMA,0,0,1,bilma-tarifa-2026-01-08
+226,3500,Cierre B-50 TUBULAR de serie - sa:25 Instalado (cabezal + base),BILMA Cierre B-50 TUBULAR de serie - sa:25 Instalado (cabezal + base),ca,cierres,209.27,172.95,BILMA,1,0,1,bilma-tarifa-2026-01-08
+227,46,Cierre ballesta B-03 KABA 45X 45 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 45X 45 de serie (cabezal + U),ca,cierres,224.03,185.15,BILMA,0,0,1,bilma-tarifa-2026-01-08
+228,41,Cierre ballesta B-03 KABA 55X 55 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 55X 55 de serie (cabezal + U),ca,cierres,224.03,185.15,BILMA,0,0,1,bilma-tarifa-2026-01-08
+229,14,Cierre ballesta B-03 KABA 55X 65 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 55X 65 de serie (cabezal + U),ca,cierres,224.03,185.15,BILMA,0,0,1,bilma-tarifa-2026-01-08
+230,15,Cierre ballesta B-03 KABA 55X 75 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 55X 75 de serie (cabezal + U),ca,cierres,224.03,185.15,BILMA,0,0,1,bilma-tarifa-2026-01-08
+231,26,Cierre ballesta B-03 KABA 55X 90 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 55X 90 de serie (cabezal + U),ca,cierres,246.03,203.33,BILMA,0,0,1,bilma-tarifa-2026-01-08
+232,16,Cierre ballesta B-03 KABA 55X105 de serie (cabezal + U),BILMA Cierre ballesta B-03 KABA 55X105 de serie (cabezal + U),ca,cierres,246.03,203.33,BILMA,0,0,1,bilma-tarifa-2026-01-08
+233,504,Cierre ballesta B-03 PUNTOS 45X 45 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 45X 45 de serie (cabezal + U),ca,cierres,226.66,187.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+234,753,Cierre ballesta B-03 PUNTOS 55X 55 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 55X 55 de serie (cabezal + U),ca,cierres,226.66,187.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+235,814,Cierre ballesta B-03 PUNTOS 55X 65 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 55X 65 de serie (cabezal + U),ca,cierres,226.66,187.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+236,669,Cierre ballesta B-03 PUNTOS 55X 75 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 55X 75 de serie (cabezal + U),ca,cierres,226.66,187.32,BILMA,0,0,1,bilma-tarifa-2026-01-08
+237,780,Cierre ballesta B-03 PUNTOS 55X 90 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 55X 90 de serie (cabezal + U),ca,cierres,248.66,205.50,BILMA,0,0,1,bilma-tarifa-2026-01-08
+238,779,Cierre ballesta B-03 PUNTOS 55X105 de serie (cabezal + U),BILMA Cierre ballesta B-03 PUNTOS 55X105 de serie (cabezal + U),ca,cierres,248.66,205.50,BILMA,0,0,1,bilma-tarifa-2026-01-08
+239,21,Cierre ballesta B-03 TUBULAR 45X 45 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 45X 45 de serie (cabezal + U),ca,cierres,205.51,169.84,BILMA,0,0,1,bilma-tarifa-2026-01-08
+240,22,Cierre ballesta B-03 TUBULAR 55X 55 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 55X 55 de serie (cabezal + U),ca,cierres,205.51,169.84,BILMA,0,0,1,bilma-tarifa-2026-01-08
+241,23,Cierre ballesta B-03 TUBULAR 55X 65 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 55X 65 de serie (cabezal + U),ca,cierres,205.51,169.84,BILMA,0,0,1,bilma-tarifa-2026-01-08
+242,24,Cierre ballesta B-03 TUBULAR 55X 75 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 55X 75 de serie (cabezal + U),ca,cierres,205.51,169.84,BILMA,0,0,1,bilma-tarifa-2026-01-08
+243,8,Cierre ballesta B-03 TUBULAR 55X 90 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 55X 90 de serie (cabezal + U),ca,cierres,227.50,188.02,BILMA,0,0,1,bilma-tarifa-2026-01-08
+244,27,Cierre ballesta B-03 TUBULAR 55X105 de serie (cabezal + U),BILMA Cierre ballesta B-03 TUBULAR 55X105 de serie (cabezal + U),ca,cierres,227.50,188.02,BILMA,0,0,1,bilma-tarifa-2026-01-08
+245,36,Cierre ballesta B-22 TUBULAR 55X 45 de serie D12 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X 45 de serie D12 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+246,773,Cierre ballesta B-22 TUBULAR 55X 55 de serie D14 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X 55 de serie D14 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+247,35,Cierre ballesta B-22 TUBULAR 55X 65 de serie D14 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X 65 de serie D14 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+248,855,Cierre ballesta B-22 TUBULAR 55X 75 de serie D14 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X 75 de serie D14 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+249,854,Cierre ballesta B-22 TUBULAR 55X 90 de serie D14 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X 90 de serie D14 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+250,788,Cierre ballesta B-22 TUBULAR 55X105 de serie D14 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X105 de serie D14 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+251,34,Cierre ballesta B-22 TUBULAR 55X115 de serie D12 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X115 de serie D12 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+252,821,Cierre ballesta B-22 TUBULAR 55X125 de serie D12 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X125 de serie D12 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+253,221,Cierre ballesta B-22 TUBULAR 55X140 de serie D12 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X140 de serie D12 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+254,1804,Cierre ballesta B-22 TUBULAR 55X300 de serie D12 (cabezal + U),BILMA Cierre ballesta B-22 TUBULAR 55X300 de serie D12 (cabezal + U),ca,cierres,175.38,144.94,BILMA,0,0,1,bilma-tarifa-2026-01-08
+255,2745,"Cil. TUBULAR T-01A de serie Mod: 01 Avellanado 180º / 2s / 12,5 / 90","BILMA Cil. TUBULAR T-01A de serie Mod: 01 Avellanado 180º / 2s / 12,5 / 90",ca,cilindros,57.38,47.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+256,271,Cil. TUBULAR T-01B de serie Mod: 12 Avellanado 180º / 2s / 11 / 90,BILMA Cil. TUBULAR T-01B de serie Mod: 12 Avellanado 180º / 2s / 11 / 90,ca,cilindros,57.38,47.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+257,25,Cil. TUBULAR T-01C de serie Mod: 33 Avellanado 180º / 2s / 9 mm / 90,BILMA Cil. TUBULAR T-01C de serie Mod: 33 Avellanado 180º / 2s / 9 mm / 90,ca,cilindros,57.38,47.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+258,2770,"Cil. TUBULAR T-01D de serie Mod: 46 Avellanado 180º / 2s / 11,5 mm / 180","BILMA Cil. TUBULAR T-01D de serie Mod: 46 Avellanado 180º / 2s / 11,5 mm / 180",ca,cilindros,57.38,47.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+259,2903,Cil. TUBULAR T-14 de serie Mod: C02/C06 Avellanado 180º / 2s / .. / ..,BILMA Cil. TUBULAR T-14 de serie Mod: C02/C06  Avellanado 180º / 2s / .. / ..,ca,cilindros,57.38,47.42,BILMA,0,0,1,bilma-tarifa-2026-01-08
+260,708,CASAS Base 01-04,CASAS Base 01-04,ca,bases,55.93,46.22,CASAS,0,0,1,bilma-tarifa-2026-01-08
+261,934,CASAS Base 01-04 Instalado,CASAS Base 01-04 Instalado,ca,bases,164.83,136.22,CASAS,1,0,1,bilma-tarifa-2026-01-08
+262,516,CASAS Cabezal C-02 PUNTOS de serie - sa:31,CASAS Cabezal C-02 PUNTOS de serie - sa:31,ca,cabezales,165.47,136.75,CASAS,0,0,1,bilma-tarifa-2026-01-08
+263,924,CASAS Cabezal C-02 PUNTOS de serie - sa:31 Instalado,CASAS Cabezal C-02 PUNTOS de serie - sa:31 Instalado,ca,cabezales,225.97,186.75,CASAS,1,0,1,bilma-tarifa-2026-01-08
+264,515,CASAS Cabezal C-02 TUBULAR de serie - sa:31,CASAS Cabezal C-02 TUBULAR de serie - sa:31,ca,cabezales,137.56,113.69,CASAS,0,0,1,bilma-tarifa-2026-01-08
+265,882,CASAS Cabezal C-02 TUBULAR de serie - sa:31 Instalado,CASAS Cabezal C-02 TUBULAR de serie - sa:31 Instalado,ca,cabezales,198.06,163.69,CASAS,1,0,1,bilma-tarifa-2026-01-08
+266,752,CASAS Cabezal C-06 PUNTOS de serie - sa:31,CASAS Cabezal C-06 PUNTOS de serie - sa:31,ca,cabezales,165.52,136.79,CASAS,0,0,1,bilma-tarifa-2026-01-08
+267,673,CASAS Cabezal C-06 PUNTOS de serie - sa:31 Instalado,CASAS Cabezal C-06 PUNTOS de serie - sa:31 Instalado,ca,cabezales,226.02,186.79,CASAS,1,0,1,bilma-tarifa-2026-01-08
+268,858,CASAS Cabezal C-06 TUBULAR de serie - sa:31,CASAS Cabezal C-06 TUBULAR de serie - sa:31,ca,cabezales,137.56,113.69,CASAS,0,0,1,bilma-tarifa-2026-01-08
+269,791,CASAS Cabezal C-06 TUBULAR de serie - sa:31 Instalado,CASAS Cabezal C-06 TUBULAR de serie - sa:31 Instalado,ca,cabezales,198.06,163.69,CASAS,1,0,1,bilma-tarifa-2026-01-08
+270,336,CASAS Cierre C-02 PUNTOS de serie - sa:31 (cabezal + base),CASAS Cierre C-02 PUNTOS de serie - sa:31 (cabezal + base),ca,cierres,207.36,171.37,CASAS,0,0,1,bilma-tarifa-2026-01-08
+271,2740,CASAS Cierre C-02 PUNTOS de serie - sa:31 Instalado (cabezal + base),CASAS Cierre C-02 PUNTOS de serie - sa:31 Instalado (cabezal + base),ca,cierres,276.33,228.37,CASAS,1,0,1,bilma-tarifa-2026-01-08
+272,328,CASAS Cierre C-02 TUBULAR de serie - sa:31 (cabezal + base),CASAS Cierre C-02 TUBULAR de serie - sa:31 (cabezal + base),ca,cierres,179.46,148.31,CASAS,0,0,1,bilma-tarifa-2026-01-08
+273,344,CASAS Cierre C-02 TUBULAR de serie - sa:31 Instalado (cabezal + base),CASAS Cierre C-02 TUBULAR de serie - sa:31 Instalado (cabezal + base),ca,cierres,248.43,205.31,CASAS,1,0,1,bilma-tarifa-2026-01-08
+274,164,CASAS Cierre C-06 PUNTOS de serie - sa:31 (cabezal + base),CASAS Cierre C-06 PUNTOS de serie - sa:31 (cabezal + base),ca,cierres,211.74,174.99,CASAS,0,0,1,bilma-tarifa-2026-01-08
+275,252,CASAS Cierre C-06 PUNTOS de serie - sa:31 Instalado (cabezal + base),CASAS Cierre C-06 PUNTOS de serie - sa:31 Instalado (cabezal + base),ca,cierres,280.71,231.99,CASAS,1,0,1,bilma-tarifa-2026-01-08
+276,565,CASAS Cierre C-06 TUBULAR de serie - sa:31 (cabezal + base),CASAS Cierre C-06 TUBULAR de serie - sa:31 (cabezal + base),ca,cierres,183.79,151.89,CASAS,0,0,1,bilma-tarifa-2026-01-08
+277,865,CASAS Cierre C-06 TUBULAR de serie - sa:31 Instalado (cabezal + base),CASAS Cierre C-06 TUBULAR de serie - sa:31 Instalado (cabezal + base),ca,cierres,252.76,208.89,CASAS,1,0,1,bilma-tarifa-2026-01-08
+278,6405,Copia BILMA Llave Puntos -K- v2 (F),Copia BILMA Llave Puntos -K- v2 (F),ca,copias-llaves,19.26,15.92,BILMA,0,0,1,bilma-tarifa-2026-01-08
+279,2229,Copia BILMA Llave Puntos KA (F),Copia BILMA Llave Puntos KA (F),ca,copias-llaves,19.26,15.92,BILMA,0,0,1,bilma-tarifa-2026-01-08
+280,86,Copia BILMA Llave Tubular (F),Copia BILMA Llave Tubular (F),ca,copias-llaves,12.35,10.21,BILMA,0,0,1,bilma-tarifa-2026-01-08
+281,2933,Copia TOY Llave Disco (F),Copia TOY Llave Disco (F),ca,copias-llaves,12.20,10.08,TOY,0,0,1,bilma-tarifa-2026-01-08
+282,6768,Extracción de Cierre Antiguo --KT,Extracción de Cierre Antiguo --KT,ca,servicios,38.72,32.00,,0,0,1,bilma-tarifa-2026-01-08
+283,743,Llave Bruto Disco TOY,Llave Bruto Disco TOY,ca,llaves,6.84,5.65,TOY,0,0,1,bilma-tarifa-2026-01-08
+284,2480,Llave Bruto Puntos BILMA,Llave Bruto Puntos BILMA,ca,llaves,4.25,3.51,BILMA,0,0,1,bilma-tarifa-2026-01-08
+285,2381,Llave Bruto Puntos BILMA -K- ( v2 ),Llave Bruto Puntos BILMA -K- ( v2 ),ca,llaves,3.57,2.95,BILMA,0,0,1,bilma-tarifa-2026-01-08
+286,358,Llave Bruto Tubular BILMA,Llave Bruto Tubular BILMA,ca,llaves,3.19,2.64,BILMA,0,0,1,bilma-tarifa-2026-01-08
+287,482,TOY Acc. C: Soporte corto - sa:35,TOY Acc. C: Soporte corto - sa:35,ca,accesorios,19.70,16.28,TOY,0,0,1,bilma-tarifa-2026-01-08
+288,4284,TOY Acc. C: Soporte largo - sa:45,TOY Acc. C: Soporte largo - sa:45,ca,accesorios,19.70,16.28,TOY,0,0,1,bilma-tarifa-2026-01-08
+289,635,TOY Base A/F/S,TOY Base A/F/S,ca,bases,72.00,59.50,TOY,0,0,1,bilma-tarifa-2026-01-08
+290,589,TOY Base A/F/S Instalado,TOY Base A/F/S Instalado,ca,bases,180.90,149.50,TOY,1,0,1,bilma-tarifa-2026-01-08
+291,48,TOY Base C ( 60 mm ),TOY Base C ( 60 mm ),ca,bases,73.14,60.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+292,4281,TOY Base C ( 60 mm ) Instalado,TOY Base C ( 60 mm ) Instalado,ca,bases,182.04,150.45,TOY,1,0,1,bilma-tarifa-2026-01-08
+293,2363,TOY Base C ( 65 mm ),TOY Base C ( 65 mm ),ca,bases,73.14,60.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+294,4115,TOY Base C ( 65 mm ) Instalado,TOY Base C ( 65 mm ) Instalado,ca,bases,182.04,150.45,TOY,1,0,1,bilma-tarifa-2026-01-08
+295,226,TOY Base GA/GM/GP,TOY Base GA/GM/GP,ca,bases,39.36,32.53,TOY,0,0,1,bilma-tarifa-2026-01-08
+296,2634,TOY Base GA/GM/GP Instalado,TOY Base GA/GM/GP Instalado,ca,bases,148.26,122.53,TOY,1,0,1,bilma-tarifa-2026-01-08
+297,199,TOY Base PB,TOY Base PB,ca,bases,53.78,44.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+298,2891,TOY Base PB Instalado,TOY Base PB Instalado,ca,bases,162.68,134.45,TOY,1,0,1,bilma-tarifa-2026-01-08
+299,469,TOY Cabezal C DISCO de serie - sa:35 sa:45,TOY Cabezal C DISCO de serie - sa:35 sa:45,ca,cabezales,180.64,149.29,TOY,0,0,1,bilma-tarifa-2026-01-08
+300,2746,TOY Cabezal C PUNTOS de serie - sa:35 sa:45,TOY Cabezal C PUNTOS de serie - sa:35 sa:45,ca,cabezales,169.53,140.11,TOY,0,0,1,bilma-tarifa-2026-01-08
+301,96,TOY Cabezal GA DISCO de serie - sa:28,TOY Cabezal GA DISCO de serie - sa:28,ca,cabezales,193.77,160.14,TOY,0,0,1,bilma-tarifa-2026-01-08
+302,1889,TOY Cabezal GA DISCO de serie - sa:28 Instalado,TOY Cabezal GA DISCO de serie - sa:28 Instalado,ca,cabezales,254.27,210.14,TOY,1,0,1,bilma-tarifa-2026-01-08
+303,2100,TOY Cabezal GA PUNTOS de serie - sa:28,TOY Cabezal GA PUNTOS de serie - sa:28,ca,cabezales,172.41,142.49,TOY,0,0,1,bilma-tarifa-2026-01-08
+304,184,TOY Cabezal GA PUNTOS de serie - sa:28 Instalado,TOY Cabezal GA PUNTOS de serie - sa:28 Instalado,ca,cabezales,232.91,192.49,TOY,1,0,1,bilma-tarifa-2026-01-08
+305,4,TOY Cabezal GM DISCO de serie - sa:22,TOY Cabezal GM DISCO de serie - sa:22,ca,cabezales,166.46,137.57,TOY,0,0,1,bilma-tarifa-2026-01-08
+306,154,TOY Cabezal GM DISCO de serie - sa:22 Instalado,TOY Cabezal GM DISCO de serie - sa:22 Instalado,ca,cabezales,226.96,187.57,TOY,1,0,1,bilma-tarifa-2026-01-08
+307,2524,TOY Cabezal GM PUNTOS de serie - sa:22,TOY Cabezal GM PUNTOS de serie - sa:22,ca,cabezales,154.92,128.03,TOY,0,0,1,bilma-tarifa-2026-01-08
+308,1052,TOY Cabezal GM PUNTOS de serie - sa:22 Instalado,TOY Cabezal GM PUNTOS de serie - sa:22 Instalado,ca,cabezales,215.42,178.03,TOY,1,0,1,bilma-tarifa-2026-01-08
+309,211,TOY Cabezal PB DISCO de serie - sa:26,TOY Cabezal PB DISCO de serie - sa:26,ca,cabezales,196.58,162.46,TOY,0,0,1,bilma-tarifa-2026-01-08
+310,1064,TOY Cabezal PB DISCO de serie - sa:26 Instalado,TOY Cabezal PB DISCO de serie - sa:26 Instalado,ca,cabezales,257.08,212.46,TOY,1,0,1,bilma-tarifa-2026-01-08
+311,2256,TOY Cabezal PB PUNTOS de serie - sa:26,TOY Cabezal PB PUNTOS de serie - sa:26,ca,cabezales,185.51,153.31,TOY,0,0,1,bilma-tarifa-2026-01-08
+312,99,TOY Cabezal PB PUNTOS de serie - sa:26 Instalado,TOY Cabezal PB PUNTOS de serie - sa:26 Instalado,ca,cabezales,246.01,203.31,TOY,1,0,1,bilma-tarifa-2026-01-08
+313,126,TOY Cabezal R TUBULAR de serie - sa:32,TOY Cabezal R TUBULAR de serie - sa:32,ca,cabezales,115.99,95.86,TOY,0,0,1,bilma-tarifa-2026-01-08
+314,568,TOY Cabezal S DISCO de serie - sa:27,TOY Cabezal S DISCO de serie - sa:27,ca,cabezales,177.33,146.55,TOY,0,0,1,bilma-tarifa-2026-01-08
+315,114,TOY Cabezal S DISCO de serie - sa:27 Instalado,TOY Cabezal S DISCO de serie - sa:27 Instalado,ca,cabezales,237.83,196.55,TOY,1,0,1,bilma-tarifa-2026-01-08
+316,1621,TOY Cabezal S PUNTOS de serie - sa:27,TOY Cabezal S PUNTOS de serie - sa:27,ca,cabezales,166.31,137.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+317,2090,TOY Cabezal S PUNTOS de serie - sa:27 Instalado,TOY Cabezal S PUNTOS de serie - sa:27 Instalado,ca,cabezales,226.81,187.45,TOY,1,0,1,bilma-tarifa-2026-01-08
+318,1049,TOY Cierre C DISCO de serie - sa:27 (cabezal + base + soporte),TOY Cierre C DISCO de serie - sa:27 (cabezal + base + soporte),ca,cierres,273.48,226.02,TOY,0,0,1,bilma-tarifa-2026-01-08
+319,20,TOY Cierre C DISCO de serie - sa:27 Instalado (cabezal + base + soporte),TOY Cierre C DISCO de serie - sa:27 Instalado (cabezal + base + soporte),ca,cierres,342.45,283.02,TOY,1,0,1,bilma-tarifa-2026-01-08
+320,1772,TOY Cierre C PUNTOS de serie - sa:27 (cabezal + base + soporte),TOY Cierre C PUNTOS de serie - sa:27 (cabezal + base + soporte),ca,cierres,262.38,216.84,TOY,0,0,1,bilma-tarifa-2026-01-08
+321,2431,TOY Cierre C PUNTOS de serie - sa:27 Instalado (cabezal + base + soporte),TOY Cierre C PUNTOS de serie - sa:27 Instalado (cabezal + base + soporte),ca,cierres,331.35,273.84,TOY,1,0,1,bilma-tarifa-2026-01-08
+322,3556,TOY Cierre CRD DISCO de serie Cristal 10 mm,TOY Cierre CRD DISCO de serie Cristal 10 mm,ca,cierres,289.73,239.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+323,1760,TOY Cierre CRD PUNTOS de serie Cristal 10 mm,TOY Cierre CRD PUNTOS de serie Cristal 10 mm,ca,cierres,255.37,211.05,TOY,0,0,1,bilma-tarifa-2026-01-08
+324,1753,TOY Cierre GA DISCO de serie - sa:28 (cabezal + base),TOY Cierre GA DISCO de serie - sa:28 (cabezal + base),ca,cierres,233.13,192.67,TOY,0,0,1,bilma-tarifa-2026-01-08
+325,2632,TOY Cierre GA DISCO de serie - sa:28 Instalado (cabezal + base),TOY Cierre GA DISCO de serie - sa:28 Instalado (cabezal + base),ca,cierres,302.10,249.67,TOY,1,0,1,bilma-tarifa-2026-01-08
+326,2194,TOY Cierre GA PUNTOS de serie - sa:28 (cabezal + base),TOY Cierre GA PUNTOS de serie - sa:28 (cabezal + base),ca,cierres,211.77,175.02,TOY,0,0,1,bilma-tarifa-2026-01-08
+327,930,TOY Cierre GA PUNTOS de serie - sa:28 Instalado (cabezal + base),TOY Cierre GA PUNTOS de serie - sa:28 Instalado (cabezal + base),ca,cierres,280.74,232.02,TOY,1,0,1,bilma-tarifa-2026-01-08
+328,712,TOY Cierre GM DISCO de serie - sa:22 (cabezal + base),TOY Cierre GM DISCO de serie - sa:22 (cabezal + base),ca,cierres,205.82,170.10,TOY,0,0,1,bilma-tarifa-2026-01-08
+329,3762,TOY Cierre GM DISCO de serie - sa:22 Instalado (cabezal + base),TOY Cierre GM DISCO de serie - sa:22 Instalado (cabezal + base),ca,cierres,274.79,227.10,TOY,1,0,1,bilma-tarifa-2026-01-08
+330,2540,TOY Cierre GM PUNTOS de serie - sa:22 (cabezal + base),TOY Cierre GM PUNTOS de serie - sa:22 (cabezal + base),ca,cierres,194.28,160.56,TOY,0,0,1,bilma-tarifa-2026-01-08
+331,1076,TOY Cierre GM PUNTOS de serie - sa:22 Instalado (cabezal + base),TOY Cierre GM PUNTOS de serie - sa:22 Instalado (cabezal + base),ca,cierres,263.25,217.56,TOY,1,0,1,bilma-tarifa-2026-01-08
+332,183,TOY Cierre PB DISCO de serie - sa:26 (cabezal + base),TOY Cierre PB DISCO de serie - sa:26 (cabezal + base),ca,cierres,250.36,206.91,TOY,0,0,1,bilma-tarifa-2026-01-08
+333,2643,TOY Cierre PB DISCO de serie - sa:26 Instalado (cabezal + base),TOY Cierre PB DISCO de serie - sa:26 Instalado (cabezal + base),ca,cierres,331.43,273.91,TOY,1,0,1,bilma-tarifa-2026-01-08
+334,2226,TOY Cierre PB PUNTOS de serie - sa:26 (cabezal + base),TOY Cierre PB PUNTOS de serie - sa:26 (cabezal + base),ca,cierres,239.29,197.76,TOY,0,0,1,bilma-tarifa-2026-01-08
+335,2614,TOY Cierre PB PUNTOS de serie - sa:26 Instalado (cabezal + base),TOY Cierre PB PUNTOS de serie - sa:26 Instalado (cabezal + base),ca,cierres,320.36,264.76,TOY,1,0,1,bilma-tarifa-2026-01-08
+336,1050,TOY Cierre S DISCO de serie - sa:27 (cabezal + base),TOY Cierre S DISCO de serie - sa:27 (cabezal + base),ca,cierres,249.32,206.05,TOY,0,0,1,bilma-tarifa-2026-01-08
+337,2897,TOY Cierre S DISCO de serie - sa:27 Instalado (cabezal + base),TOY Cierre S DISCO de serie - sa:27 Instalado (cabezal + base),ca,cierres,318.29,263.05,TOY,1,0,1,bilma-tarifa-2026-01-08
+338,2143,TOY Cierre S PUNTOS de serie - sa:27 (cabezal + base),TOY Cierre S PUNTOS de serie - sa:27 (cabezal + base),ca,cierres,238.31,196.95,TOY,0,0,1,bilma-tarifa-2026-01-08
+339,2641,TOY Cierre S PUNTOS de serie - sa:27 Instalado (cabezal + base),TOY Cierre S PUNTOS de serie - sa:27 Instalado (cabezal + base),ca,cierres,307.28,253.95,TOY,1,0,1,bilma-tarifa-2026-01-08
+340,3563,TOY Cierre TTE. KP DISCO de serie,TOY Cierre TTE. KP DISCO de serie,ca,cierres,152.74,126.23,TOY,0,0,1,bilma-tarifa-2026-01-08
+341,2127,TOY Cierre TTE. PL DISCO de serie,TOY Cierre TTE. PL DISCO de serie,ca,cierres,208.10,171.98,TOY,0,0,1,bilma-tarifa-2026-01-08
+342,724,TOY Cierre TTE. PL PUNTOS de serie,TOY Cierre TTE. PL PUNTOS de serie,ca,cierres,199.13,164.57,TOY,0,0,1,bilma-tarifa-2026-01-08
+343,3750,TOY Cierre TTE. TC2 PUNTOS de serie,TOY Cierre TTE. TC2 PUNTOS de serie,ca,cierres,182.69,150.98,TOY,0,0,1,bilma-tarifa-2026-01-08
+344,2773,TOY Cierre TTE. TC3 PUNTOS de serie,TOY Cierre TTE. TC3 PUNTOS de serie,ca,cierres,206.24,170.45,TOY,0,0,1,bilma-tarifa-2026-01-08
+345,5049,TOY Cierre TTE. TC4 PUNTOS de serie,TOY Cierre TTE. TC4 PUNTOS de serie,ca,cierres,176.96,146.25,TOY,0,0,1,bilma-tarifa-2026-01-08
+346,2636,TOY Cierre TTE. TR-1 DISCO de serie,TOY Cierre TTE. TR-1 DISCO de serie,ca,cierres,190.55,157.48,TOY,0,0,1,bilma-tarifa-2026-01-08
+347,3429,TOY Cierre TTE. TR-2 DISCO de serie,TOY Cierre TTE. TR-2 DISCO de serie,ca,cierres,190.55,157.48,TOY,0,0,1,bilma-tarifa-2026-01-08
+348,2839,TOY Cierre TTE. TR-2a DISCO de serie,TOY Cierre TTE. TR-2a DISCO de serie,ca,cierres,195.48,161.55,TOY,0,0,1,bilma-tarifa-2026-01-08
+349,2637,TOY Cierre TTE. TR-3 DISCO de serie,TOY Cierre TTE. TR-3 DISCO de serie,ca,cierres,190.55,157.48,TOY,0,0,1,bilma-tarifa-2026-01-08
+350,174,TOY Cierre TTE. TR-4 DISCO de serie,TOY Cierre TTE. TR-4 DISCO de serie,ca,cierres,190.55,157.48,TOY,0,0,1,bilma-tarifa-2026-01-08
+351,2196,TOY Cierre TTE. TR-E DISCO de serie,TOY Cierre TTE. TR-E DISCO de serie,ca,cierres,210.10,173.64,TOY,0,0,1,bilma-tarifa-2026-01-08
+352,3509,TOY Cierre TTE. TRF-2 PUNTOS de serie,TOY Cierre TTE. TRF-2 PUNTOS de serie,ca,cierres,183.81,151.91,TOY,0,0,1,bilma-tarifa-2026-01-08
+353,625,TOY Cierre TTE. TR-P DISCO de serie,TOY Cierre TTE. TR-P DISCO de serie,ca,cierres,170.61,141.00,TOY,0,0,1,bilma-tarifa-2026-01-08

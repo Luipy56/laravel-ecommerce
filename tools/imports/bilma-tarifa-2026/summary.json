@@ -1,0 +1,21 @@
+{
+  "mapped": 351,
+  "skipped": 15,
+  "categories": {
+    "accesorios": 25,
+    "kits": 4,
+    "bases": 36,
+    "cabezales": 113,
+    "cierres": 159,
+    "cilindros": 5,
+    "copias-llaves": 4,
+    "servicios": 1,
+    "llaves": 4
+  },
+  "brands": {
+    "BILMA": 263,
+    "CASAS": 18,
+    "TOY": 69,
+    "(none)": 1
+  }
+}

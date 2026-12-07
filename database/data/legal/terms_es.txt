@@ -9,7 +9,7 @@ Estas Condiciones generales de venta («Condiciones») regulan los contratos a d
 Estas Condiciones no sustituyen el Aviso legal (LSSI) ni la Política de privacidad. Al confirmar una compra, el Cliente acepta estas Condiciones.
 
 2. PRODUCTOS Y SERVICIOS
-La tienda ofrece productos y servicios de cerrajería y afines según se describen en cada ficha de producto. Las imágenes son ilustrativas; pueden existir diferencias menores. Las soluciones a medida / personalizadas pueden seguir un proceso de presupuesto separado y pueden quedar excluidas del derecho de desistimiento estándar — [POR ESPECIFICAR].
+La tienda ofrece productos y servicios de cerrajería y afines según se describen en cada ficha de producto. Las imágenes son ilustrativas; pueden existir diferencias menores. Las soluciones a medida / personalizadas pueden seguir un proceso de presupuesto separado y pueden quedar excluidas del derecho legal de desistimiento conforme a la normativa aplicable (por ejemplo, bienes hechos según las especificaciones del consumidor o claramente personalizados).
 
 3. PRECIOS E IVA
 Los precios se indican en euros (€) e incluyen el IVA español aplicable salvo que se indique lo contrario. Los gastos de envío e instalación (si los hay) se muestran antes de confirmar el pedido. El Vendedor puede actualizar los precios del catálogo en cualquier momento; los cambios no afectan a los pedidos ya confirmados.
@@ -33,14 +33,16 @@ El Vendedor no almacena números completos de tarjeta. Los datos de pago los tra
 Zona de envío: área de Barcelona. Como orientación general, los pedidos realizados antes del mediodía suelen prepararse para entrega al día siguiente; en caso contrario, la entrega suele ser dentro de la misma semana, sujeta a stock y logística. Los plazos son aproximados y no están garantizados. Los gastos de envío se calculan y muestran antes de la confirmación. El riesgo de pérdida o daño se transmite de acuerdo con la normativa de consumidores aplicable para los consumidores, y según lo pactado para los profesionales.
 
 7. DERECHO DE DESISTIMIENTO Y DEVOLUCIONES
-[POR ESPECIFICAR]: si los productos estándar del catálogo disfrutan del plazo legal de desistimiento de 14 días para consumidores según el TRLGDCU / normativa de contratación a distancia española, y si las soluciones a medida / personalizadas quedan excluidas.
-[POR ESPECIFICAR]: quién asume los gastos de envío de la devolución.
-[POR ESPECIFICAR]: plazo de reembolso después de que el Vendedor reciba e inspeccione los bienes devueltos.
-Hasta que estos puntos se confirmen, los Clientes pueden contactar con empresa@serralleriasolidaria.cat o +34 600 500 517 para solicitar instrucciones de devolución/desistimiento para su pedido concreto. Los bienes defectuosos o no conformes se gestionan bajo la garantía legal (véase el apartado 8), independiente del desistimiento.
+Los consumidores que celebren un contrato a distancia con el Vendedor tienen el derecho legal de desistimiento conforme a la normativa española y de la UE vigente (típicamente 14 días naturales desde la entrega para la mayoría de los bienes), sin necesidad de indicar motivo. Se aplican las excepciones previstas por la ley — por ejemplo, bienes hechos según las especificaciones del consumidor o claramente personalizados (soluciones a medida / personalizadas).
+Cómo desistir: contacte con empresa@serralleriasolidaria.cat o +34 600 500 517 dentro del plazo legal y siga las instrucciones de devolución facilitadas para el pedido.
+Gastos de envío de la devolución:
+- Si la devolución se debe a un error del Vendedor (artículo erróneo, defectuoso o dañado, u otro error imputable al Vendedor), SERRALLERIA SOLIDARIA S.L. asume los gastos de envío de la devolución.
+- Si la devolución se debe a la decisión del Cliente o a culpa del Cliente (cambio de opinión, pedido erróneo del Cliente, etc.), el Cliente asume los gastos de envío de la devolución.
+Reembolsos: el Vendedor reembolsará dentro del plazo exigido por la normativa aplicable (comúnmente 14 días desde el día en que el Vendedor es informado del desistimiento y/o recibe los bienes devueltos, según corresponda). Los bienes defectuosos o no conformes también se gestionan bajo la garantía legal (véase el apartado 8), independiente del desistimiento.
 
 8. GARANTÍA LEGAL Y GARANTÍA COMERCIAL
-Los consumidores disfrutan de la garantía legal de conformidad conforme a la normativa española y de la UE aplicable (generalmente 3 años para bienes de consumo nuevos). Los remedios pueden incluir reparación, sustitución, reducción del precio o resolución del contrato, según disponga la ley.
-Garantía comercial adicional más allá de la garantía legal: [POR ESPECIFICAR].
+Los consumidores disfrutan de la garantía legal de conformidad tal como la presenta el Vendedor: 2 años desde la entrega conforme a la normativa de consumo española y de la UE aplicada por esta tienda. Los remedios pueden incluir reparación, sustitución, reducción del precio o resolución del contrato, según disponga la ley.
+Posible garantía comercial ampliada (hasta 5 años mediante el «sello» del producto): [POR ESPECIFICAR] — aún no se ofrece hasta que la tienda publique el programa de sello.
 
 9. RESPONSABILIDAD
 El Vendedor responde de acuerdo con las normas imperativas de protección de los consumidores y de responsabilidad por el producto. En la medida permitida por la ley, el Vendedor no responde de los daños derivados de una instalación o uso indebidos contrarios a las instrucciones, de fuerza mayor o de retrasos causados por transportistas o terceros fuera del control razonable del Vendedor. Nada de estas Condiciones limita la responsabilidad por fraude, dolo o muerte/lesiones personales causadas por negligencia cuando esa limitación sea ilícita.

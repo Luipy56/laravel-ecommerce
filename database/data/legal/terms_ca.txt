@@ -9,7 +9,7 @@ Aquestes Condicions generals de venda («Condicions») regulen els contractes a 
 Aquestes Condicions no substitueixen l'Avís legal (LSSI) ni la Política de privacitat. En confirmar una compra, el Client accepta aquestes Condicions.
 
 2. PRODUCTES I SERVEIS
-La botiga ofereix productes i serveis de serralleria i afins tal com es descriuen a cada fitxa de producte. Les imatges són il·lustratives; poden existir diferències menors. Les solucions a mida / personalitzades poden seguir un procés de pressupost separat i poden quedar excloses del dret de desistiment estàndard — [POR ESPECIFICAR].
+La botiga ofereix productes i serveis de serralleria i afins tal com es descriuen a cada fitxa de producte. Les imatges són il·lustratives; poden existir diferències menors. Les solucions a mida / personalitzades poden seguir un procés de pressupost separat i poden quedar excloses del dret legal de desistiment d'acord amb la normativa aplicable (per exemple, béns fets segons les especificacions del consumidor o clarament personalitzats).
 
 3. PREUS I IVA
 Els preus s'indiquen en euros (€) i inclouen l'IVA espanyol aplicable tret que s'indiqui el contrari. Les despeses d'enviament i instal·lació (si n'hi ha) es mostren abans de confirmar la comanda. El Venedor pot actualitzar els preus del catàleg en qualsevol moment; els canvis no afecten les comandes ja confirmades.
@@ -33,14 +33,16 @@ El Venedor no emmagatzema números complets de targeta. Les dades de pagament le
 Zona d'enviament: àrea de Barcelona. Com a orientació general, les comandes fetes abans del migdia se solen preparar per a lliurament l'endemà; altrament, el lliurament sol ser dins de la mateixa setmana, subjecte a estoc i logística. Els terminis són aproximats i no estan garantits. Les despeses d'enviament es calculen i es mostren abans de la confirmació. El risc de pèrdua o dany es transmet d'acord amb la normativa de consumidors aplicable per als consumidors, i segons el pactat per als professionals.
 
 7. DRET DE DESISTIMENT I DEVOLUCIONS
-[POR ESPECIFICAR]: si els productes estàndard del catàleg gaudeixen del termini legal de desistiment de 14 dies per a consumidors segons el TRLGDCU / normativa de contractació a distància espanyola, i si les solucions a mida / personalitzades queden excloses.
-[POR ESPECIFICAR]: qui assumeix les despeses d'enviament de la devolució.
-[POR ESPECIFICAR]: termini de reemborsament després que el Venedor rebi i inspecta els béns retornats.
-Fins que aquests punts es confirmin, els Clients poden contactar amb empresa@serralleriasolidaria.cat o +34 600 500 517 per sol·licitar instruccions de devolució/desistiment per a la seva comanda concreta. Els béns defectuosos o no conformes es gestionen sota la garantia legal (vegeu l'apartat 8), independent del desistiment.
+Els consumidors que celebrin un contracte a distància amb el Venedor tenen el dret legal de desistiment d'acord amb la normativa espanyola i de la UE vigent (típicament 14 dies naturals des del lliurament per a la majoria de béns), sense haver d'indicar cap motiu. S'apliquen les excepcions previstes per la llei — per exemple, béns fets segons les especificacions del consumidor o clarament personalitzats (solucions a mida / personalitzades).
+Com desistir: contacteu amb empresa@serralleriasolidaria.cat o +34 600 500 517 dins del termini legal i seguiu les instruccions de devolució facilitades per a la comanda.
+Despeses d'enviament de la devolució:
+- Si la devolució és per error del Venedor (article erroni, defectuós o danyat, o un altre error imputable al Venedor), SERRALLERIA SOLIDARIA S.L. assumeix les despeses d'enviament de la devolució.
+- Si la devolució és per decisió del Client o per culpa del Client (canvi d'opinió, comanda errònia del Client, etc.), el Client assumeix les despeses d'enviament de la devolució.
+Reemborsaments: el Venedor reemborsarà dins del termini exigit per la normativa aplicable (comunament 14 dies des del dia en què el Venedor és informat del desistiment i/o rep els béns retornats, segons correspongui). Els béns defectuosos o no conformes també es gestionen sota la garantia legal (vegeu l'apartat 8), independent del desistiment.
 
 8. GARANTIA LEGAL I GARANTIA COMERCIAL
-Els consumidors gaudeixen de la garantia legal de conformitat d'acord amb la normativa espanyola i de la UE aplicable (generalment 3 anys per a béns de consum nous). Els remeis poden incloure reparació, substitució, reducció del preu o resolució del contracte, segons disposi la llei.
-Garantia comercial addicional més enllà de la garantia legal: [POR ESPECIFICAR].
+Els consumidors gaudeixen de la garantia legal de conformitat tal com la presenta el Venedor: 2 anys des del lliurament d'acord amb la normativa de consum espanyola i de la UE aplicada per aquesta botiga. Els remeis poden incloure reparació, substitució, reducció del preu o resolució del contracte, segons disposi la llei.
+Possible garantia comercial ampliada (fins a 5 anys mitjançant el «segell» del producte): [POR ESPECIFICAR] — encara no s'ofereix fins que la botiga publiqui el programa de segell.
 
 9. RESPONSABILITAT
 El Venedor respon d'acord amb les normes imperatives de protecció dels consumidors i de responsabilitat pel producte. En la mesura permesa per la llei, el Venedor no respon dels danys derivats d'una instal·lació o ús indeguts contraris a les instruccions, de força major o de retards causats per transportistes o tercers fora del control raonable del Venedor. Res d'aquestes Condicions limita la responsabilitat per frau, dol o mort/lesions personals causades per negligència quan aquesta limitació sigui il·lícita.

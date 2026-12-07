@@ -9,7 +9,7 @@ These General Terms and Conditions of Sale ("Terms") govern distance contracts c
 These Terms do not replace the Legal Notice (LSSI) or the Privacy Policy. By confirming a purchase, the Customer accepts these Terms.
 
 2. PRODUCTS AND SERVICES
-The shop offers locksmith and related products and services as described on each product page. Product images are illustrative; minor differences may occur. Custom / bespoke / personalized solutions may follow a separate quotation process and may be excluded from the standard right of withdrawal — [POR ESPECIFICAR].
+The shop offers locksmith and related products and services as described on each product page. Product images are illustrative; minor differences may occur. Custom / bespoke / personalized solutions may follow a separate quotation process and may be excluded from the statutory right of withdrawal under applicable law (for example goods made to the consumer's specifications or clearly personalised).
 
 3. PRICES AND VAT
 Prices are shown in euros (€) and include applicable Spanish VAT unless otherwise stated. Shipping and installation fees (if any) are shown before order confirmation. The Seller may update catalogue prices at any time; changes do not affect orders already confirmed.
@@ -33,14 +33,16 @@ The Seller does not store full card numbers. Payment data is processed by the co
 Shipping zone: Barcelona area. As a general guide, orders placed before midday are typically prepared for next-day delivery; otherwise delivery is usually within the same week, subject to stock and logistics. Delivery times are approximate and not guaranteed. Shipping costs are calculated and displayed before confirmation. Risk of loss or damage passes according to applicable consumer law for consumers, and as agreed for professionals.
 
 7. RIGHT OF WITHDRAWAL AND RETURNS
-[POR ESPECIFICAR]: whether standard catalogue goods benefit from the statutory 14-day withdrawal period for consumers under Spanish TRLGDCU / distance-selling rules, and whether bespoke / personalized solutions are excluded.
-[POR ESPECIFICAR]: who pays return shipping costs.
-[POR ESPECIFICAR]: refund timeline after the Seller receives and inspects the returned goods.
-Until those points are confirmed, Customers may contact empresa@serralleriasolidaria.cat or +34 600 500 517 to request return/withdrawal instructions for their specific order. Defective or non-conforming goods are handled under the legal guarantee (see section 8), which is independent of withdrawal.
+Consumers who conclude a distance contract with the Seller have the statutory right of withdrawal under Spanish and EU law currently in force (typically 14 calendar days from delivery for most goods), without needing to state a reason. Exceptions under applicable law apply — for example goods made to the consumer's specifications or clearly personalised (bespoke / personalized solutions).
+How to withdraw: contact empresa@serralleriasolidaria.cat or +34 600 500 517 within the legal period and follow the return instructions provided for the order.
+Return shipping costs:
+- If the return is due to the Seller's error (wrong, defective, or damaged item, or other mistake attributable to the Seller), SERRALLERIA SOLIDARIA S.L. pays return shipping.
+- If the return is due to the Customer's decision or the Customer's fault (change of mind, wrong order by the Customer, etc.), the Customer pays return shipping.
+Refunds: the Seller will refund within the period required by applicable law (commonly 14 days from the day the Seller is informed of the withdrawal and/or receives the returned goods, as applicable). Defective or non-conforming goods are also handled under the legal guarantee (see section 8), which is independent of withdrawal.
 
 8. LEGAL GUARANTEE AND COMMERCIAL WARRANTY
-Consumers benefit from the legal guarantee of conformity under applicable Spanish and EU law (generally 3 years for new consumer goods). Remedies may include repair, replacement, price reduction, or contract termination, as provided by law.
-Extra commercial warranty beyond the legal guarantee: [POR ESPECIFICAR].
+Consumers benefit from the legal guarantee of conformity as presented by the Seller: 2 years from delivery under applicable Spanish and EU consumer rules as applied by this shop. Remedies may include repair, replacement, price reduction, or contract termination, as provided by law.
+Possible commercial extended warranty (up to 5 years via product "seal"): [POR ESPECIFICAR] — not offered until the shop publishes a seal programme.
 
 9. LIABILITY
 The Seller is liable according to mandatory consumer protection and product liability rules. To the extent permitted by law, the Seller is not liable for damages arising from improper installation or use contrary to instructions, force majeure, or delays caused by carriers or third parties outside the Seller's reasonable control. Nothing in these Terms limits liability for fraud, willful misconduct, or death/personal injury caused by negligence where such limitation is unlawful.

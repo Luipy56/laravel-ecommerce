@@ -8,7 +8,7 @@
 Registro Mercantil de Barcelona, Tomo 46725, folio 199, Hoja B-528978, Inscripción 1  
 Calle Diputació, 426, 4rt 2ª, C.P. 08013 Barcelona · +34 600 500 517  
 Contact for data protection matters: empresa@serralleriasolidaria.cat  
-DPO: `[POR ESPECIFICAR]`
+DPO: **Sandra Gobeaux** · Directora Territorial Catalunya i Balears · Grupo Data · `sandra.gobeaux@grupodata.es` · [grupodata.es](https://grupodata.es) (phone: not published)
 
 ---
 

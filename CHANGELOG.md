@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.53] - 2026-12-07
+
+### Changed
+- **Legal fill (admin answers):** Privacy DPO set to Sandra Gobeaux / Grupo Data / `sandra.gobeaux@grupodata.es` (en/ca/es); Terms of Sale withdrawal (14 days), return-shipping split, refund-per-law, and 2-year guarantee wording; extended product “seal” warranty still `[POR ESPECIFICAR]`; additive upsert migration `2026_12_07_174600_*`; `LegalPagesContentTest` + `docs/gdpr-compliance.md` updated.
+
 ## [0.2.52] - 2026-12-07
 
 ### Changed

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.52] - 2026-12-07
+
+### Changed
+- **autoagents:** Archived CLOSED legal FEAT tasks **1706–1709** (EN legal pack, checkout/register consents, CA/ES translations, `/web/` legal align) under `autoagents/tasks/done/2026/12/07/`.
+
 ## [0.2.51] - 2026-12-07
 
 ### Changed

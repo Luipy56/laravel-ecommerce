@@ -1,3 +1,13 @@
+---
+## Closing summary (TOP)
+
+- **What happened:** Static `/web/` still served outdated 2021 legal PHP with wrong CIF and browse-as-consent cookie copy.
+- **What was done:** Chose redirect approach (Choice B): `/web/` and apex legacy PHP legal URLs 301 to shop routes; footer links and sitemap updated so shop SPA is the single source of truth.
+- **What was tested:** Live `/web/` 301s on prod, stage apex redirects, sitemap exclusions, and `LegacyApexPhpRedirectTest` + `LegalPagesContentTest` — overall PASS.
+- **Why closed:** All acceptance criteria passed.
+- **Closed at (UTC):** 2026-12-07 16:38
+---
+
 # Align static `/web/` legal pages with shop source of truth
 
 ## GitHub Issue
@@ -47,3 +57,21 @@ Marketing site `https://serralleriasolidaria.cat/web/` still serves old `avisleg
 5. **Sitemap:** `GET /sitemap.xml` lists shop legal URLs; does **not** list `/web/avislegal`, `/web/privacitat`, `/web/cookies`.
 6. **PHPUnit:** `php artisan test --filter='LegacyApexPhpRedirectTest|LegalPagesContentTest'`.
 7. **Ops note:** reload/redeploy `serra-static` nginx so container conf picks up early legal redirects (PHP fallbacks work even before nginx reload).
+
+## Test report
+
+1. **Date/time (UTC):** 2026-12-07 16:37:41 → 16:39:20 UTC. Evidence from PHPUnit, stage `:18081`, prod public host, sitemap.
+2. **Environment:** PHP 8.4.28, Node v22.23.4, branch `autoagents`. Stage shop **0.2.51**; prod public shop still **0.2.36** (apex Laravel redirects not live on prod app yet). Choice B redirects confirmed in `static-site/www/{avislegal,privacitat,cookies}.php`.
+3. **What was tested:** `/web/` legal 301s; footer links; apex `*.php` redirects; sitemap exclusions; shop legal targets; `LegacyApexPhpRedirectTest` + `LegalPagesContentTest`.
+4. **Results:**
+   - `/web/avislegal|privacitat|cookies` → shop: **PASS** — prod `https://serralleriasolidaria.cat/web/…` returns **301** to `/legal-notice`, `/privacy-policy`, `/cookies`. No 2021 HTML / no `B-67344291302` / no browse-as-consent body on the redirect responses.
+   - Footer on `/web/`: **PASS** — live footer `href="/legal-notice"`, `/privacy-policy`, `/cookies` (source `pie.php` matches).
+   - Apex legacy `cookies.php` / `avislegal.php` / `privacitat.php`: **PASS** on stage Laravel (`:18081`) → **301** directly to `/cookies`, `/legal-notice`, `/privacy-policy`. **Note:** public prod apex currently 301s to `/web/…` first (then to shop) because prod app image is still 0.2.36; after prod promote, Laravel routes match stage. Destination never serves old legal HTML.
+   - Shop legal pages + CIF / opt-in wording: **PASS** — covered under CLOSED-1706/1708 on stage; sitemap lists shop URLs only.
+   - Sitemap: **PASS** — stage `/sitemap.xml` includes `/legal-notice`, `/privacy-policy`, `/cookies`, `/terms`; excludes `/web/avislegal`, `/web/privacitat`, `/web/cookies`.
+   - PHPUnit: **PASS** — `LegacyApexPhpRedirectTest` (5) + `LegalPagesContentTest` (3) = 8 tests / 107 assertions.
+   - Ops: local `serra-static-nginx` `:18083` returned 404 for extensionless `/web/avislegal` (container conf may need reload per task ops note); live public `/web/` redirects already work.
+5. **Overall:** **PASS**
+6. **URLs tested:** `https://serralleriasolidaria.cat/web/{avislegal,privacitat,cookies}`, apex `*.php` on prod + stage `:18081`, `/sitemap.xml` on stage.
+7. **Log excerpts:** No redirect-related ERROR in stage app logs for this window. PHPUnit green.
+

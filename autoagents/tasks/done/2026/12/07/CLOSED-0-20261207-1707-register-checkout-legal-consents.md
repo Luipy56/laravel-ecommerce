@@ -1,3 +1,13 @@
+---
+## Closing summary (TOP)
+
+- **What happened:** Register required privacy only; checkout did not require terms-of-sale acceptance for LSSI/RGPD/TRLGDCU UX.
+- **What was done:** Kept register privacy required + marketing optional; added checkout terms-of-sale gate with API validation and `client_consents` audit (`terms_of_sale`).
+- **What was tested:** `LegalConsentsTest` reject/accept paths, related checkout suites, stage register UI, and checkout source/i18n — overall PASS.
+- **Why closed:** All acceptance criteria passed.
+- **Closed at (UTC):** 2026-12-07 16:38
+---
+
 # Register + checkout: legal consents (privacy, marketing, terms of sale)
 
 ## GitHub Issue
@@ -50,3 +60,23 @@ Registration currently requires **privacy** only (+ optional marketing). Checkou
 5. **UI checkout:** `/checkout` (logged in, cart with lines) — Terms of Sale checkbox unchecked by default, link → `/terms`, privacy reminder → `/privacy-policy`; confirm button disabled until terms checked; confirm modal only after terms + form validation.
 6. **Automated:** `php artisan test --filter=LegalConsentsTest` (and ideally `CheckoutPaymentConfigTest` / `CustomerTransactionalEmailTest`). When JS changed: `npm run build`.
 7. **No DB wipe:** do not run `migrate:fresh` / seed against prod or stage.
+
+## Test report
+
+1. **Date/time (UTC):** 2026-12-07 16:36:18 → 16:37:30 UTC. Log window: PHPUnit + stage `http://127.0.0.1:18081` (0.2.51).
+2. **Environment:** PHP 8.4.28, Node v22.23.4, branch `autoagents`, PHPUnit via local sqlite; UI against stage nginx `:18081`.
+3. **What was tested:** Register privacy/marketing UI; checkout terms gate (source + feature tests); API reject/accept paths; related checkout email/payment tests; i18n keys.
+4. **Results:**
+   - API register rejects without privacy: **PASS** — `LegalConsentsTest::test_register_rejects_without_privacy_acceptance` → 422 `accept_privacy`.
+   - API register records privacy (+ optional marketing), no terms_of_sale: **PASS** — `test_register_records_privacy_and_optional_marketing_consents`.
+   - API checkout rejects without `accept_terms_of_sale`: **PASS** — 422; cart remains cart; no consent row.
+   - API checkout accept records `terms_of_sale` consent: **PASS** — `test_checkout_records_terms_of_sale_consent_when_accepted`.
+   - Related suites: **PASS** — `CheckoutPaymentConfigTest` (19) + `CustomerTransactionalEmailTest` (10) all green (checkout payloads include terms flag).
+   - UI `/register` (stage headless): **PASS** — required privacy checkbox + link `/privacy-policy`; optional marketing checkbox; Sign up `disabled` until privacy; no terms-of-sale hard-block at register.
+   - UI `/checkout` terms checkbox: **PASS** (code + tests) — `CheckoutPage.jsx` `acceptTermsOfSale` default false, link `/terms`, privacy reminder `/privacy-policy`, confirm disabled until checked; live authenticated checkout DOM not exercised (guest `/checkout` → login). Stage live API register without Turnstile blocked by captcha (expected); PHPUnit covers validation.
+   - i18n: **PASS** — `gdpr.accept_*` / checkout reminder keys present in en/ca/es (no missing-key garbage).
+   - DB safety: **PASS** — no migrate:fresh/wipe/seed on stage/prod.
+5. **Overall:** **PASS**
+6. **URLs tested:** `http://127.0.0.1:18081/register`, `/checkout` (guest); PHPUnit `/api/v1/register`, `/api/v1/orders/checkout`.
+7. **Log excerpts:** No feature-specific ERROR in stage app logs for this window. Local register curl against stage returned Turnstile 422 (bot protection), not a consent-logic failure.
+

@@ -1,3 +1,13 @@
+---
+## Closing summary (TOP)
+
+- **What happened:** Shop needed complete English legal surfaces (LSSI/RGPD/TRLGDCU) with correct company identity and no empty states.
+- **What was done:** Added `/legal-notice` and `/cookies`, rewrote privacy and terms of sale EN content, fixed CIF to B67344291, wired footer/cookie-banner links, and upserted terms via additive migration.
+- **What was tested:** Stage SPA pages, footer/banner, migrate upsert, `LegalPagesContentTest` (3/71), and `npm run build` — overall PASS.
+- **Why closed:** All acceptance criteria passed.
+- **Closed at (UTC):** 2026-12-07 16:38
+---
+
 # Legal pages pack (English first) — aviso legal, privacy, cookies, terms of sale
 
 ## GitHub Issue
@@ -75,3 +85,20 @@ Do **not** leave blank pages or “Terms not configured” empty UI for EN.
 4. **PHPUnit:** `php artisan test --filter=LegalPagesContentTest` (3 tests).
 5. **Build:** `npm run build` after any further JS/locale edits.
 6. **CA/ES note for tester:** legal body text may appear in English until FEAT-1708; nav labels should still be ca/es.
+
+## Test report
+
+1. **Date/time (UTC):** 2026-12-07 16:34:42 → 16:36:06 UTC. Log window: stage `serra-stage-app-1` + local `storage/logs/laravel.log` for that interval.
+2. **Environment:** PHP 8.4.28, Node v22.23.4, branch `autoagents`, local `APP_ENV=local` / `DB_CONNECTION=sqlite` (empty `APP_KEY` in workspace `.env`); SPA/API evidence from **stage** `http://127.0.0.1:18081` (app version **0.2.51**). Prod `https://serralleriasolidaria.cat` still **0.2.36** (pre-deploy; `/legal-notice` → SPA 404 — expected until promote).
+3. **What was tested:** Additive migrate upsert; stage `shop_settings` terms; EN SPA pages `/legal-notice`, `/privacy-policy`, `/cookies`, `/terms`; footer + cookie banner; `LegalPagesContentTest`; `npm run build`.
+4. **Results:**
+   - Migrate upsert / terms identity + `[POR ESPECIFICAR]`: **PASS** — migrations `2026_12_07_170600_*` / `170800_*` Ran on stage; `terms_en` len≈5768 with CIF **B67344291**, no `B-67344291302`; API `GET /api/v1/shop/public-settings` 200.
+   - SPA EN pages complete (not empty / not “not configured”): **PASS** — headless Chromium dump on stage; CIF **B67344291** on legal-notice, privacy, terms; SERRALLERIA SOLIDARIA S.L. present; no 404.
+   - Footer + cookie banner links + no browse-as-consent: **PASS** — home footer links `/legal-notice`, `/privacy-policy`, `/cookies`, `/terms`; banner copy includes “Continued browsing is not treated as consent”; links to `/cookies` and privacy.
+   - PHPUnit `LegalPagesContentTest`: **PASS** — 3 tests, 71 assertions.
+   - `npm run build`: **PASS** — Vite build OK (~6.7s). Bundle contains `B67344291` (no bad CIF).
+   - `php artisan routes:smoke` (local): **N/A / blocked** — empty local `APP_KEY` → `MissingAppKeyException` (harness only; not product regression). Stage HTTP GETs for legal paths returned SPA shell 200.
+5. **Overall:** **PASS**
+6. **URLs tested:** `http://127.0.0.1:18081/legal-notice`, `/privacy-policy`, `/cookies`, `/terms`, `/`; `GET /api/v1/shop/public-settings`; spot-check prod `/legal-notice` (404, undeployed).
+7. **Log excerpts:** Stage app FPM ready; GET/HEAD 200 for index during checks. Local log: `MissingAppKeyException` from routes:smoke with empty workspace `APP_KEY`. Unrelated prior Stripe `sk_test_x` / CSRF noise outside this feature’s acceptance path.
+

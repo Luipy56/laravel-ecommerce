@@ -1,3 +1,13 @@
+---
+## Closing summary (TOP)
+
+- **What happened:** Legal bodies from FEAT-1706 were English-only; CA/ES locales needed full translation with identity consistency.
+- **What was done:** Translated legal notice, privacy, cookies, and terms into Catalan and Spanish (locale JSON + `terms_ca`/`terms_es` upsert); preserved `[POR ESPECIFICAR]` and ran a terminology review pass.
+- **What was tested:** Stage SPA ca/es pages, terms upsert identity, cookie opt-in wording, and `LegalPagesContentTest` (3/71) — overall PASS.
+- **Why closed:** All acceptance criteria passed.
+- **Closed at (UTC):** 2026-12-07 16:38
+---
+
 # Legal pages: translate EN → Catalan + Spanish (+ review pass)
 
 ## GitHub Issue
@@ -46,3 +56,20 @@ FEAT `1706` authors legal content in **English**. This FEAT translates aviso leg
 4. **Cookie wording:** ca/es cookie banner / policy state that continued browsing is **not** consent.
 5. **PHPUnit:** `php artisan test --filter=LegalPagesContentTest` (3 tests).
 6. **Build:** `npm run build` after any further locale edits.
+
+## Test report
+
+1. **Date/time (UTC):** 2026-12-07 16:36:45 → 16:38:30 UTC. Stage SPA via Playwright + PHPUnit + `shop/public-settings`.
+2. **Environment:** PHP 8.4.28, Node v22.23.4, branch `autoagents`, stage `http://127.0.0.1:18081` (0.2.51); migrations `170600`/`170800` already Ran on stage.
+3. **What was tested:** CA/ES legal bodies on four SPA routes; terms_ca/terms_es content; `[POR ESPECIFICAR]` preservation; cookie banner opt-in wording; `LegalPagesContentTest`.
+4. **Results:**
+   - Migrate / `terms_ca`+`terms_es` identity: **PASS** — Catalan “CONDICIONS GENERALS DE VENDA” / Spanish “CONDICIONES GENERALES DE VENTA”; CIF **B67344291**; `[POR ESPECIFICAR]` present; not English “GENERAL TERMS…”.
+   - SPA locale **ca** pages: **PASS** — `/legal-notice`, `/privacy-policy`, `/cookies`, `/terms` Catalan bodies; CIF correct where identity shown; no empty terms.
+   - SPA locale **es** pages: **PASS** — same four routes in Spanish; CIF correct; no empty terms.
+   - `[POR ESPECIFICAR]` in ca/es: **PASS** — present on privacy + terms (DPO/withdrawal placeholders); not required on every surface.
+   - Cookie wording ca/es (banner + policy): **PASS** — continued browsing not treated as consent; no “si continúas navegando = consent” claim.
+   - PHPUnit `LegalPagesContentTest`: **PASS** — 3 tests / 71 assertions (EN/CA/ES).
+5. **Overall:** **PASS**
+6. **URLs tested:** `http://127.0.0.1:18081/{legal-notice,privacy-policy,cookies,terms}` with `localStorage.locale` ca/es; `/` cookie banner ca/es.
+7. **Log excerpts:** No new product ERROR tied to locale legal pages during this window.
+

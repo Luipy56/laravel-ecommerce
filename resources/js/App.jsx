@@ -86,6 +86,8 @@ import ErrorPage from './Pages/ErrorPage';
 import ErrorBoundary from './components/ErrorBoundary';
 import SessionKeepAlive from './components/SessionKeepAlive';
 import PrivacyPolicyPage from './Pages/PrivacyPolicyPage';
+import LegalNoticePage from './Pages/LegalNoticePage';
+import CookiePolicyPage from './Pages/CookiePolicyPage';
 import TermsPage from './Pages/TermsPage';
 
 export default function App() {
@@ -142,7 +144,9 @@ export default function App() {
                   <Route path="mi-solucion" element={<Navigate to="/custom-solution" replace />} />
                   <Route path="my-solution" element={<Navigate to="/custom-solution" replace />} />
                   <Route path="games" element={<GamesPage />} />
+                  <Route path="legal-notice" element={<LegalNoticePage />} />
                   <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+                  <Route path="cookies" element={<CookiePolicyPage />} />
                   <Route path="terms" element={<TermsPage />} />
                   <Route path="session-expired" element={<SessionExpiredPage />} />
                   <Route path="*" element={<NotFoundPage />} />

@@ -1,11 +1,14 @@
 # GDPR / LOPDGDD Compliance
 
-> Version: 2026-05-05 · Applicable law: GDPR (EU 2016/679) + LOPDGDD (Spain)
+> Version: 2026-12-07 · Applicable law: GDPR (EU 2016/679) + LOPDGDD (Spain)
 
 ## 1. Data Controller
 
-**Serralleria Solidària**  
-Contact for data protection matters: empresa@serralleriasolidaria.cat
+**SERRALLERIA SOLIDARIA S.L.** · CIF **B67344291**  
+Registro Mercantil de Barcelona, Tomo 46725, folio 199, Hoja B-528978, Inscripción 1  
+Calle Diputació, 426, 4rt 2ª, C.P. 08013 Barcelona · +34 600 500 517  
+Contact for data protection matters: empresa@serralleriasolidaria.cat  
+DPO: `[POR ESPECIFICAR]`
 
 ---
 
@@ -40,6 +43,7 @@ Contact for data protection matters: empresa@serralleriasolidaria.cat
 | Product reviews and platform trust | Review comment, rating | Legitimate interest (6.1.f) |
 | Marketing communications | Email, name | Consent (6.1.a) — opt-in only |
 | Custom solution service | Contact, address, description, files | Contract / Legitimate interest (6.1.b/f) |
+| Optional analytics (GTM/GA) | Pseudonymous usage metrics | Consent (6.1.a) — cookie banner opt-in |
 
 ---
 
@@ -70,7 +74,7 @@ Consent is recorded in `client_consents` at registration.
 - `accepted`: boolean
 - `ip_address` + `user_agent`: stored at time of consent for audit trail
 
-**Config key:** `app.privacy_policy_version` (default `2026-05-05`).  
+**Config key:** `app.privacy_policy_version` (default `2026-12-07`).  
 Update this key whenever the Privacy Policy content changes materially.
 
 ---
@@ -116,8 +120,10 @@ Scheduled weekly on Sunday at 02:00 (see `routes/console.php`).
 | Processor | Purpose | Privacy URL |
 |---|---|---|
 | Hosting provider | Server infrastructure | [provider URL] |
-| Stripe, Inc. | Payment processing | https://stripe.com/privacy |
-| PayPal Holdings, Inc. | Payment processing | https://www.paypal.com/privacy |
+| Stripe, Inc. | Payment processing (card / Stripe Checkout) | https://stripe.com/privacy |
+| PayPal Holdings, Inc. | Payment processing (when enabled) | https://www.paypal.com/privacy |
+| Revolut | Payment processing (when enabled) | https://www.revolut.com/privacy-policy/ |
+| Google (GTM / Analytics) | Optional analytics after cookie consent | https://policies.google.com/privacy |
 | Email delivery provider | Transactional email | [provider URL] |
 | Backup / DR provider | Disaster recovery | [provider URL] |
 
@@ -127,7 +133,7 @@ Scheduled weekly on Sunday at 02:00 (see `routes/console.php`).
 
 ## 10. International Transfers
 
-Stripe and PayPal process payment data in the US under Standard Contractual Clauses (SCCs) or other GDPR Chapter V-approved mechanisms. No other international transfers currently take place.
+Stripe, PayPal, and/or Revolut (when enabled) may process payment data outside the EEA (including the US) under Standard Contractual Clauses (SCCs) or other GDPR Chapter V-approved mechanisms. Google Analytics / GTM may likewise transfer pseudonymous analytics data when the user has opted in. No other international transfers are intended.
 
 ---
 

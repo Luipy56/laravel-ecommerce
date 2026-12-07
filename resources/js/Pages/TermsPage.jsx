@@ -59,7 +59,13 @@ export default function TermsPage() {
         if (data.success && data.data) {
           const lang = i18n.language?.slice(0, 2) ?? 'ca';
           const key = `terms_${lang}`;
-          const text = data.data[key] || data.data.terms_ca || data.data.terms_es || data.data.terms_en || '';
+          // Prefer requested locale, then EN (legal source of truth), then other locales.
+          const text =
+            data.data[key] ||
+            data.data.terms_en ||
+            data.data.terms_ca ||
+            data.data.terms_es ||
+            '';
           setContent(text);
         }
       })

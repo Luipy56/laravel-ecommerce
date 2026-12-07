@@ -25,6 +25,15 @@
         <loc>{{ $baseUrl }}/games</loc>
     </url>
     <url>
+        <loc>{{ $baseUrl }}/legal-notice</loc>
+    </url>
+    <url>
+        <loc>{{ $baseUrl }}/privacy-policy</loc>
+    </url>
+    <url>
+        <loc>{{ $baseUrl }}/cookies</loc>
+    </url>
+    <url>
         <loc>{{ $baseUrl }}/terms</loc>
     </url>
 

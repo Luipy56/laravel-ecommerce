@@ -72,6 +72,10 @@ export default function CookieConsentBanner({ forceOpen = false, onClose } = {})
 
           <p className="text-xs text-base-content/60">
             {t('cookies.footer_note')}{' '}
+            <Link to="/cookies" className="link link-primary">
+              {t('footer.cookies')}
+            </Link>
+            {' · '}
             <Link to="/privacy-policy" className="link link-primary">
               {t('footer.privacy_policy')}
             </Link>

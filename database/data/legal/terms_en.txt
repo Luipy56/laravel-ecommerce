@@ -1,0 +1,63 @@
+GENERAL TERMS AND CONDITIONS OF SALE
+
+SERRALLERIA SOLIDARIA S.L. · CIF B67344291 · Version: 2026-12-07
+
+1. SCOPE AND IDENTIFICATION
+These General Terms and Conditions of Sale ("Terms") govern distance contracts concluded through the online shop at https://serralleriasolidaria.cat between:
+- The seller: SERRALLERIA SOLIDARIA S.L., CIF B67344291, registered in the Registro Mercantil de Barcelona, Tomo 46725, folio 199, Hoja B-528978, Inscripción 1, with registered office at Calle Diputació, 426, 4rt 2ª, C.P. 08013 Barcelona, Spain; phone +34 600 500 517; email empresa@serralleriasolidaria.cat (the "Seller"); and
+- Any consumer or professional customer who places an order on the shop (the "Customer").
+These Terms do not replace the Legal Notice (LSSI) or the Privacy Policy. By confirming a purchase, the Customer accepts these Terms.
+
+2. PRODUCTS AND SERVICES
+The shop offers locksmith and related products and services as described on each product page. Product images are illustrative; minor differences may occur. Custom / bespoke / personalized solutions may follow a separate quotation process and may be excluded from the standard right of withdrawal — [POR ESPECIFICAR].
+
+3. PRICES AND VAT
+Prices are shown in euros (€) and include applicable Spanish VAT unless otherwise stated. Shipping and installation fees (if any) are shown before order confirmation. The Seller may update catalogue prices at any time; changes do not affect orders already confirmed.
+
+4. ORDER PROCESS
+(1) Browse and add products to the cart.
+(2) Log in or register a customer account.
+(3) Provide or confirm delivery / billing details.
+(4) Choose a payment method and accept these Terms of Sale.
+(5) Confirm the order. The Seller sends an order confirmation by email; that confirmation constitutes acceptance of the sales contract (subject to payment clearance where required).
+The Seller may refuse or cancel an order in case of obvious pricing errors, stock unavailability, fraud suspicion, or incomplete Customer data, and will inform the Customer without undue delay.
+
+5. PAYMENT METHODS
+Payment methods available on the shop (subject to configuration and PSP credentials) may include:
+- Card payments via Stripe (including wallets and, when enabled in Stripe Checkout, Bizum);
+- PayPal;
+- Revolut.
+The Seller does not store full card numbers. Payment data is processed by the corresponding payment service provider. Orders paid by methods that require manual confirmation remain pending until funds are verified.
+
+6. SHIPPING AND DELIVERY
+Shipping zone: Barcelona area. As a general guide, orders placed before midday are typically prepared for next-day delivery; otherwise delivery is usually within the same week, subject to stock and logistics. Delivery times are approximate and not guaranteed. Shipping costs are calculated and displayed before confirmation. Risk of loss or damage passes according to applicable consumer law for consumers, and as agreed for professionals.
+
+7. RIGHT OF WITHDRAWAL AND RETURNS
+[POR ESPECIFICAR]: whether standard catalogue goods benefit from the statutory 14-day withdrawal period for consumers under Spanish TRLGDCU / distance-selling rules, and whether bespoke / personalized solutions are excluded.
+[POR ESPECIFICAR]: who pays return shipping costs.
+[POR ESPECIFICAR]: refund timeline after the Seller receives and inspects the returned goods.
+Until those points are confirmed, Customers may contact empresa@serralleriasolidaria.cat or +34 600 500 517 to request return/withdrawal instructions for their specific order. Defective or non-conforming goods are handled under the legal guarantee (see section 8), which is independent of withdrawal.
+
+8. LEGAL GUARANTEE AND COMMERCIAL WARRANTY
+Consumers benefit from the legal guarantee of conformity under applicable Spanish and EU law (generally 3 years for new consumer goods). Remedies may include repair, replacement, price reduction, or contract termination, as provided by law.
+Extra commercial warranty beyond the legal guarantee: [POR ESPECIFICAR].
+
+9. LIABILITY
+The Seller is liable according to mandatory consumer protection and product liability rules. To the extent permitted by law, the Seller is not liable for damages arising from improper installation or use contrary to instructions, force majeure, or delays caused by carriers or third parties outside the Seller's reasonable control. Nothing in these Terms limits liability for fraud, willful misconduct, or death/personal injury caused by negligence where such limitation is unlawful.
+
+10. CUSTOMER OBLIGATIONS
+The Customer must provide accurate identification, contact, and delivery data required for invoicing and fulfilment, keep login credentials confidential, and use the shop lawfully.
+
+11. COMPLAINTS, CONSUMER ARBITRATION AND ODR
+Complaints: empresa@serralleriasolidaria.cat or +34 600 500 517.
+The Seller is a member of the Consumer Arbitration Board of Catalonia (Junta Arbitral de Consum de Catalunya).
+EU Online Dispute Resolution (ODR) platform: https://ec.europa.eu/consumers/odr/
+
+12. PERSONAL DATA
+Personal data is processed as described in the Privacy Policy available at /privacy-policy. Marketing emails are sent only with prior opt-in consent and can be withdrawn at any time.
+
+13. GOVERNING LAW AND JURISDICTION
+These Terms are governed by Spanish law. Consumers may also benefit from mandatory protections of their habitual residence. Disputes shall be submitted to the competent courts according to applicable law; without prejudice to consumer arbitration where applicable.
+
+14. MODIFICATIONS
+The Seller may update these Terms. The version published on the shop at the time of order confirmation applies to that order. Material changes will be reflected on /terms with an updated version date.

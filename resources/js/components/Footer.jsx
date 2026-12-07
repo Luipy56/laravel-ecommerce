@@ -81,7 +81,9 @@ export default function Footer() {
             <Link to="/products" className="link link-hover text-sm">{t('shop.products')}</Link>
             <Link to="/custom-solution" className="link link-hover text-sm">{t('shop.custom_solution')}</Link>
             <Link to="/faq" className="link link-hover text-sm">{t('shop.faq.nav')}</Link>
+            <Link to="/legal-notice" className="link link-hover text-sm">{t('footer.legal_notice')}</Link>
             <Link to="/privacy-policy" className="link link-hover text-sm">{t('footer.privacy_policy')}</Link>
+            <Link to="/cookies" className="link link-hover text-sm">{t('footer.cookies')}</Link>
             <Link to="/terms" className="link link-hover text-sm">{t('footer.terms')}</Link>
             <button
               type="button"

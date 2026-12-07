@@ -197,4 +197,15 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Privacy policy version (consent audit)
+    |--------------------------------------------------------------------------
+    |
+    | ISO date string recorded on client_consents when privacy is accepted.
+    | Bump when Privacy Policy content changes materially.
+    |
+    */
+    'privacy_policy_version' => env('PRIVACY_POLICY_VERSION', '2026-12-07'),
+
 ];

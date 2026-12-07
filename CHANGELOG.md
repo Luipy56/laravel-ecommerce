@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.47] - 2026-12-07
+
+### Added
+- **Legal pages (EN pack):** shop routes `/legal-notice`, `/cookies`; rewritten `/privacy-policy`; distance-selling Terms of Sale in `shop_settings` (`terms_en` + temporary EN for ca/es) via seeder and additive migration; footer + cookie banner links; CIF **B67344291** / SERRALLERIA SOLIDARIA S.L.; `LegalPagesContentTest`.
+
+### Changed
+- **Privacy / GDPR docs:** controller identity and processors (Stripe, PayPal, Revolut, GTM) updated in `docs/gdpr-compliance.md`; `app.privacy_policy_version` default `2026-12-07`.
+
 ## [0.2.46] - 2026-12-07
 
 ### Added

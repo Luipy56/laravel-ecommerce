@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageTitle from '../components/PageTitle';
 
@@ -38,11 +39,10 @@ export default function PrivacyPolicyPage() {
       <PageTitle title={t('privacy.title')} />
 
       <div className="text-sm text-base-content/70 border-b border-base-300 pb-4 flex flex-col gap-1">
-        <span>{t('privacy.version_date', { date: '2026-05-05' })}</span>
+        <span>{t('privacy.version_date', { date: '2026-12-07' })}</span>
         <span className="text-xs">{t('privacy.lssi_note')}</span>
       </div>
 
-      {/* 1. Data Controller */}
       <Section title={t('privacy.s1_title')}>
         <p>{t('privacy.s1_body')}</p>
         <div className="flex flex-col gap-1 mt-1">
@@ -51,6 +51,7 @@ export default function PrivacyPolicyPage() {
           <InfoRow label={t('privacy.s1_rep')} value={t('privacy.s1_rep_value')} />
           <InfoRow label={t('privacy.s1_address')} value={t('privacy.s1_address_value')} />
           <InfoRow label={t('privacy.s1_phone')} value={t('privacy.s1_phone_value')} />
+          <InfoRow label={t('privacy.s1_dpo')} value={t('privacy.s1_dpo_value')} />
         </div>
         <p>
           {t('privacy.s1_contact')}{' '}
@@ -60,39 +61,20 @@ export default function PrivacyPolicyPage() {
         </p>
       </Section>
 
-      {/* 2. Data We Collect */}
       <Section title={t('privacy.s2_title')}>
         <p>{t('privacy.s2_intro')}</p>
-        <SubSection title={t('privacy.s2_1_title')}>
-          {t('privacy.s2_1_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_2_title')}>
-          {t('privacy.s2_2_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_3_title')}>
-          {t('privacy.s2_3_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_4_title')}>
-          {t('privacy.s2_4_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_5_title')}>
-          {t('privacy.s2_5_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_6_title')}>
-          {t('privacy.s2_6_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_7_title')}>
-          {t('privacy.s2_7_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_8_title')}>
-          {t('privacy.s2_8_body')}
-        </SubSection>
-        <SubSection title={t('privacy.s2_9_title')}>
-          {t('privacy.s2_9_body')}
-        </SubSection>
+        <SubSection title={t('privacy.s2_1_title')}>{t('privacy.s2_1_body')}</SubSection>
+        <SubSection title={t('privacy.s2_2_title')}>{t('privacy.s2_2_body')}</SubSection>
+        <SubSection title={t('privacy.s2_3_title')}>{t('privacy.s2_3_body')}</SubSection>
+        <SubSection title={t('privacy.s2_4_title')}>{t('privacy.s2_4_body')}</SubSection>
+        <SubSection title={t('privacy.s2_5_title')}>{t('privacy.s2_5_body')}</SubSection>
+        <SubSection title={t('privacy.s2_6_title')}>{t('privacy.s2_6_body')}</SubSection>
+        <SubSection title={t('privacy.s2_7_title')}>{t('privacy.s2_7_body')}</SubSection>
+        <SubSection title={t('privacy.s2_8_title')}>{t('privacy.s2_8_body')}</SubSection>
+        <SubSection title={t('privacy.s2_9_title')}>{t('privacy.s2_9_body')}</SubSection>
+        <SubSection title={t('privacy.s2_10_title')}>{t('privacy.s2_10_body')}</SubSection>
       </Section>
 
-      {/* 3. Purposes and Legal Basis */}
       <Section title={t('privacy.s3_title')}>
         <p>{t('privacy.s3_intro')}</p>
         <div className="overflow-x-auto">
@@ -105,47 +87,18 @@ export default function PrivacyPolicyPage() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>{t('privacy.s3_r1_purpose')}</td>
-                <td>{t('privacy.s3_r1_data')}</td>
-                <td>{t('privacy.s3_r1_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r2_purpose')}</td>
-                <td>{t('privacy.s3_r2_data')}</td>
-                <td>{t('privacy.s3_r2_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r3_purpose')}</td>
-                <td>{t('privacy.s3_r3_data')}</td>
-                <td>{t('privacy.s3_r3_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r4_purpose')}</td>
-                <td>{t('privacy.s3_r4_data')}</td>
-                <td>{t('privacy.s3_r4_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r5_purpose')}</td>
-                <td>{t('privacy.s3_r5_data')}</td>
-                <td>{t('privacy.s3_r5_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r6_purpose')}</td>
-                <td>{t('privacy.s3_r6_data')}</td>
-                <td>{t('privacy.s3_r6_basis')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s3_r7_purpose')}</td>
-                <td>{t('privacy.s3_r7_data')}</td>
-                <td>{t('privacy.s3_r7_basis')}</td>
-              </tr>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                <tr key={n}>
+                  <td>{t(`privacy.s3_r${n}_purpose`)}</td>
+                  <td>{t(`privacy.s3_r${n}_data`)}</td>
+                  <td>{t(`privacy.s3_r${n}_basis`)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </Section>
 
-      {/* 4. Retention Periods */}
       <Section title={t('privacy.s4_title')}>
         <p>{t('privacy.s4_intro')}</p>
         <div className="overflow-x-auto">
@@ -158,80 +111,47 @@ export default function PrivacyPolicyPage() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>{t('privacy.s4_r1_cat')}</td>
-                <td>{t('privacy.s4_r1_period')}</td>
-                <td>{t('privacy.s4_r1_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r2_cat')}</td>
-                <td>{t('privacy.s4_r2_period')}</td>
-                <td>{t('privacy.s4_r2_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r3_cat')}</td>
-                <td>{t('privacy.s4_r3_period')}</td>
-                <td>{t('privacy.s4_r3_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r4_cat')}</td>
-                <td>{t('privacy.s4_r4_period')}</td>
-                <td>{t('privacy.s4_r4_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r5_cat')}</td>
-                <td>{t('privacy.s4_r5_period')}</td>
-                <td>{t('privacy.s4_r5_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r6_cat')}</td>
-                <td>{t('privacy.s4_r6_period')}</td>
-                <td>{t('privacy.s4_r6_rule')}</td>
-              </tr>
-              <tr>
-                <td>{t('privacy.s4_r7_cat')}</td>
-                <td>{t('privacy.s4_r7_period')}</td>
-                <td>{t('privacy.s4_r7_rule')}</td>
-              </tr>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                <tr key={n}>
+                  <td>{t(`privacy.s4_r${n}_cat`)}</td>
+                  <td>{t(`privacy.s4_r${n}_period`)}</td>
+                  <td>{t(`privacy.s4_r${n}_rule`)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </Section>
 
-      {/* 5. Recipients */}
       <Section title={t('privacy.s5_title')}>
         <p>{t('privacy.s5_intro')}</p>
         <ul className="list-disc list-inside space-y-1">
           <li>{t('privacy.s5_hosting')}</li>
           <li>
             {t('privacy.s5_stripe')}{' '}
-            <a
-              href="https://stripe.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link link-primary"
-            >
+            <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="link link-primary">
               stripe.com/privacy
             </a>
           </li>
           <li>
             {t('privacy.s5_paypal')}{' '}
-            <a
-              href="https://www.paypal.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link link-primary"
-            >
+            <a href="https://www.paypal.com/privacy" target="_blank" rel="noopener noreferrer" className="link link-primary">
               paypal.com/privacy
             </a>
           </li>
+          <li>
+            {t('privacy.s5_revolut')}{' '}
+            <a href="https://www.revolut.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="link link-primary">
+              revolut.com/privacy-policy
+            </a>
+          </li>
           <li>{t('privacy.s5_email_provider')}</li>
+          <li>{t('privacy.s5_analytics')}</li>
           <li>{t('privacy.s5_backup')}</li>
         </ul>
         <p className="text-xs text-base-content/60">{t('privacy.s5_note')}</p>
       </Section>
 
-      {/* 6. Security */}
       <Section title={t('privacy.s6_title')}>
         <p>{t('privacy.s6_intro')}</p>
         <ul className="list-disc list-inside space-y-1">
@@ -244,7 +164,6 @@ export default function PrivacyPolicyPage() {
         </ul>
       </Section>
 
-      {/* 7. Your Rights */}
       <Section title={t('privacy.s7_title')}>
         <p>{t('privacy.s7_intro')}</p>
         <ul className="list-disc list-inside space-y-1">
@@ -264,55 +183,37 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           {t('privacy.s7_aepd')}{' '}
-          <a
-            href="https://www.aepd.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link link-primary"
-          >
+          <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" className="link link-primary">
             aepd.es
           </a>
         </p>
       </Section>
 
-      {/* 8. Automated Decision-Making */}
       <Section title={t('privacy.s8_title')}>
         <p>{t('privacy.s8_body')}</p>
       </Section>
 
-      {/* 9. International Transfers */}
       <Section title={t('privacy.s9_title')}>
         <p>{t('privacy.s9_body')}</p>
       </Section>
 
-      {/* 10. Policy Changes */}
       <Section title={t('privacy.s10_title')}>
         <p>{t('privacy.s10_body')}</p>
-      </Section>
-
-      <div className="divider">{t('common.legal_notice', 'Avís Legal · LSSI-CE')}</div>
-
-      {/* 11. Terms of Use */}
-      <Section title={t('privacy.s11_title')}>
-        <p>{t('privacy.s11_body')}</p>
-        <SubSection title={t('privacy.s11_disclaimer_title')}>
-          {t('privacy.s11_disclaimer')}
-        </SubSection>
-      </Section>
-
-      {/* 12. Links Policy */}
-      <Section title={t('privacy.s12_title')}>
-        <p>{t('privacy.s12_body')}</p>
-      </Section>
-
-      {/* 13. Intellectual Property */}
-      <Section title={t('privacy.s13_title')}>
-        <p>{t('privacy.s13_body')}</p>
-      </Section>
-
-      {/* 14. Applicable Law */}
-      <Section title={t('privacy.s14_title')}>
-        <p>{t('privacy.s14_body')}</p>
+        <p>
+          {t('privacy.s10_related')}{' '}
+          <Link to="/legal-notice" className="link link-primary">
+            {t('footer.legal_notice')}
+          </Link>
+          {', '}
+          <Link to="/cookies" className="link link-primary">
+            {t('footer.cookies')}
+          </Link>
+          {', '}
+          <Link to="/terms" className="link link-primary">
+            {t('footer.terms')}
+          </Link>
+          .
+        </p>
       </Section>
     </div>
   );

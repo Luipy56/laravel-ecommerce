@@ -208,4 +208,16 @@ return [
     */
     'privacy_policy_version' => env('PRIVACY_POLICY_VERSION', '2026-12-07'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Terms of sale version (consent audit)
+    |--------------------------------------------------------------------------
+    |
+    | ISO date string recorded on client_consents when terms of sale are
+    | accepted at checkout. Bump when Terms of Sale content changes materially.
+    | Falls back to privacy_policy_version when unset in older env files.
+    |
+    */
+    'terms_of_sale_version' => env('TERMS_OF_SALE_VERSION', env('PRIVACY_POLICY_VERSION', '2026-12-07')),
+
 ];

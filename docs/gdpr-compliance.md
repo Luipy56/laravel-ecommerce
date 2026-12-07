@@ -69,13 +69,14 @@ DPO: `[POR ESPECIFICAR]`
 
 Consent is recorded in `client_consents` at registration.
 
-- `type` values: `privacy_policy`, `marketing`, `cookies_analytics`
-- `version`: ISO date string matching the policy version (e.g. `2026-05-05`)
+- `type` values: `privacy_policy`, `marketing`, `cookies_analytics`, `terms_of_sale`
+- `version`: ISO date string matching the policy / terms version (e.g. `2026-12-07`)
 - `accepted`: boolean
 - `ip_address` + `user_agent`: stored at time of consent for audit trail
 
-**Config key:** `app.privacy_policy_version` (default `2026-12-07`).  
-Update this key whenever the Privacy Policy content changes materially.
+**Config keys:**
+- `app.privacy_policy_version` (default `2026-12-07`) — recorded for privacy (and marketing) at registration. Update whenever the Privacy Policy changes materially.
+- `app.terms_of_sale_version` (default same as privacy version via `TERMS_OF_SALE_VERSION` / `PRIVACY_POLICY_VERSION`) — recorded when the client accepts Terms of Sale at checkout.
 
 ---
 
@@ -99,8 +100,12 @@ Update this key whenever the Privacy Policy content changes materially.
 |---|---|---|
 | Access / portability (DSAR) | `GET /api/v1/profile/export` | Yes (client session) |
 | Erasure / right to be forgotten | `DELETE /api/v1/profile` | Yes (client session) |
+| Erasure (admin-assisted) | `POST /api/v1/admin/clients/{id}/anonymize` | Yes (admin session) |
+| Rectification (admin) | `PUT /api/v1/admin/clients/{id}` (+ contacts/addresses) | Yes (admin session) |
 | Consent history | `GET /api/v1/profile/consents` | Yes (client session) |
 | Rectification | `PUT /api/v1/profile` | Yes + email verified |
+
+Self-service and admin erasure share `App\Services\ClientAnonymizationService` (scrub PII, deactivate, keep orders/payments/invoices).
 
 ---
 

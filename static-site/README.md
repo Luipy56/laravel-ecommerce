@@ -11,7 +11,9 @@ docker compose -f docker-compose.static.yml up -d --build
 # Local smoke: curl -sI http://127.0.0.1:18083/
 ```
 
-Edge Apache proxies the apex host to `127.0.0.1:18083`. Shop stays on `tienda.serralleriasolidaria.cat` → `18080` (Laravel).
+Edge Apache proxies apex `/web/` to `127.0.0.1:18083` and the rest of the apex to Laravel (`18080`).
+
+**Legal pages:** `/web/avislegal`, `/web/privacitat`, and `/web/cookies` **301** to the shop SPA (`/legal-notice`, `/privacy-policy`, `/cookies`). Do not reintroduce standalone legal HTML in this tree — shop React is the source of truth.
 
 ## Contact form
 

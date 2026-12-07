@@ -130,9 +130,9 @@
 				<div class="copyright">
 					<div class="container">
 						<ul class="float-right m-0 list-inline mobile-block">
-							<li><a href="avislegal.php">Avís legal</a></li>
-							<li><a href="privacitat.php">Política de privacitat</a></li>
-							<li><a href="cookies.php">Política de galetes</a></li>
+							<li><a href="/legal-notice">Avís legal</a></li>
+							<li><a href="/privacy-policy">Política de privacitat</a></li>
+							<li><a href="/cookies">Política de galetes</a></li>
 							<li><a href="#" data-serra-cookie-settings>Configuració de cookies</a></li>
 							<!--<li>&bull;</li>
 						</ul>

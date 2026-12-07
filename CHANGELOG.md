@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.2.51] - 2026-12-07
+
+### Changed
+- **Marketing `/web/` legal pages:** `avislegal` / `privacitat` / `cookies` **301** to shop SPA (`/legal-notice`, `/privacy-policy`, `/cookies`); footer links and apex legacy `*.php` redirects updated; removed from marketing sitemap entries. Shop remains single legal source of truth (no browse-as-consent copy).
+
+## [0.2.50] - 2026-12-07
+
+### Added
+- **Legal pages CA/ES:** Catalan and Spanish translations for legal notice, privacy, cookie policy, and Terms of Sale (`terms_ca` / `terms_es` via seeder + additive migration); `[POR ESPECIFICAR]` preserved; `LegalPagesContentTest` asserts per-locale identity and opt-in cookie wording.
+
+## [0.2.49] - 2026-12-07
+
+### Added
+- **Checkout Terms of Sale consent:** required unchecked-by-default checkbox on `CheckoutPage` (link to `/terms` + privacy reminder); API `orders/checkout` requires `accept_terms_of_sale` and records `client_consents` type `terms_of_sale` (`app.terms_of_sale_version`); `LegalConsentsTest` covers register privacy gates and checkout reject/accept paths.
+
+## [0.2.48] - 2026-12-07
+
+### Added
+- **Admin clients edit + GDPR anonymise:** `PUT admin/clients/{id}`, contact/address CRUD, `POST …/anonymize`; shared `ClientAnonymizationService` with storefront profile destroy; editable ficha UI with confirm modals (deactivate vs anonymise); `AdminClientUpdateAnonymizeTest`.
+
 ## [0.2.47] - 2026-12-07
 
 ### Added

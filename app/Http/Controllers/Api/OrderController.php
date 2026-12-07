@@ -47,6 +47,7 @@ class OrderController extends Controller
 
         $rules = [
             'checkout_demo_skip_payment' => ['sometimes', 'boolean'],
+            'accept_terms_of_sale' => ['required', 'accepted'],
             'payment_method' => ($cart->installation_requested && $awaitingInstallationQuote)
                 ? ['nullable', 'string', 'in:'.$checkoutMethodIn]
                 : ($demoSkipActive
@@ -84,6 +85,15 @@ class OrderController extends Controller
                 'code' => 'payment_method_not_configured',
             ], 422);
         }
+
+        $termsVersion = config('app.terms_of_sale_version', config('app.privacy_policy_version', '2026-12-07'));
+        $client->consents()->create([
+            'type' => 'terms_of_sale',
+            'version' => $termsVersion,
+            'accepted' => true,
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
 
         $deferOrderKind = PaymentCheckoutService::shouldDeferOrderKindUntilPaymentConfirmed(
             $awaitingInstallationQuote,

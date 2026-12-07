@@ -222,6 +222,7 @@ class CheckoutPaymentConfigTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -260,6 +261,7 @@ class CheckoutPaymentConfigTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -412,6 +414,7 @@ class CheckoutPaymentConfigTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -448,6 +451,7 @@ class CheckoutPaymentConfigTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -504,6 +508,7 @@ class CheckoutPaymentConfigTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');

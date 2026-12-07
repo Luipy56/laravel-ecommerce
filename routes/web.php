@@ -30,17 +30,18 @@ Route::get('/robots.txt', function () {
 
 // GSC / legacy URLs (also enforced in docker/nginx/*.conf for php-fpm 404s before Laravel).
 Route::permanentRedirect('/index.php', '/');
+// Legal pages: apex legacy *.php → shop SPA (canonical after FEAT-1709).
+Route::permanentRedirect('/avislegal.php', '/legal-notice');
+Route::permanentRedirect('/privacitat.php', '/privacy-policy');
+Route::permanentRedirect('/cookies.php', '/cookies');
 foreach ([
-    'avislegal',
     'blog',
     'blog-mestrejaments',
     'blog-parts-d-un-pany',
     'blog-tipus-de-claus',
     'contacte',
-    'cookies',
     'modal',
     'nosaltres',
-    'privacitat',
     'serveis',
     'solidaritat',
     'webs',

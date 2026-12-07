@@ -31,7 +31,8 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('<loc>'.$marketingBase.'/nosaltres</loc>', $xml);
         $this->assertStringContainsString('<loc>'.$marketingBase.'/serveis</loc>', $xml);
         $this->assertStringContainsString('<loc>'.$marketingBase.'/contacte</loc>', $xml);
-        $this->assertStringContainsString('<loc>'.$marketingBase.'/cookies</loc>', $xml);
+        // Legal pages live on the shop SPA; marketing /web/{avislegal,privacitat,cookies} are redirects only.
+        $this->assertStringNotContainsString('<loc>'.$marketingBase.'/cookies</loc>', $xml);
 
         $shopBase = rtrim((string) config('seo.sitemap_base_url'), '/');
         $this->assertStringContainsString('<loc>'.$shopBase.'/</loc>', $xml);

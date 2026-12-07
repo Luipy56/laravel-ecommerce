@@ -1,0 +1,63 @@
+CONDICIONS GENERALS DE VENDA
+
+SERRALLERIA SOLIDARIA S.L. · CIF B67344291 · Versió: 2026-12-07
+
+1. ÀMBIT I IDENTIFICACIÓ
+Aquestes Condicions generals de venda («Condicions») regulen els contractes a distància celebrats a través de la botiga en línia a https://serralleriasolidaria.cat entre:
+- El venedor: SERRALLERIA SOLIDARIA S.L., CIF B67344291, inscrita al Registro Mercantil de Barcelona, Tomo 46725, folio 199, Hoja B-528978, Inscripción 1, amb domicili social a Calle Diputació, 426, 4rt 2ª, C.P. 08013 Barcelona, Espanya; telèfon +34 600 500 517; correu empresa@serralleriasolidaria.cat (el «Venedor»); i
+- Qualsevol consumidor o client professional que faci una comanda a la botiga (el «Client»).
+Aquestes Condicions no substitueixen l'Avís legal (LSSI) ni la Política de privacitat. En confirmar una compra, el Client accepta aquestes Condicions.
+
+2. PRODUCTES I SERVEIS
+La botiga ofereix productes i serveis de serralleria i afins tal com es descriuen a cada fitxa de producte. Les imatges són il·lustratives; poden existir diferències menors. Les solucions a mida / personalitzades poden seguir un procés de pressupost separat i poden quedar excloses del dret de desistiment estàndard — [POR ESPECIFICAR].
+
+3. PREUS I IVA
+Els preus s'indiquen en euros (€) i inclouen l'IVA espanyol aplicable tret que s'indiqui el contrari. Les despeses d'enviament i instal·lació (si n'hi ha) es mostren abans de confirmar la comanda. El Venedor pot actualitzar els preus del catàleg en qualsevol moment; els canvis no afecten les comandes ja confirmades.
+
+4. PROCÉS DE COMANDA
+(1) Navegueu i afegiu productes al carret.
+(2) Inicieu sessió o registreu un compte de client.
+(3) Indiqueu o confirmeu les dades de lliurament / facturació.
+(4) Trieu un mètode de pagament i accepteu aquestes Condicions de venda.
+(5) Confirmeu la comanda. El Venedor envia una confirmació per correu electrònic; aquesta confirmació constitueix l'acceptació del contracte de compravenda (subjecta a la liquidació del pagament quan calgui).
+El Venedor pot refusir o cancel·lar una comanda en cas d'errors evidents de preu, manca d'estoc, sospita de frau o dades incompletes del Client, i n'informarà el Client sense demora indeguda.
+
+5. MÈTODES DE PAGAMENT
+Els mètodes de pagament disponibles a la botiga (subjectes a configuració i credencials del PSP) poden incloure:
+- Pagaments amb targeta mitjançant Stripe (incloses carteres i, quan estigui habilitat a Stripe Checkout, Bizum);
+- PayPal;
+- Revolut.
+El Venedor no emmagatzema números complets de targeta. Les dades de pagament les tracta el proveïdor de serveis de pagament corresponent. Les comandes pagades amb mètodes que requereixen confirmació manual romanen pendents fins a la verificació dels fons.
+
+6. ENVIAMENT I LLIURAMENT
+Zona d'enviament: àrea de Barcelona. Com a orientació general, les comandes fetes abans del migdia se solen preparar per a lliurament l'endemà; altrament, el lliurament sol ser dins de la mateixa setmana, subjecte a estoc i logística. Els terminis són aproximats i no estan garantits. Les despeses d'enviament es calculen i es mostren abans de la confirmació. El risc de pèrdua o dany es transmet d'acord amb la normativa de consumidors aplicable per als consumidors, i segons el pactat per als professionals.
+
+7. DRET DE DESISTIMENT I DEVOLUCIONS
+[POR ESPECIFICAR]: si els productes estàndard del catàleg gaudeixen del termini legal de desistiment de 14 dies per a consumidors segons el TRLGDCU / normativa de contractació a distància espanyola, i si les solucions a mida / personalitzades queden excloses.
+[POR ESPECIFICAR]: qui assumeix les despeses d'enviament de la devolució.
+[POR ESPECIFICAR]: termini de reemborsament després que el Venedor rebi i inspecta els béns retornats.
+Fins que aquests punts es confirmin, els Clients poden contactar amb empresa@serralleriasolidaria.cat o +34 600 500 517 per sol·licitar instruccions de devolució/desistiment per a la seva comanda concreta. Els béns defectuosos o no conformes es gestionen sota la garantia legal (vegeu l'apartat 8), independent del desistiment.
+
+8. GARANTIA LEGAL I GARANTIA COMERCIAL
+Els consumidors gaudeixen de la garantia legal de conformitat d'acord amb la normativa espanyola i de la UE aplicable (generalment 3 anys per a béns de consum nous). Els remeis poden incloure reparació, substitució, reducció del preu o resolució del contracte, segons disposi la llei.
+Garantia comercial addicional més enllà de la garantia legal: [POR ESPECIFICAR].
+
+9. RESPONSABILITAT
+El Venedor respon d'acord amb les normes imperatives de protecció dels consumidors i de responsabilitat pel producte. En la mesura permesa per la llei, el Venedor no respon dels danys derivats d'una instal·lació o ús indeguts contraris a les instruccions, de força major o de retards causats per transportistes o tercers fora del control raonable del Venedor. Res d'aquestes Condicions limita la responsabilitat per frau, dol o mort/lesions personals causades per negligència quan aquesta limitació sigui il·lícita.
+
+10. OBLIGACIONS DEL CLIENT
+El Client ha de facilitar dades d'identificació, contacte i lliurament exactes necessàries per a la facturació i el compliment, mantenir confidencials les credencials d'accés i utilitzar la botiga de manera lícita.
+
+11. RECLAMACIONS, ARBITRATGE DE CONSUM I ODR
+Reclamacions: empresa@serralleriasolidaria.cat o +34 600 500 517.
+El Venedor està adherit a la Junta Arbitral de Consum de Catalunya.
+Plataforma europea de resolució de litigis en línia (ODR): https://ec.europa.eu/consumers/odr/
+
+12. DADES PERSONALS
+Les dades personals es tracten tal com es descriu a la Política de privacitat disponible a /privacy-policy. Els correus de màrqueting només s'envien amb consentiment previ (opt-in) i es poden retirar en qualsevol moment.
+
+13. LLEI APLICABLE I JURISDICCIÓ
+Aquestes Condicions es regeixen per la llei espanyola. Els consumidors també poden beneficiar-se de les proteccions imperatives del seu lloc de residència habitual. Els conflictes se sotmetran als tribunals competents d'acord amb la normativa aplicable, sense perjudici de l'arbitratge de consum quan correspongui.
+
+14. MODIFICACIONS
+El Venedor pot actualitzar aquestes Condicions. La versió publicada a la botiga en el moment de la confirmació de la comanda s'aplica a aquella comanda. Els canvis materials es reflectiran a /terms amb una data de versió actualitzada.

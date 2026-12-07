@@ -1,0 +1,63 @@
+CONDICIONES GENERALES DE VENTA
+
+SERRALLERIA SOLIDARIA S.L. · CIF B67344291 · Versión: 2026-12-07
+
+1. ÁMBITO E IDENTIFICACIÓN
+Estas Condiciones generales de venta («Condiciones») regulan los contratos a distancia celebrados a través de la tienda en línea en https://serralleriasolidaria.cat entre:
+- El vendedor: SERRALLERIA SOLIDARIA S.L., CIF B67344291, inscrita en el Registro Mercantil de Barcelona, Tomo 46725, folio 199, Hoja B-528978, Inscripción 1, con domicilio social en Calle Diputació, 426, 4rt 2ª, C.P. 08013 Barcelona, España; teléfono +34 600 500 517; correo empresa@serralleriasolidaria.cat (el «Vendedor»); y
+- Cualquier consumidor o cliente profesional que realice un pedido en la tienda (el «Cliente»).
+Estas Condiciones no sustituyen el Aviso legal (LSSI) ni la Política de privacidad. Al confirmar una compra, el Cliente acepta estas Condiciones.
+
+2. PRODUCTOS Y SERVICIOS
+La tienda ofrece productos y servicios de cerrajería y afines según se describen en cada ficha de producto. Las imágenes son ilustrativas; pueden existir diferencias menores. Las soluciones a medida / personalizadas pueden seguir un proceso de presupuesto separado y pueden quedar excluidas del derecho de desistimiento estándar — [POR ESPECIFICAR].
+
+3. PRECIOS E IVA
+Los precios se indican en euros (€) e incluyen el IVA español aplicable salvo que se indique lo contrario. Los gastos de envío e instalación (si los hay) se muestran antes de confirmar el pedido. El Vendedor puede actualizar los precios del catálogo en cualquier momento; los cambios no afectan a los pedidos ya confirmados.
+
+4. PROCESO DE PEDIDO
+(1) Navegue y añada productos al carrito.
+(2) Inicie sesión o registre una cuenta de cliente.
+(3) Indique o confirme los datos de entrega / facturación.
+(4) Elija un método de pago y acepte estas Condiciones de venta.
+(5) Confirme el pedido. El Vendedor envía una confirmación por correo electrónico; esa confirmación constituye la aceptación del contrato de compraventa (sujeta a la liquidación del pago cuando proceda).
+El Vendedor puede rechazar o cancelar un pedido en caso de errores evidentes de precio, falta de stock, sospecha de fraude o datos incompletos del Cliente, e informará al Cliente sin demora indebida.
+
+5. MÉTODOS DE PAGO
+Los métodos de pago disponibles en la tienda (sujetos a configuración y credenciales del PSP) pueden incluir:
+- Pagos con tarjeta mediante Stripe (incluidas carteras y, cuando esté habilitado en Stripe Checkout, Bizum);
+- PayPal;
+- Revolut.
+El Vendedor no almacena números completos de tarjeta. Los datos de pago los trata el proveedor de servicios de pago correspondiente. Los pedidos pagados con métodos que requieren confirmación manual permanecen pendientes hasta la verificación de los fondos.
+
+6. ENVÍO Y ENTREGA
+Zona de envío: área de Barcelona. Como orientación general, los pedidos realizados antes del mediodía suelen prepararse para entrega al día siguiente; en caso contrario, la entrega suele ser dentro de la misma semana, sujeta a stock y logística. Los plazos son aproximados y no están garantizados. Los gastos de envío se calculan y muestran antes de la confirmación. El riesgo de pérdida o daño se transmite de acuerdo con la normativa de consumidores aplicable para los consumidores, y según lo pactado para los profesionales.
+
+7. DERECHO DE DESISTIMIENTO Y DEVOLUCIONES
+[POR ESPECIFICAR]: si los productos estándar del catálogo disfrutan del plazo legal de desistimiento de 14 días para consumidores según el TRLGDCU / normativa de contratación a distancia española, y si las soluciones a medida / personalizadas quedan excluidas.
+[POR ESPECIFICAR]: quién asume los gastos de envío de la devolución.
+[POR ESPECIFICAR]: plazo de reembolso después de que el Vendedor reciba e inspeccione los bienes devueltos.
+Hasta que estos puntos se confirmen, los Clientes pueden contactar con empresa@serralleriasolidaria.cat o +34 600 500 517 para solicitar instrucciones de devolución/desistimiento para su pedido concreto. Los bienes defectuosos o no conformes se gestionan bajo la garantía legal (véase el apartado 8), independiente del desistimiento.
+
+8. GARANTÍA LEGAL Y GARANTÍA COMERCIAL
+Los consumidores disfrutan de la garantía legal de conformidad conforme a la normativa española y de la UE aplicable (generalmente 3 años para bienes de consumo nuevos). Los remedios pueden incluir reparación, sustitución, reducción del precio o resolución del contrato, según disponga la ley.
+Garantía comercial adicional más allá de la garantía legal: [POR ESPECIFICAR].
+
+9. RESPONSABILIDAD
+El Vendedor responde de acuerdo con las normas imperativas de protección de los consumidores y de responsabilidad por el producto. En la medida permitida por la ley, el Vendedor no responde de los daños derivados de una instalación o uso indebidos contrarios a las instrucciones, de fuerza mayor o de retrasos causados por transportistas o terceros fuera del control razonable del Vendedor. Nada de estas Condiciones limita la responsabilidad por fraude, dolo o muerte/lesiones personales causadas por negligencia cuando esa limitación sea ilícita.
+
+10. OBLIGACIONES DEL CLIENTE
+El Cliente debe facilitar datos de identificación, contacto y entrega exactos necesarios para la facturación y el cumplimiento, mantener confidenciales las credenciales de acceso y utilizar la tienda de forma lícita.
+
+11. RECLAMACIONES, ARBITRAJE DE CONSUMO Y ODR
+Reclamaciones: empresa@serralleriasolidaria.cat o +34 600 500 517.
+El Vendedor está adherido a la Junta Arbitral de Consumo de Cataluña.
+Plataforma europea de resolución de litigios en línea (ODR): https://ec.europa.eu/consumers/odr/
+
+12. DATOS PERSONALES
+Los datos personales se tratan según se describe en la Política de privacidad disponible en /privacy-policy. Los correos de marketing solo se envían con consentimiento previo (opt-in) y pueden retirarse en cualquier momento.
+
+13. LEY APLICABLE Y JURISDICCIÓN
+Estas Condiciones se rigen por la ley española. Los consumidores también pueden beneficiarse de las protecciones imperativas de su lugar de residencia habitual. Los conflictos se someterán a los tribunales competentes de acuerdo con la normativa aplicable, sin perjuicio del arbitraje de consumo cuando corresponda.
+
+14. MODIFICACIONES
+El Vendedor puede actualizar estas Condiciones. La versión publicada en la tienda en el momento de la confirmación del pedido se aplica a ese pedido. Los cambios materiales se reflejarán en /terms con una fecha de versión actualizada.

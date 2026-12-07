@@ -180,6 +180,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -238,6 +239,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => '',
             'installation_postal_code' => '',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -276,6 +278,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => 'Barcelona',
             'installation_postal_code' => '08028',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -316,6 +319,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => 'Barcelona',
             'installation_postal_code' => '08028',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -357,6 +361,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => 'Barcelona',
             'installation_postal_code' => '08028',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');
@@ -400,6 +405,7 @@ class CustomerTransactionalEmailTest extends TestCase
             'installation_city' => 'Barcelona',
             'installation_postal_code' => '08028',
             'installation_note' => '',
+            'accept_terms_of_sale' => true,
         ];
 
         $this->actingAs($client, 'web');

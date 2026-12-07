@@ -55,6 +55,7 @@ export default function CheckoutPage() {
   const [paypalCancelWarning, setPaypalCancelWarning] = useState('');
   /** Temporary workaround for demo: complete order without PSP when server allows (CHECKOUT_DEMO_SKIP_PAYMENT). */
   const [checkoutDemoSkipPayment, setCheckoutDemoSkipPayment] = useState(false);
+  const [acceptTermsOfSale, setAcceptTermsOfSale] = useState(false);
   const paymentPanelRef = useRef(null);
   const wantsInstallation = !!cart.installation_requested;
   const installationQuoteRequired = !!(wantsInstallation && cart.installation_quote_required);
@@ -292,6 +293,7 @@ export default function CheckoutPage() {
         return;
       }
       const payload = installationQuoteRequired ? { ...parsed.data, payment_method: null } : { ...parsed.data };
+      payload.accept_terms_of_sale = true;
       if (
         paymentRequired &&
         checkoutDemoSkipPayment &&
@@ -421,6 +423,11 @@ export default function CheckoutPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setCheckoutFormError('');
+    if (!acceptTermsOfSale) {
+      setCheckoutFormError(t('gdpr.accept_terms_of_sale'));
+      scrollWindowToTopOnFormError();
+      return;
+    }
     const toValidate = installationQuoteRequired ? { ...form, payment_method: null } : form;
     const parsed = parseWithZod(checkoutFormSchema(checkoutSchemaOpts), toValidate, t);
     if (!parsed.ok) {
@@ -617,6 +624,30 @@ export default function CheckoutPage() {
           )}
 
           <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
+            <div className="flex flex-col gap-3">
+              <label className="flex items-start gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="checkbox checkbox-primary shrink-0 mt-0.5"
+                  checked={acceptTermsOfSale}
+                  onChange={(e) => setAcceptTermsOfSale(e.target.checked)}
+                  required
+                />
+                <span className="text-sm">
+                  {t('gdpr.accept_terms_of_sale_prefix')}{' '}
+                  <Link to="/terms" className="link link-primary">
+                    {t('footer.terms')}
+                  </Link>
+                </span>
+              </label>
+              <p className="m-0 text-sm text-base-content/70">
+                {t('gdpr.checkout_privacy_reminder_prefix')}{' '}
+                <Link to="/privacy-policy" className="link link-primary">
+                  {t('footer.privacy_policy')}
+                </Link>
+                .
+              </p>
+            </div>
             <div className="text-sm space-y-1">
               <p className="m-0 text-base-content/80">
                 <span className="font-medium text-base-content">{t('shop.subtotal')}:</span>{' '}
@@ -647,6 +678,7 @@ export default function CheckoutPage() {
               className="btn btn-brand-gradient shrink-0"
               disabled={
                 loading ||
+                !acceptTermsOfSale ||
                 !!activeCheckout?.paypal ||
                 (paymentRequired &&
                   !(checkoutDemoSkipPayment && payConfigMeta.checkout_demo_skip_payment_allowed) &&

@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\ClientAddress;
 use App\Models\ClientConsent;
 use App\Models\ClientContact;
+use App\Services\ClientAnonymizationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
@@ -309,36 +311,12 @@ class UserController extends Controller
      * Anonymises the client account while retaining financial / legal records
      * (orders, payments, invoices) as required by Spanish tax law (7 years).
      */
-    public function destroy(Request $request): JsonResponse
+    public function destroy(Request $request, ClientAnonymizationService $anonymizer): JsonResponse
     {
         $client = $request->user();
+        $anonymizer->anonymize($client);
 
-        // Anonymise personal identifiers
-        $client->update([
-            'identification' => null,
-            'login_email' => 'deleted_' . $client->id . '@deleted.invalid',
-            'is_active' => false,
-        ]);
-
-        // Soft-delete contacts (personal names / phones)
-        $client->contacts()->update(['is_active' => false, 'name' => '[deleted]', 'surname' => null, 'phone' => null, 'phone2' => null, 'email' => null]);
-
-        // Soft-delete saved addresses
-        $client->addresses()->update(['is_active' => false]);
-
-        // Anonymise custom solution personal fields (keep service record)
-        $client->personalizedSolutions()->update([
-            'email' => null,
-            'phone' => null,
-            'address_street' => null,
-            'address_city' => null,
-            'address_province' => null,
-            'address_postal_code' => null,
-            'address_note' => null,
-        ]);
-
-        // Invalidate session so the client is immediately logged out
-        \Illuminate\Support\Facades\Auth::logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

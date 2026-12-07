@@ -32,9 +32,7 @@ return [
         ['path' => '/blog-mestrejaments', 'file' => 'blog-mestrejaments.php'],
         ['path' => '/blog-tipus-de-claus', 'file' => 'blog-tipus-de-claus.php'],
         ['path' => '/blog-parts-d-un-pany', 'file' => 'blog-parts-d-un-pany.php'],
-        ['path' => '/avislegal', 'file' => 'avislegal.php'],
-        ['path' => '/privacitat', 'file' => 'privacitat.php'],
-        ['path' => '/cookies', 'file' => 'cookies.php'],
+        // Legal pages redirect to shop SPA (/legal-notice, /privacy-policy, /cookies) — not listed here.
     ],
 
 ];

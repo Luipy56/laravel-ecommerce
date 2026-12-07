@@ -213,6 +213,14 @@ Route::middleware(['auth:admin'])->prefix('admin')->group(function () {
     Route::apiResource('variant-groups', AdminVariantGroupController::class);
     Route::get('clients', [AdminClientController::class, 'index']);
     Route::get('clients/{client}', [AdminClientController::class, 'show']);
+    Route::put('clients/{client}', [AdminClientController::class, 'update']);
+    Route::post('clients/{client}/anonymize', [AdminClientController::class, 'anonymize']);
+    Route::post('clients/{client}/contacts', [AdminClientController::class, 'storeContact']);
+    Route::put('clients/{client}/contacts/{contact}', [AdminClientController::class, 'updateContact']);
+    Route::delete('clients/{client}/contacts/{contact}', [AdminClientController::class, 'destroyContact']);
+    Route::post('clients/{client}/addresses', [AdminClientController::class, 'storeAddress']);
+    Route::put('clients/{client}/addresses/{address}', [AdminClientController::class, 'updateAddress']);
+    Route::delete('clients/{client}/addresses/{address}', [AdminClientController::class, 'destroyAddress']);
     Route::get('orders', [AdminOrderController::class, 'index']);
     Route::get('orders/{order}', [AdminOrderController::class, 'show']);
     Route::put('orders/{order}', [AdminOrderController::class, 'update']);

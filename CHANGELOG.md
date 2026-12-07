@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.44] - 2026-12-07
+
+### Added
+- **Autoagents FEATs:** register honeypot + Cloudflare Turnstile; email/active gate held as HOLD doc (not in active queue).
+
 ## [0.2.43] - 2026-12-05
 
 ### Fixed

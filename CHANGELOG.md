@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.55] - 2026-12-07
+
+### Removed
+- **Privacy / GDPR:** Dropped DPO/DPD contact (Sandra Gobeaux / Grupo Data) from privacy SPA locales and UI; docs note no DPD appointed (small enterprise); `LegalPagesContentTest` asserts DPO keys absent.
+
+## [0.2.54] - 2026-12-07
+
+### Changed
+- **Admin clients:** `/admin/clients/:id` is read-only ficha (details + contacts/addresses); edit, contact/address CRUD, and anonymise live on `/admin/clients/:id/edit` with Edit link on show (same pattern as orders).
+
 ## [0.2.53] - 2026-12-07
 
 ### Changed

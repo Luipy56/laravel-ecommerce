@@ -1216,8 +1216,6 @@
   "cookies.settings_link": "Configuració de cookies",
   "footer.legal_notice": "Avís legal",
   "footer.cookies": "Cookies",
-  "privacy.s1_dpo": "Delegat de protecció de dades (DPD)",
-  "privacy.s1_dpo_value": "Sandra Gobeaux · Directora Territorial Catalunya i Balears · Grupo Data · sandra.gobeaux@grupodata.es · grupodata.es",
   "privacy.s2_10_title": "2.10 Analítiques (opcional)",
   "privacy.s2_10_body": "Si opteu per les cookies analítiques, Google Tag Manager / Google Analytics pot tractar mètriques d'ús pseudònimes (vegeu la Política de cookies). L'emmagatzematge publicitari roman denegat per defecte.",
   "privacy.s3_r8_purpose": "Analítiques opcionals (GTM/GA)",

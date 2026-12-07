@@ -51,7 +51,6 @@ export default function PrivacyPolicyPage() {
           <InfoRow label={t('privacy.s1_rep')} value={t('privacy.s1_rep_value')} />
           <InfoRow label={t('privacy.s1_address')} value={t('privacy.s1_address_value')} />
           <InfoRow label={t('privacy.s1_phone')} value={t('privacy.s1_phone_value')} />
-          <InfoRow label={t('privacy.s1_dpo')} value={t('privacy.s1_dpo_value')} />
         </div>
         <p>
           {t('privacy.s1_contact')}{' '}

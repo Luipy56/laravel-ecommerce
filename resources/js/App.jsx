@@ -54,6 +54,7 @@ import AdminKeyColorShowPage from './Pages/admin/AdminKeyColorShowPage';
 import AdminKeyColorEditPage from './Pages/admin/AdminKeyColorEditPage';
 import AdminClientsPage from './Pages/admin/AdminClientsPage';
 import AdminClientShowPage from './Pages/admin/AdminClientShowPage';
+import AdminClientEditPage from './Pages/admin/AdminClientEditPage';
 import AdminAdminsPage from './Pages/admin/AdminAdminsPage';
 import AdminAdminShowPage from './Pages/admin/AdminAdminShowPage';
 import AdminAdminNewPage from './Pages/admin/AdminAdminNewPage';
@@ -190,6 +191,7 @@ export default function App() {
                   <Route path="key-colors/:id/edit" element={<AdminKeyColorEditPage />} />
                   <Route path="key-colors/:id" element={<AdminKeyColorShowPage />} />
                   <Route path="clients" element={<AdminClientsPage />} />
+                  <Route path="clients/:id/edit" element={<AdminClientEditPage />} />
                   <Route path="clients/:id" element={<AdminClientShowPage />} />
                   <Route path="orders" element={<AdminOrdersPage />} />
                   <Route path="orders/:id/edit" element={<AdminOrderEditPage />} />

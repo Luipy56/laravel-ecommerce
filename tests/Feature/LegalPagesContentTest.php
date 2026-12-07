@@ -77,12 +77,11 @@ class LegalPagesContentTest extends TestCase
             $this->assertSame('B67344291', $data['privacy.s1_nif_value'], $locale);
             $this->assertSame('B67344291', $data['legal_notice.s1_nif_value'], $locale);
             $this->assertSame('SERRALLERIA SOLIDARIA S.L.', $data['legal_notice.s1_legal_name_value'], $locale);
-            $this->assertNotSame('[POR ESPECIFICAR]', $data['privacy.s1_dpo_value'], $locale);
-            $this->assertStringContainsString('Sandra Gobeaux', $data['privacy.s1_dpo_value'], $locale);
-            $this->assertStringContainsString('Grupo Data', $data['privacy.s1_dpo_value'], $locale);
-            $this->assertStringContainsString('Directora Territorial Catalunya i Balears', $data['privacy.s1_dpo_value'], $locale);
-            $this->assertStringContainsString('sandra.gobeaux@grupodata.es', $data['privacy.s1_dpo_value'], $locale);
-            $this->assertStringNotContainsString('[POR ESPECIFICAR]', $data['privacy.s1_dpo_value'], $locale);
+            $this->assertArrayNotHasKey('privacy.s1_dpo', $data, $locale);
+            $this->assertArrayNotHasKey('privacy.s1_dpo_value', $data, $locale);
+            $this->assertStringNotContainsString('Sandra Gobeaux', json_encode($data, JSON_THROW_ON_ERROR), $locale);
+            $this->assertStringNotContainsString('grupodata', json_encode($data, JSON_THROW_ON_ERROR), $locale);
+            $this->assertStringNotContainsString('sandra.gobeaux@', json_encode($data, JSON_THROW_ON_ERROR), $locale);
             $this->assertArrayHasKey('cookie_policy.title', $data);
             $this->assertArrayHasKey('footer.legal_notice', $data);
             $this->assertArrayHasKey('footer.cookies', $data);

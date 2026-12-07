@@ -15,6 +15,7 @@
     "common.no": "No",
     "auth.failed": "Las credenciales no coinciden con nuestros registros.",
     "auth.google_password_required": "Esta cuenta usa Google. Inicia sesión con Google o define una contraseña en el perfil.",
+    "auth.turnstile_failed": "Completa la comprobación de seguridad e inténtalo de nuevo.",
     "auth.google_oauth_success": "Sesión iniciada con Google.",
     "auth.google_oauth_email_not_verified": "No podemos enlazar la cuenta: confirma el correo con la contraseña o verifícalo antes de usar Google.",
     "auth.google_oauth_sub_conflict": "No se ha podido enlazar la cuenta de Google. Contacta con soporte.",

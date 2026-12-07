@@ -15,6 +15,7 @@
     "common.no": "No",
     "auth.failed": "Les credencials no coincideixen amb els nostres registres.",
     "auth.google_password_required": "Aquest compte utilitza Google. Inicia sessió amb Google o defineix una contrasenya al perfil.",
+    "auth.turnstile_failed": "Completa la comprovació de seguretat i torna-ho a provar.",
     "auth.google_oauth_success": "Sessió iniciada amb Google.",
     "auth.google_oauth_email_not_verified": "No podem enllaçar el compte: confirma el correu amb la contrasenya o verifica'l abans d'usar Google.",
     "auth.google_oauth_sub_conflict": "No s'ha pogut enllaçar el compte de Google. Contacta amb suport.",

@@ -94,6 +94,8 @@
   "auth.profile_complete_title": "Completa el teu perfil",
   "auth.profile_complete_body": "Afegeix el telèfon i el codi postal al perfil per facilitar les comandes i el contacte.",
   "auth.profile_complete_cta": "Anar al perfil",
+  "auth.turnstile_failed": "Completa la comprovació de seguretat i torna-ho a provar.",
+  "auth.turnstile_load_error": "No s'ha pogut carregar la comprovació de seguretat. Actualitza la pàgina i torna-ho a provar.",
   "register.account_type": "Tipus de compte",
   "register.type_person": "Persona",
   "register.type_company": "Empresa",

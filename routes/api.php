@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\AdminShopSettingsController;
 use App\Http\Controllers\Api\AdminVariantGroupController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\GoogleAuthConfigController;
+use App\Http\Controllers\Api\TurnstileConfigController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\ProductReviewController;
 use App\Http\Controllers\Api\CategoryController;
@@ -58,6 +59,7 @@ Route::post('register', [AuthController::class, 'register']);
 Route::get('user', [AuthController::class, 'user']);
 Route::get('csrf-ping', fn () => response()->noContent(204));
 Route::get('auth/google-config', GoogleAuthConfigController::class);
+Route::get('auth/turnstile-config', TurnstileConfigController::class);
 
 Route::post('forgot-password', [ClientPasswordResetController::class, 'forgot'])
     ->middleware('throttle:6,1');

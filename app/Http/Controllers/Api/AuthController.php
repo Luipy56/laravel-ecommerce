@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\ClientConsent;
+use App\Services\Auth\TurnstileVerifier;
 use App\Support\MailLocale;
 use App\Support\ValidationRules;
 use Illuminate\Http\JsonResponse;
@@ -58,8 +59,43 @@ class AuthController extends Controller
         ]);
     }
 
-    public function register(Request $request): JsonResponse
+    public function register(Request $request, TurnstileVerifier $turnstile): JsonResponse
     {
+        // Honeypot: bots that fill `website` get a benign success with no Client / session.
+        if (filled($request->input('website'))) {
+            $type = $request->input('type');
+            if (! in_array($type, ['person', 'company'], true)) {
+                $type = 'person';
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'id' => 0,
+                    'login_email' => (string) $request->input('login_email', ''),
+                    'type' => $type,
+                    'identification' => null,
+                    'name' => (string) $request->input('name', ''),
+                    'surname' => $request->input('surname'),
+                    'email_verified' => false,
+                    'email_verified_at' => null,
+                ],
+            ]);
+        }
+
+        $turnstileToken = $request->input('turnstile_token')
+            ?? $request->input('cf-turnstile-response');
+
+        if (! $turnstile->verify(is_string($turnstileToken) ? $turnstileToken : null, $request->ip())) {
+            $message = __('auth.turnstile_failed');
+
+            return response()->json([
+                'success' => false,
+                'message' => $message,
+                'errors' => ['turnstile_token' => [$message]],
+            ], 422);
+        }
+
         $validated = $request->validate([
             'type' => ['required', 'string', 'in:person,company'],
             'identification' => ['nullable', 'string', 'max:20'],

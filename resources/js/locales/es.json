@@ -94,6 +94,8 @@
   "auth.profile_complete_title": "Completa tu perfil",
   "auth.profile_complete_body": "Añade el teléfono y el código postal en el perfil para facilitar los pedidos y el contacto.",
   "auth.profile_complete_cta": "Ir al perfil",
+  "auth.turnstile_failed": "Completa la comprobación de seguridad e inténtalo de nuevo.",
+  "auth.turnstile_load_error": "No se pudo cargar la comprobación de seguridad. Actualiza la página e inténtalo de nuevo.",
   "register.account_type": "Tipo de cuenta",
   "register.type_person": "Persona",
   "register.type_company": "Empresa",

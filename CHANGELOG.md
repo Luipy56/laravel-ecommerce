@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.46] - 2026-12-07
+
+### Added
+- **Cloudflare Turnstile on register:** site/secret via `TURNSTILE_*` env; widget on `RegisterPage` when site key set; server siteverify before creating a client; fail closed on production/staging without secret (`RegisterTurnstileTest`, `docs/CONFIGURACION_TURNSTILE.md`).
+
+## [0.2.45] - 2026-12-07
+
+### Added
+- **Register honeypot:** off-screen `website` field on `RegisterPage`; filled honeypot returns benign `200` without creating a client or session (`RegisterHoneypotTest`).
+
 ## [0.2.44] - 2026-12-07
 
 ### Added

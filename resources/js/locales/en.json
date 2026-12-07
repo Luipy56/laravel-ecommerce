@@ -94,6 +94,8 @@
   "auth.profile_complete_title": "Complete your profile",
   "auth.profile_complete_body": "Add your phone number and postal code in your profile to make checkout and contact easier.",
   "auth.profile_complete_cta": "Go to profile",
+  "auth.turnstile_failed": "Please complete the security check and try again.",
+  "auth.turnstile_load_error": "The security check could not be loaded. Refresh the page and try again.",
   "register.account_type": "Account type",
   "register.type_person": "Individual",
   "register.type_company": "Company",

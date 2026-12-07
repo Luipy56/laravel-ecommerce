@@ -9,6 +9,7 @@ import { parseWithZod, registerFormSchema } from '../validation';
 import FieldHint from '../components/FieldHint';
 import GoogleSignInSection from '../components/GoogleSignInSection';
 import ProfileCompletionModal from '../components/ProfileCompletionModal';
+import TurnstileWidget from '../components/TurnstileWidget';
 import { useGoogleOAuthReturn } from '../hooks/useGoogleOAuthReturn';
 
 export default function RegisterPage() {
@@ -29,12 +30,14 @@ export default function RegisterPage() {
     address_city: '',
     address_province: '',
     address_postal_code: '',
+    website: '',
   });
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [acceptMarketing, setAcceptMarketing] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
   const { profileModalOpen, closeProfileModal } = useGoogleOAuthReturn();
 
   const handleChange = (e) => {
@@ -68,7 +71,13 @@ export default function RegisterPage() {
     }
     setLoading(true);
     try {
-      const result = await register({ ...parsed.data, accept_privacy: true, accept_marketing: acceptMarketing });
+      const result = await register({
+        ...parsed.data,
+        website: form.website,
+        turnstile_token: turnstileToken || undefined,
+        accept_privacy: true,
+        accept_marketing: acceptMarketing,
+      });
       if (result.success) {
         await mergeCart();
         navigate('/verify-email?next=/');
@@ -100,6 +109,20 @@ export default function RegisterPage() {
         ) : null}
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && <div className="alert alert-error text-sm">{error}</div>}
+
+          {/* Honeypot: leave empty. Hidden off-screen; not type=hidden so naive bots still fill it. */}
+          <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label htmlFor="register-website">Website</label>
+            <input
+              id="register-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={handleChange}
+            />
+          </div>
 
           <div className="form-field w-full" role="group" aria-labelledby="register-type-legend">
             <span id="register-type-legend" className="form-label block">{t('register.account_type')} *</span>
@@ -278,6 +301,8 @@ export default function RegisterPage() {
               <span className="text-sm text-base-content/80">{t('gdpr.accept_marketing')}</span>
             </label>
           </div>
+
+          <TurnstileWidget onTokenChange={setTurnstileToken} />
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link to="/login" className="link link-primary text-sm">{t('auth.login')}</Link>

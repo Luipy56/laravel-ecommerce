@@ -156,21 +156,21 @@ class ProductController extends Controller
         $this->applyFeatureGroupFiltersToProductQuery($query, $request);
         if ($request->filled('search')) {
             $term = (string) $request->search;
-            $loc = CatalogLocale::normalize(app()->getLocale());
+            $locales = CatalogLocale::searchMatchLocales();
             $like = CaseInsensitiveLike::containsPattern($term);
             $op = CaseInsensitiveLike::operator();
-            $query->where(function ($q) use ($like, $loc, $op): void {
+            $query->where(function ($q) use ($like, $locales, $op): void {
                 $q->where('products.code', $op, $like)
-                    ->orWhereHas('translations', function ($t) use ($like, $loc, $op): void {
-                        $t->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+                    ->orWhereHas('translations', function ($t) use ($like, $locales, $op): void {
+                        $t->whereIn('locale', $locales)->where(function ($x) use ($like, $op): void {
                             $x->where('name', $op, $like)
                                 ->orWhere('description', $op, $like)
                                 ->orWhere('search_text', $op, $like);
                         });
                     })
-                    ->orWhereHas('features', function ($f) use ($like, $loc, $op): void {
-                        $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $like))
-                            ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $like));
+                    ->orWhereHas('features', function ($f) use ($like, $locales, $op): void {
+                        $f->whereHas('translations', fn ($ft) => $ft->whereIn('locale', $locales)->where('value', $op, $like))
+                            ->orWhereHas('featureName.translations', fn ($nt) => $nt->whereIn('locale', $locales)->where('name', $op, $like));
                     });
             });
         }
@@ -197,27 +197,27 @@ class ProductController extends Controller
         $this->applyFeatureGroupFiltersToPackQuery($query, $request);
         if ($request->filled('search')) {
             $term = (string) $request->search;
-            $loc = CatalogLocale::normalize(app()->getLocale());
+            $locales = CatalogLocale::searchMatchLocales();
             $like = CaseInsensitiveLike::containsPattern($term);
             $op = CaseInsensitiveLike::operator();
-            $query->where(function ($q) use ($like, $loc, $op): void {
-                $q->whereHas('translations', function ($t) use ($like, $loc, $op): void {
-                    $t->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+            $query->where(function ($q) use ($like, $locales, $op): void {
+                $q->whereHas('translations', function ($t) use ($like, $locales, $op): void {
+                    $t->whereIn('locale', $locales)->where(function ($x) use ($like, $op): void {
                         $x->where('name', $op, $like)->orWhere('description', $op, $like)->orWhere('search_text', $op, $like);
                     });
                 })
-                    ->orWhereHas('items.product', function ($p) use ($like, $loc, $op): void {
+                    ->orWhereHas('items.product', function ($p) use ($like, $locales, $op): void {
                         $p->where('products.code', $op, $like)
-                            ->orWhereHas('translations', function ($pt) use ($like, $loc, $op): void {
-                                $pt->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+                            ->orWhereHas('translations', function ($pt) use ($like, $locales, $op): void {
+                                $pt->whereIn('locale', $locales)->where(function ($x) use ($like, $op): void {
                                     $x->where('name', $op, $like)
                                         ->orWhere('description', $op, $like)
                                         ->orWhere('search_text', $op, $like);
                                 });
                             })
-                            ->orWhereHas('features', function ($f) use ($like, $loc, $op): void {
-                                $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $like))
-                                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $like));
+                            ->orWhereHas('features', function ($f) use ($like, $locales, $op): void {
+                                $f->whereHas('translations', fn ($ft) => $ft->whereIn('locale', $locales)->where('value', $op, $like))
+                                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->whereIn('locale', $locales)->where('name', $op, $like));
                             });
                     });
             });

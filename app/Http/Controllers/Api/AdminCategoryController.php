@@ -22,10 +22,10 @@ class AdminCategoryController extends Controller
         if ($request->filled('search')) {
             $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
             $op = CaseInsensitiveLike::operator();
-            $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc, $op) {
+            $locales = CatalogLocale::searchMatchLocales();
+            $query->where(function ($q) use ($term, $locales, $op) {
                 $q->where('code', $op, $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', $op, $term));
+                    ->orWhereHas('translations', fn ($t) => $t->whereIn('locale', $locales)->where('name', $op, $term));
             });
         }
         if ($request->filled('is_active')) {

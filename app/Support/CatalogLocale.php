@@ -34,4 +34,14 @@ final class CatalogLocale
 
         return $out;
     }
+
+    /**
+     * Locales to match when searching translated catalog text (universal: any supported locale).
+     *
+     * @return list<string>
+     */
+    public static function searchMatchLocales(): array
+    {
+        return self::SUPPORTED;
+    }
 }

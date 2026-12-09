@@ -35,10 +35,10 @@ class AdminFeatureController extends Controller
         if ($request->filled('search')) {
             $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
             $op = CaseInsensitiveLike::operator();
-            $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc, $op) {
-                $q->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $term))
-                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $term));
+            $locales = CatalogLocale::searchMatchLocales();
+            $query->where(function ($q) use ($term, $locales, $op) {
+                $q->whereHas('translations', fn ($ft) => $ft->whereIn('locale', $locales)->where('value', $op, $term))
+                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->whereIn('locale', $locales)->where('name', $op, $term));
             });
         }
 

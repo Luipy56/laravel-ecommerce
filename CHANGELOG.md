@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.61] - 2026-12-09
+
+### Fixed
+- **Universal catalog search:** Storefront navbar/API search, product+pack listing filters, and admin list search (products, packs, categories, features, feature names, key colors, variant groups) match translated text in **any** locale (`ca`/`es`/`en`). Preferred UI locale still boosts ranking; Elasticsearch multi_match/suggest aligned. Fixes ES UI missing ca-only names (e.g. `COPIA LLAVE IFAM MAGNETICA`).
+
 ## [0.2.60] - 2026-12-09
 
 ### Added

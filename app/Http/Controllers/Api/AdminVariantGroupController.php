@@ -23,12 +23,12 @@ class AdminVariantGroupController extends Controller
         if ($request->filled('search')) {
             $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
             $op = CaseInsensitiveLike::operator();
-            $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc, $op) {
+            $locales = CatalogLocale::searchMatchLocales();
+            $query->where(function ($q) use ($term, $locales, $op) {
                 $q->where('name', $op, $term)
-                    ->orWhereHas('products', function ($pq) use ($term, $loc, $op) {
+                    ->orWhereHas('products', function ($pq) use ($term, $locales, $op) {
                         $pq->where('code', $op, $term)
-                            ->orWhereHas('translations', fn ($pt) => $pt->where('locale', $loc)->where('name', $op, $term));
+                            ->orWhereHas('translations', fn ($pt) => $pt->whereIn('locale', $locales)->where('name', $op, $term));
                     });
             });
         }

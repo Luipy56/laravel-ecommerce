@@ -22,9 +22,9 @@ class AdminPackController extends Controller
         if ($request->filled('search')) {
             $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
             $op = CaseInsensitiveLike::operator();
-            $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc, $op) {
-                $q->whereHas('translations', fn ($t) => $t->where('locale', $loc)->where(function ($x) use ($term, $op) {
+            $locales = CatalogLocale::searchMatchLocales();
+            $query->where(function ($q) use ($term, $locales, $op) {
+                $q->whereHas('translations', fn ($t) => $t->whereIn('locale', $locales)->where(function ($x) use ($term, $op) {
                     $x->where('name', $op, $term)->orWhere('description', $op, $term);
                 }));
             });

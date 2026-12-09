@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Scout;
 
+use App\Support\CatalogLocale;
 use Elastic\Elasticsearch\Client;
 use Elastic\Elasticsearch\Exception\ClientResponseException;
 use Elastic\Elasticsearch\Exception\ServerResponseException;
@@ -176,23 +177,24 @@ final class ElasticsearchEngine extends Engine
         $must = [];
         $filter = [];
 
-        $loc = app()->getLocale();
-        if (! in_array($loc, ['ca', 'es', 'en'], true)) {
-            $loc = 'ca';
-        }
+        $chain = CatalogLocale::fallbackChain(app()->getLocale());
 
         $q = trim((string) $builder->query);
         if ($q !== '') {
+            // Preferred UI locale first with higher boost; still match ca/es/en fallback text.
+            $fields = ['code^2'];
+            foreach ($chain as $i => $loc) {
+                $nameBoost = $i === 0 ? 2 : 1;
+                $textBoost = $i === 0 ? 1.5 : 1;
+                $fields[] = 'name_'.$loc.'^'.$nameBoost;
+                $fields[] = 'search_text_'.$loc.'^'.$textBoost;
+                $fields[] = 'description_'.$loc;
+            }
             $must[] = [
                 'multi_match' => [
                     'query' => $q,
                     'type' => 'best_fields',
-                    'fields' => [
-                        'name_'.$loc.'^2',
-                        'code^2',
-                        'search_text_'.$loc,
-                        'description_'.$loc,
-                    ],
+                    'fields' => $fields,
                 ],
             ];
         } else {

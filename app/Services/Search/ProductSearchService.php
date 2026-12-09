@@ -10,11 +10,15 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * PostgreSQL-first product search over {@see ProductTranslation::search_text} for the active UI locale.
- * Typo tolerance uses pg_trgm; other drivers use case-insensitive token LIKE only.
+ * PostgreSQL-first product search over {@see ProductTranslation::search_text} across the UI locale
+ * fallback chain ({@see CatalogLocale::fallbackChain}). Typo tolerance uses pg_trgm; other drivers
+ * use case-insensitive token LIKE only. Results are deduped by product id with preferred-locale boost.
  */
 final class ProductSearchService
 {
+    /** Preferred-locale rank boost so UI-locale hits outrank equal matches on fallback locales. */
+    private const PREFERRED_LOCALE_BOOST = 100;
+
     /** @var array{limit: int, word_similarity_threshold: float, similarity_threshold: float} */
     private array $config;
 
@@ -43,10 +47,11 @@ final class ProductSearchService
         }
 
         $tokenSlots = $this->synonyms->expandTokenSlots($tokens);
+        $locales = CatalogLocale::fallbackChain($locale);
 
         return match (DB::getDriverName()) {
-            'pgsql' => $this->searchPostgres($normalized, $tokenSlots, $locale),
-            default => $this->searchLikeFallback($normalized, $tokenSlots, $locale),
+            'pgsql' => $this->searchPostgres($normalized, $tokenSlots, $locales),
+            default => $this->searchLikeFallback($normalized, $tokenSlots, $locales),
         };
     }
 
@@ -67,13 +72,15 @@ final class ProductSearchService
 
     /**
      * @param  list<list<string>>  $tokenSlots
+     * @param  list<string>  $locales  Preferred first ({@see CatalogLocale::fallbackChain}).
      * @return Collection<int, Product>
      */
-    private function searchPostgres(string $normalizedFull, array $tokenSlots, string $locale): Collection
+    private function searchPostgres(string $normalizedFull, array $tokenSlots, array $locales): Collection
     {
         $limit = (int) ($this->config['limit'] ?? 50);
         $wsMin = (float) ($this->config['word_similarity_threshold'] ?? 0.35);
         $simMin = (float) ($this->config['similarity_threshold'] ?? 0.12);
+        $preferred = $locales[0];
 
         $prefixPattern = $this->escapeIlikePattern($normalizedFull).'%';
         $containsPattern = '%'.$this->escapeIlikePattern($normalizedFull).'%';
@@ -106,24 +113,29 @@ final class ProductSearchService
         }
 
         $whereTokens = implode(' AND ', $tokenWheres);
+        $localePlaceholders = implode(', ', array_fill(0, count($locales), '?'));
+        $preferredBoost = self::PREFERRED_LOCALE_BOOST;
 
         $sql = <<<SQL
 SELECT products.id,
-    (CASE WHEN pt.search_text = ? THEN 1000 ELSE 0 END)
-    + (CASE WHEN pt.search_text ILIKE ? THEN 800 ELSE 0 END)
-    + (CASE WHEN pt.search_text ILIKE ? THEN 400 ELSE 0 END)
-    + (100 * COALESCE(word_similarity(?, pt.search_text), 0)::double precision)
-    + (50 * COALESCE(similarity(pt.search_text, ?), 0)::double precision)
-    + (CASE WHEN products.code ILIKE ? THEN 200 ELSE 0 END)
-    AS search_rank
+    MAX(
+        (CASE WHEN pt.search_text = ? THEN 1000 ELSE 0 END)
+        + (CASE WHEN pt.search_text ILIKE ? THEN 800 ELSE 0 END)
+        + (CASE WHEN pt.search_text ILIKE ? THEN 400 ELSE 0 END)
+        + (100 * COALESCE(word_similarity(?, pt.search_text), 0)::double precision)
+        + (50 * COALESCE(similarity(pt.search_text, ?), 0)::double precision)
+        + (CASE WHEN products.code ILIKE ? THEN 200 ELSE 0 END)
+        + (CASE WHEN pt.locale = ? THEN {$preferredBoost} ELSE 0 END)
+    ) AS search_rank
 FROM products
-INNER JOIN product_translations pt ON pt.product_id = products.id AND pt.locale = ?
+INNER JOIN product_translations pt ON pt.product_id = products.id AND pt.locale IN ({$localePlaceholders})
 WHERE products.is_active = true
 AND (
     (pt.search_text IS NOT NULL AND pt.search_text <> '')
     OR (products.code ILIKE ?)
 )
 AND ({$whereTokens})
+GROUP BY products.id
 ORDER BY search_rank DESC, products.id ASC
 LIMIT ?
 SQL;
@@ -135,7 +147,8 @@ SQL;
             $normalizedFull,
             $normalizedFull,
             $containsPattern,
-            $locale,
+            $preferred,
+            ...$locales,
             $containsPattern,
         ];
 
@@ -149,30 +162,32 @@ SQL;
 
     /**
      * @param  list<list<string>>  $tokenSlots
+     * @param  list<string>  $locales  Preferred first ({@see CatalogLocale::fallbackChain}).
      * @return Collection<int, Product>
      */
-    private function searchLikeFallback(string $normalizedFull, array $tokenSlots, string $locale): Collection
+    private function searchLikeFallback(string $normalizedFull, array $tokenSlots, array $locales): Collection
     {
         $limit = (int) ($this->config['limit'] ?? 50);
+        $preferred = $locales[0];
 
         $q = Product::query()->active()
-            ->join('product_translations as pt', function ($join) use ($locale): void {
-                $join->on('pt.product_id', '=', 'products.id')->where('pt.locale', '=', $locale);
+            ->join('product_translations as pt', function ($join) use ($locales): void {
+                $join->on('pt.product_id', '=', 'products.id')->whereIn('pt.locale', $locales);
             })
             ->where(function ($outer) use ($normalizedFull): void {
                 $outer->whereNotNull('pt.search_text')->where('pt.search_text', '!=', '')
                     ->orWhere('products.code', 'like', '%'.$this->escapeLike($normalizedFull).'%');
             })
-            ->select('products.*');
+            ->select('products.id');
 
         foreach ($tokenSlots as $variants) {
             $variants = array_values(array_filter($variants, fn (string $t): bool => $t !== ''));
             if ($variants === []) {
                 continue;
             }
-            $q->where(function ($sub) use ($variants, $normalizedFull): void {
+            $q->where(function ($sub) use ($variants): void {
                 foreach ($variants as $token) {
-                    $sub->orWhere(function ($x) use ($token, $normalizedFull): void {
+                    $sub->orWhere(function ($x) use ($token): void {
                         $x->whereRaw('instr(pt.search_text, ?) > 0', [$token])
                             ->orWhere('products.code', 'like', '%'.$this->escapeLike($token).'%');
                     });
@@ -181,9 +196,20 @@ SQL;
         }
 
         $esc = fn (string $s): string => $this->escapeLike($s);
+        // Lower score = better. Preferred locale subtracts PREFERRED_LOCALE_BOOST-scale offset (0 vs 10).
+        $q->groupBy('products.id');
         $q->orderByRaw(
-            'CASE WHEN pt.search_text = ? THEN 0 WHEN pt.search_text LIKE ? ESCAPE ? THEN 1 WHEN pt.search_text LIKE ? ESCAPE ? THEN 2 ELSE 3 END',
+            'MIN(
+                (CASE WHEN pt.locale = ? THEN 0 ELSE 10 END)
+                + CASE
+                    WHEN pt.search_text = ? THEN 0
+                    WHEN pt.search_text LIKE ? ESCAPE ? THEN 1
+                    WHEN pt.search_text LIKE ? ESCAPE ? THEN 2
+                    ELSE 3
+                END
+            )',
             [
+                $preferred,
                 $normalizedFull,
                 $esc($normalizedFull).'%',
                 '\\',
@@ -193,11 +219,18 @@ SQL;
         );
         $q->orderBy('products.id');
 
-        return $q->limit($limit)->get();
+        /** @var list<object{id: int|string}|Product> $idRows */
+        $idRows = $q->limit($limit)->get();
+        $rows = [];
+        foreach ($idRows as $row) {
+            $rows[] = (object) ['id' => (int) $row->id];
+        }
+
+        return $this->hydrateByIdOrder($rows);
     }
 
     /**
-     * @param  list<object{id: int|string, search_rank: float|string}>  $rows
+     * @param  list<object{id: int|string, search_rank?: float|string}>  $rows
      * @return Collection<int, Product>
      */
     private function hydrateByIdOrder(array $rows): Collection

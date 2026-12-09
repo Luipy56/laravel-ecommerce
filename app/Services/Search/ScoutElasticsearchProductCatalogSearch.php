@@ -7,6 +7,7 @@ namespace App\Services\Search;
 use App\Contracts\Search\ElasticsearchProductCatalogSearch;
 use App\Models\Product;
 use App\Scout\ElasticsearchClientFactory;
+use App\Support\CatalogLocale;
 use Elastic\Elasticsearch\Client;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -48,12 +49,22 @@ final class ScoutElasticsearchProductCatalogSearch implements ElasticsearchProdu
 
         try {
             $index = (new Product)->searchableAs();
-            $loc = app()->getLocale();
-            if (! in_array($loc, ['ca', 'es', 'en'], true)) {
-                $loc = 'ca';
+            $chain = CatalogLocale::fallbackChain(app()->getLocale());
+            $preferred = $chain[0];
+            $nameFields = array_map(fn (string $l): string => 'name_'.$l, $chain);
+
+            $should = [];
+            foreach ($chain as $i => $loc) {
+                $should[] = [
+                    'match_bool_prefix' => [
+                        'search_text_'.$loc => [
+                            'query' => $normalizedPrefix,
+                            'max_expansions' => 50,
+                            'boost' => $i === 0 ? 2.0 : 1.0,
+                        ],
+                    ],
+                ];
             }
-            $searchField = 'search_text_'.$loc;
-            $nameField = 'name_'.$loc;
 
             $response = $this->client->search([
                 'index' => $index,
@@ -61,22 +72,14 @@ final class ScoutElasticsearchProductCatalogSearch implements ElasticsearchProdu
                     'size' => max(1, $limit),
                     'query' => [
                         'bool' => [
-                            'must' => [
-                                [
-                                    'match_bool_prefix' => [
-                                        $searchField => [
-                                            'query' => $normalizedPrefix,
-                                            'max_expansions' => 50,
-                                        ],
-                                    ],
-                                ],
-                            ],
+                            'should' => $should,
+                            'minimum_should_match' => 1,
                             'filter' => [
                                 ['term' => ['is_active' => true]],
                             ],
                         ],
                     ],
-                    '_source' => ['id', $nameField, 'code'],
+                    '_source' => array_values(array_merge(['id', 'code'], $nameFields)),
                     'sort' => [
                         ['_score' => 'desc'],
                         ['id' => 'asc'],
@@ -105,7 +108,14 @@ final class ScoutElasticsearchProductCatalogSearch implements ElasticsearchProdu
                     continue;
                 }
                 $seen[$id] = true;
-                $text = isset($src[$nameField]) && is_string($src[$nameField]) ? trim($src[$nameField]) : '';
+                $text = '';
+                foreach (CatalogLocale::fallbackChain($preferred) as $loc) {
+                    $key = 'name_'.$loc;
+                    if (isset($src[$key]) && is_string($src[$key]) && trim($src[$key]) !== '') {
+                        $text = trim($src[$key]);
+                        break;
+                    }
+                }
                 if ($text === '' && isset($src['code']) && is_string($src['code'])) {
                     $text = trim($src['code']);
                 }

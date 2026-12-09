@@ -5,6 +5,7 @@ import { useCart } from '../contexts/CartContext';
 import { IconX, IconCart, IconWarning } from './icons';
 import { usePublicShopSettings } from '../hooks/usePublicShopSettings';
 import { catalogFeatureTypeLabel } from '../lib/catalogFeatureTypeLabel';
+import StrikethroughPrice from './StrikethroughPrice';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
 
@@ -31,6 +32,10 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
         ? new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(Number(pack.price))
         : ''))
     : product.formattedPrice;
+  const packHasDiscount = isPack && pack.discount_percent != null && Number(pack.discount_percent) > 0;
+  const packFormattedListPrice = packHasDiscount && pack.list_price != null
+    ? new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(Number(pack.list_price))
+    : null;
 
   const isLowStock =
     !isPack &&
@@ -92,6 +97,11 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
               −{Math.round(Number(product.discount_percent))}%
             </span>
           )}
+          {packHasDiscount && (
+            <span className="absolute top-3 right-12 z-10 bg-error text-error-content text-xs font-bold px-2 py-0.5 rounded-md">
+              −{Math.round(Number(pack.discount_percent))}%
+            </span>
+          )}
           <img
             src={imageUrl}
             alt={name}
@@ -112,10 +122,20 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
                 {product.formattedListPrice}
               </span>
             )}
+            {packFormattedListPrice && (
+              <StrikethroughPrice className="text-xl font-bold tabular-nums">
+                {packFormattedListPrice}
+              </StrikethroughPrice>
+            )}
             <span className="text-primary font-bold text-xl tabular-nums">{formattedPrice}</span>
             {!isPack && product.discount_percent > 0 && (
               <span className="text-error text-sm font-medium">
                 −{Math.round(Number(product.discount_percent))}%
+              </span>
+            )}
+            {packHasDiscount && (
+              <span className="text-error text-sm font-medium">
+                −{Math.round(Number(pack.discount_percent))}%
               </span>
             )}
           </div>

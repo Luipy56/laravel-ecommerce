@@ -22,6 +22,11 @@ class PackResource extends JsonResource
             'list_price' => $hasDiscount ? $listPrice : null,
             'discount_percent' => $hasDiscount ? (float) $discount : null,
             'contains_keys' => (bool) $this->contains_keys,
+            'key_colors' => $this->whenLoaded('keyColors', fn () => $this->keyColors
+                ->filter(fn ($c) => $c->is_active)
+                ->map(fn ($c) => $c->toPublicArray())
+                ->values()
+                ->all()),
             'items' => $this->whenLoaded('items', fn () => $this->items->map(fn ($i) => [
                 'product_id' => $i->product_id,
                 'product' => $i->product ? [

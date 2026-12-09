@@ -19,6 +19,12 @@ class AdminPackResource extends JsonResource
             'is_trending' => (bool) $this->is_trending,
             'is_active' => (bool) $this->is_active,
             'contains_keys' => (bool) $this->contains_keys,
+            'key_colors' => $this->whenLoaded('keyColors', fn () => $this->keyColors->map(fn ($c) => [
+                'id' => $c->id,
+                'rgb_code' => $c->rgb_code,
+                'name' => $c->name,
+                'is_active' => (bool) $c->is_active,
+            ])->values()->all()),
             'product_ids' => $this->whenLoaded('packItems', fn () => $this->packItems->pluck('product_id')->values()->all()),
             'items' => $this->whenLoaded('packItems', fn () => $this->packItems
                 ->filter(fn ($i) => $i->product)

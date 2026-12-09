@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Mail\PersonalizedSolutionResolvedMail;
 use App\Models\PersonalizedSolution;
+use App\Support\CaseInsensitiveLike;
 use App\Support\MailLocale;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,12 +24,13 @@ class AdminPersonalizedSolutionController extends Controller
             ->orderByDesc('created_at');
 
         if ($request->filled('search')) {
-            $term = '%' . $request->string('search')->trim() . '%';
-            $query->where(function ($q) use ($term) {
-                $q->where('email', 'like', $term)
-                    ->orWhere('phone', 'like', $term)
-                    ->orWhere('problem_description', 'like', $term)
-                    ->orWhereHas('client', fn ($c) => $c->where('login_email', 'like', $term));
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($term, $op) {
+                $q->where('email', $op, $term)
+                    ->orWhere('phone', $op, $term)
+                    ->orWhere('problem_description', $op, $term)
+                    ->orWhereHas('client', fn ($c) => $c->where('login_email', $op, $term));
             });
         }
         if ($request->filled('status')) {

@@ -15,6 +15,7 @@ export default function AdminProductEditPage() {
   const [categories, setCategories] = useState([]);
   const [variantGroups, setVariantGroups] = useState([]);
   const [features, setFeatures] = useState([]);
+  const [keyColors, setKeyColors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [imagesLoading, setImagesLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
@@ -59,6 +60,15 @@ export default function AdminProductEditPage() {
     }
   }, []);
 
+  const fetchKeyColors = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/key-colors', { params: { is_active: 1, per_page: 100 } });
+      if (data.success) setKeyColors(data.data || []);
+    } catch {
+      setKeyColors([]);
+    }
+  }, []);
+
   useEffect(() => {
     fetchProduct();
   }, [fetchProduct]);
@@ -67,7 +77,8 @@ export default function AdminProductEditPage() {
     fetchCategories();
     fetchVariantGroups();
     fetchFeatures();
-  }, [fetchCategories, fetchVariantGroups, fetchFeatures]);
+    fetchKeyColors();
+  }, [fetchCategories, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setSubmitError('');
@@ -165,6 +176,7 @@ export default function AdminProductEditPage() {
             categories={categories}
             variantGroups={variantGroups}
             features={features}
+            keyColors={keyColors}
             onSubmit={handleSubmit}
             onAddImages={handleAddImages}
             onRemoveImage={handleRemoveImage}

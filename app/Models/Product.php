@@ -35,6 +35,7 @@ class Product extends Model
         'has_card',
         'security_level',
         'competitor_url',
+        'contains_keys',
         'is_extra_keys_available',
         'extra_key_unit_price',
         'is_featured',
@@ -118,6 +119,7 @@ class Product extends Model
             'reviews_count' => 'integer',
             'is_double_clutch' => 'boolean',
             'has_card' => 'boolean',
+            'contains_keys' => 'boolean',
             'is_extra_keys_available' => 'boolean',
             'is_featured' => 'boolean',
             'is_trending' => 'boolean',
@@ -161,6 +163,16 @@ class Product extends Model
     public function features(): BelongsToMany
     {
         return $this->belongsToMany(Feature::class, 'product_features');
+    }
+
+    /** Assigned catalog key colors for this product (order by pivot then catalog sort). */
+    public function keyColors(): BelongsToMany
+    {
+        return $this->belongsToMany(KeyColor::class, 'product_key_color')
+            ->withPivot('sort_order')
+            ->orderByPivot('sort_order')
+            ->orderBy('key_colors.sort_order')
+            ->orderBy('key_colors.id');
     }
 
     public function images(): HasMany

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -68,9 +69,10 @@ class AdminDataExplorerService
         $q = $q !== null ? trim($q) : '';
         if ($q !== '' && $searchColumns !== []) {
             $pattern = '%'.$this->escapeLikePattern($q).'%';
-            $query->where(function (Builder $w) use ($searchColumns, $pattern) {
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function (Builder $w) use ($searchColumns, $pattern, $op) {
                 foreach ($searchColumns as $col) {
-                    $w->orWhere($col, 'LIKE', $pattern);
+                    $w->orWhere($col, $op, $pattern);
                 }
             });
         }
@@ -90,7 +92,7 @@ class AdminDataExplorerService
 
             if ($op === 'like') {
                 $likeVal = '%'.$this->escapeLikePattern((string) $value).'%';
-                $query->where($column, 'LIKE', $likeVal);
+                $query->where($column, CaseInsensitiveLike::operator(), $likeVal);
             } else {
                 $query->where($column, $op, $value);
             }

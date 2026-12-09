@@ -155,7 +155,8 @@ Table PRODUCTS {
   has_card boolean [not null, default: false]
   security_level varchar(32) [null, note: 'standard | high | very_high']
   competitor_url varchar(2048) [null]
-  is_extra_keys_available boolean [not null, default: false, note: 'Product can have extra physical keys']
+  contains_keys boolean [not null, default: false, note: 'Product has keys; enables key color options (independent of extra keys)']
+  is_extra_keys_available boolean [not null, default: false, note: 'Shopper can choose number of extra/duplicate keys']
   extra_key_unit_price decimal(10,2) [null, note: 'Price per extra key when is_extra_keys_available=true']
   is_featured boolean [not null, default: false, note: 'Featured on homepage']
   is_trending boolean [not null, default: false, note: 'Homepage automatic highlight; set by admin recalculate from shop_settings rules, not product form']
@@ -288,7 +289,7 @@ Table ORDER_LINES [note: 'Line items of an order (product or pack, quantity, pri
   is_included boolean [not null, default: true, note: 'If false, line is excluded from total (e.g. saved for later)']
 }
 
-Table KEY_COLORS [note: 'Global catalog of key colors for products/packs with keys'] {
+Table KEY_COLORS [note: 'Global catalog of key colors; assignment to products/packs via PRODUCT_KEY_COLOR / PACK_KEY_COLOR'] {
   id int [pk, increment]
   rgb_code varchar(7) [not null, note: 'Hex RGB e.g. #C0C0C0']
   is_active boolean [not null, default: true]
@@ -302,6 +303,26 @@ Table KEY_COLOR_TRANSLATIONS {
   name varchar(255) [null]
   indexes {
     (key_color_id, locale) [unique]
+  }
+}
+
+Table PRODUCT_KEY_COLOR [note: 'Which catalog key colors a product with contains_keys offers'] {
+  product_id int [not null, ref: > PRODUCTS.id]
+  key_color_id int [not null, ref: > KEY_COLORS.id]
+  sort_order int [not null, default: 0]
+
+  indexes {
+    (product_id, key_color_id) [pk]
+  }
+}
+
+Table PACK_KEY_COLOR [note: 'Which catalog key colors a pack with contains_keys offers'] {
+  pack_id int [not null, ref: > PACKS.id]
+  key_color_id int [not null, ref: > KEY_COLORS.id]
+  sort_order int [not null, default: 0]
+
+  indexes {
+    (pack_id, key_color_id) [pk]
   }
 }
 

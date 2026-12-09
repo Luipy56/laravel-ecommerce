@@ -15,7 +15,6 @@ import { usePublicShopSettings } from '../hooks/usePublicShopSettings';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { catalogFeatureTypeLabel } from '../lib/catalogFeatureTypeLabel';
 import KeyColorPicker from '../components/KeyColorPicker';
-import { useKeyColors } from '../hooks/useKeyColors';
 import { trackViewItem } from '../analytics';
 
 const ZOOM_SCALE = 3.5;
@@ -53,8 +52,7 @@ export default function ProductDetailPage() {
     staleTime: 60_000,
   });
   const product = productQuery.data;
-  const hasKeyOptions = !!product?.is_extra_keys_available;
-  const { data: keyColors = [] } = useKeyColors(hasKeyOptions);
+  const keyColors = product?.contains_keys ? (product.key_colors ?? []) : [];
 
   useDocumentMeta(
     product?.name ?? undefined,
@@ -361,8 +359,8 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Key color — applies to the product key and any duplicate keys */}
-          {product.is_extra_keys_available && keyColors.length > 0 && (
+          {/* Key color — gated by contains_keys (not extra keys) */}
+          {product.contains_keys && keyColors.length > 0 && (
             <KeyColorPicker
               colors={keyColors}
               value={selectedKeyColorId}
@@ -371,7 +369,7 @@ export default function ProductDetailPage() {
             />
           )}
 
-          {/* Extra / duplicate keys */}
+          {/* Extra / duplicate keys — independent of color picker */}
           {product.is_extra_keys_available && (
             <div className="product-detail__extra-keys">
               <div className="product-detail__extra-keys-header">

@@ -202,9 +202,11 @@ export const adminProductPayloadSchema = z.object({
   has_card: z.boolean(),
   security_level: z.union([securityLevels, z.null()]),
   competitor_url: z.union([z.null(), z.string().url({ message: 'validation.url' }).max(2048)]),
+  contains_keys: z.boolean(),
   is_extra_keys_available: z.boolean(),
   extra_key_unit_price: z.number().finite().min(0).nullable(),
   is_featured: z.boolean(),
   is_active: z.boolean(),
   feature_ids: z.array(z.number().int()),
+  key_color_ids: z.array(z.number().int()),
 });

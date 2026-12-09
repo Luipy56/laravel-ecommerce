@@ -11,6 +11,7 @@ export default function AdminPackNewPage() {
   const navigate = useNavigate();
   const { showSuccess } = useAdminToast();
   const [products, setProducts] = useState([]);
+  const [keyColors, setKeyColors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -23,9 +24,19 @@ export default function AdminPackNewPage() {
     }
   }, []);
 
+  const fetchKeyColors = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/key-colors', { params: { is_active: 1, per_page: 100 } });
+      if (data.success) setKeyColors(data.data || []);
+    } catch {
+      setKeyColors([]);
+    }
+  }, []);
+
   useEffect(() => {
     fetchProducts();
-  }, [fetchProducts]);
+    fetchKeyColors();
+  }, [fetchProducts, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setError('');
@@ -83,7 +94,7 @@ export default function AdminPackNewPage() {
       </div>
       <div className="card bg-base-100 shadow border border-base-200">
         <div className="card-body">
-          <AdminPackForm products={products} onSubmit={handleSubmit} loading={loading} error={error} />
+          <AdminPackForm products={products} keyColors={keyColors} onSubmit={handleSubmit} loading={loading} error={error} />
         </div>
       </div>
     </div>

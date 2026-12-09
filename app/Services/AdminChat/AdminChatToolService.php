@@ -13,6 +13,7 @@ use App\Models\ProductReview;
 use App\Models\ReturnRequest;
 use App\Models\PersonalizedSolution;
 use App\Services\AdminDataExplorerService;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -211,8 +212,9 @@ class AdminChatToolService
         if ($kind === 'pack') {
             $query = Pack::query()->with('translations')->withCount('packItems');
             if ($q !== '') {
-                $term = '%'.$q.'%';
-                $query->whereHas('translations', fn ($t) => $t->where('name', 'like', $term)->orWhere('description', 'like', $term));
+                $term = CaseInsensitiveLike::containsPattern($q);
+                $op = CaseInsensitiveLike::operator();
+                $query->whereHas('translations', fn ($t) => $t->where('name', $op, $term)->orWhere('description', $op, $term));
             }
             if (array_key_exists('is_active', $args)) {
                 $query->where('is_active', (bool) $args['is_active']);
@@ -232,10 +234,11 @@ class AdminChatToolService
         if ($kind === 'category') {
             $query = ProductCategory::query()->with('translations');
             if ($q !== '') {
-                $term = '%'.$q.'%';
-                $query->where(function ($w) use ($term) {
-                    $w->where('code', 'like', $term)
-                        ->orWhereHas('translations', fn ($t) => $t->where('name', 'like', $term));
+                $term = CaseInsensitiveLike::containsPattern($q);
+                $op = CaseInsensitiveLike::operator();
+                $query->where(function ($w) use ($term, $op) {
+                    $w->where('code', $op, $term)
+                        ->orWhereHas('translations', fn ($t) => $t->where('name', $op, $term));
                 });
             }
             $total = (clone $query)->count();
@@ -251,10 +254,11 @@ class AdminChatToolService
 
         $query = Product::query()->with('translations');
         if ($q !== '') {
-            $term = '%'.$q.'%';
-            $query->where(function ($w) use ($term) {
-                $w->where('code', 'like', $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('name', 'like', $term)->orWhere('search_text', 'like', $term));
+            $term = CaseInsensitiveLike::containsPattern($q);
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($w) use ($term, $op) {
+                $w->where('code', $op, $term)
+                    ->orWhereHas('translations', fn ($t) => $t->where('name', $op, $term)->orWhere('search_text', $op, $term));
             });
         }
         if (array_key_exists('is_active', $args)) {
@@ -356,8 +360,9 @@ class AdminChatToolService
             if (is_numeric($q)) {
                 $query->where('id', (int) $q);
             } else {
-                $term = '%'.$q.'%';
-                $query->whereHas('client', fn ($c) => $c->where('login_email', 'like', $term));
+                $term = CaseInsensitiveLike::containsPattern($q);
+                $op = CaseInsensitiveLike::operator();
+                $query->whereHas('client', fn ($c) => $c->where('login_email', $op, $term));
             }
         }
         if (! empty($args['status'])) {
@@ -489,9 +494,10 @@ class AdminChatToolService
         $query = Client::query();
         $q = trim((string) ($args['q'] ?? ''));
         if ($q !== '') {
-            $term = '%'.$q.'%';
-            $query->where(function ($w) use ($term) {
-                $w->where('login_email', 'like', $term)->orWhere('identification', 'like', $term);
+            $term = CaseInsensitiveLike::containsPattern($q);
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($w) use ($term, $op) {
+                $w->where('login_email', $op, $term)->orWhere('identification', $op, $term);
             });
         }
         $limit = $this->chatLimit($args);
@@ -594,11 +600,18 @@ class AdminChatToolService
         $id = (int) ($args['id'] ?? 0);
 
         return match ($resource) {
-            'faqs' => $this->listSimple(Faq::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->when($q !== '', fn ($q2) => $q2->where('question_es', 'like', '%'.$q.'%')->orWhere('question_ca', 'like', '%'.$q.'%'))->limit($limit)->get(['id', 'is_active', 'question_es', 'question_ca']), 'faqs'),
+            'faqs' => $this->listSimple(Faq::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->when($q !== '', function ($q2) use ($q) {
+                $term = CaseInsensitiveLike::containsPattern($q);
+                $op = CaseInsensitiveLike::operator();
+
+                return $q2->where('question_es', $op, $term)->orWhere('question_ca', $op, $term);
+            })->limit($limit)->get(['id', 'is_active', 'question_es', 'question_ca']), 'faqs'),
             'reviews' => $this->listSimple(ProductReview::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->limit($limit)->get(['id', 'product_id', 'rating', 'status']), 'reviews'),
             'return-requests' => $this->listSimple(ReturnRequest::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->limit($limit)->get(['id', 'order_id', 'status']), 'return-requests'),
             'personalized-solutions' => $this->listSimple(PersonalizedSolution::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->limit($limit)->get(['id', 'email', 'status']), 'personalized-solutions'),
-            'admins' => $this->listSimple(Admin::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->when($q !== '', fn ($q2) => $q2->where('username', 'like', '%'.$q.'%'))->limit($limit)->get(['id', 'username', 'is_active', 'last_login_at']), 'admins'),
+            'admins' => $this->listSimple(Admin::query()->when($id > 0, fn ($q2) => $q2->where('id', $id))->when($q !== '', function ($q2) use ($q) {
+                return $q2->where('username', CaseInsensitiveLike::operator(), CaseInsensitiveLike::containsPattern($q));
+            })->limit($limit)->get(['id', 'username', 'is_active', 'last_login_at']), 'admins'),
             default => ['ok' => false, 'error' => 'unknown_resource'],
         };
     }

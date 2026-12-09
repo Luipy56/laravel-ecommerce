@@ -9,6 +9,7 @@ use App\Models\Feature;
 use App\Models\Pack;
 use App\Models\Product;
 use App\Services\HomeFeaturedProductIds;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Services\Search\CatalogProductSearchService;
 use Illuminate\Http\JsonResponse;
@@ -156,19 +157,20 @@ class ProductController extends Controller
         if ($request->filled('search')) {
             $term = (string) $request->search;
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $like = '%'.addcslashes($term, '%_\\').'%';
-            $query->where(function ($q) use ($like, $loc, $term): void {
-                $q->where('products.code', 'like', $like)
-                    ->orWhereHas('translations', function ($t) use ($like, $loc): void {
-                        $t->where('locale', $loc)->where(function ($x) use ($like): void {
-                            $x->where('name', 'like', $like)
-                                ->orWhere('description', 'like', $like)
-                                ->orWhere('search_text', 'like', $like);
+            $like = CaseInsensitiveLike::containsPattern($term);
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($like, $loc, $op): void {
+                $q->where('products.code', $op, $like)
+                    ->orWhereHas('translations', function ($t) use ($like, $loc, $op): void {
+                        $t->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+                            $x->where('name', $op, $like)
+                                ->orWhere('description', $op, $like)
+                                ->orWhere('search_text', $op, $like);
                         });
                     })
-                    ->orWhereHas('features', function ($f) use ($like, $loc): void {
-                        $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', 'like', $like))
-                            ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', 'like', $like));
+                    ->orWhereHas('features', function ($f) use ($like, $loc, $op): void {
+                        $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $like))
+                            ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $like));
                     });
             });
         }
@@ -196,25 +198,26 @@ class ProductController extends Controller
         if ($request->filled('search')) {
             $term = (string) $request->search;
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $like = '%'.addcslashes($term, '%_\\').'%';
-            $query->where(function ($q) use ($like, $loc): void {
-                $q->whereHas('translations', function ($t) use ($like, $loc): void {
-                    $t->where('locale', $loc)->where(function ($x) use ($like): void {
-                        $x->where('name', 'like', $like)->orWhere('description', 'like', $like)->orWhere('search_text', 'like', $like);
+            $like = CaseInsensitiveLike::containsPattern($term);
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($like, $loc, $op): void {
+                $q->whereHas('translations', function ($t) use ($like, $loc, $op): void {
+                    $t->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+                        $x->where('name', $op, $like)->orWhere('description', $op, $like)->orWhere('search_text', $op, $like);
                     });
                 })
-                    ->orWhereHas('items.product', function ($p) use ($like, $loc): void {
-                        $p->where('products.code', 'like', $like)
-                            ->orWhereHas('translations', function ($pt) use ($like, $loc): void {
-                                $pt->where('locale', $loc)->where(function ($x) use ($like): void {
-                                    $x->where('name', 'like', $like)
-                                        ->orWhere('description', 'like', $like)
-                                        ->orWhere('search_text', 'like', $like);
+                    ->orWhereHas('items.product', function ($p) use ($like, $loc, $op): void {
+                        $p->where('products.code', $op, $like)
+                            ->orWhereHas('translations', function ($pt) use ($like, $loc, $op): void {
+                                $pt->where('locale', $loc)->where(function ($x) use ($like, $op): void {
+                                    $x->where('name', $op, $like)
+                                        ->orWhere('description', $op, $like)
+                                        ->orWhere('search_text', $op, $like);
                                 });
                             })
-                            ->orWhereHas('features', function ($f) use ($like, $loc): void {
-                                $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', 'like', $like))
-                                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', 'like', $like));
+                            ->orWhereHas('features', function ($f) use ($like, $loc, $op): void {
+                                $f->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $like))
+                                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $like));
                             });
                     });
             });
@@ -434,6 +437,7 @@ class ProductController extends Controller
             'category.translations',
             'translations',
             'features.featureName.translations',
+            'keyColors.translations',
             'images',
             'variantGroup.products' => fn ($q) => $q->active()->orderByTranslatedName()->with(['images', 'features.featureName.translations', 'translations']),
         ]);

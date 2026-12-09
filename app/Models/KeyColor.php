@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\CatalogLocale;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
@@ -29,6 +30,28 @@ class KeyColor extends Model
     public function translations(): HasMany
     {
         return $this->hasMany(KeyColorTranslation::class, 'key_color_id');
+    }
+
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'product_key_color')
+            ->withPivot('sort_order');
+    }
+
+    public function packs(): BelongsToMany
+    {
+        return $this->belongsToMany(Pack::class, 'pack_key_color')
+            ->withPivot('sort_order');
+    }
+
+    /** Storefront / cart payload shape. */
+    public function toPublicArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'rgb_code' => $this->rgb_code,
+            'name' => $this->name,
+        ];
     }
 
     public function scopeActive($query)

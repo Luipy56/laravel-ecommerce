@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.2.59] - 2026-12-09
+
+### Changed
+- **Pack list price visual:** Shared `StrikethroughPrice` (grey text, same size as selling price, red diagonal slash). Shown on pack detail, catalog pack cards (`ProductCard` / `PackCard`), and pack preview modal when `list_price` / discount applies.
+
+## [0.2.58] - 2026-12-09
+
+### Added
+- **Per-product / per-pack key colors:** Additive pivots `product_key_color` and `pack_key_color`. Admin assigns a subset of catalog colors when `contains_keys` is on; storefront and cart only offer assigned active colors; cart rejects unassigned `key_color_id` (422). Migration backfills active colors onto existing contains-keys products/packs.
+
+## [0.2.57] - 2026-12-09
+
+### Fixed
+- **Case-insensitive search:** Storefront catalog and admin list text filters use Postgres `ILIKE` via `CaseInsensitiveLike` (SQLite keeps `LIKE`). Covers products/packs, clients, orders email, features, key-colors, FAQs, admin chat/explorer, and related admin indexes.
+
+## [0.2.56] - 2026-12-09
+
+### Added
+- **Products `contains_keys`:** Additive column independent of `is_extra_keys_available`; backfill sets `contains_keys=true` where extra keys were already on. Storefront key colors gate on `contains_keys`; extra-key qty stays on `is_extra_keys_available`. Admin product form/show warn (ca/es/en) when extra keys are on without contains keys.
+
 ## [0.2.55] - 2026-12-07
 
 ### Removed

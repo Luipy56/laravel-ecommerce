@@ -216,6 +216,14 @@
     font-size: fluid(10, 11);
     text-decoration: line-through;
     font-variant-numeric: tabular-nums;
+
+    /* Pack “was” price: same size as .price; strike/colour from StrikethroughPrice */
+    &--match {
+      font-size: fluid(13, 15);
+      font-weight: 700;
+      text-decoration: none;
+      color: inherit;
+    }
   }
 
   .price {

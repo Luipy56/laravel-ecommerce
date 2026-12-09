@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,13 +18,15 @@ class AdminFaqController extends Controller
         $query = Faq::query()->orderBy('sort_order')->orderBy('id');
 
         if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('question_ca', 'like', '%'.$search.'%')
-                    ->orWhere('question_es', 'like', '%'.$search.'%')
-                    ->orWhere('question_en', 'like', '%'.$search.'%')
-                    ->orWhere('answer_ca', 'like', '%'.$search.'%')
-                    ->orWhere('answer_es', 'like', '%'.$search.'%')
-                    ->orWhere('answer_en', 'like', '%'.$search.'%');
+            $term = CaseInsensitiveLike::containsPattern($search);
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($term, $op) {
+                $q->where('question_ca', $op, $term)
+                    ->orWhere('question_es', $op, $term)
+                    ->orWhere('question_en', $op, $term)
+                    ->orWhere('answer_ca', $op, $term)
+                    ->orWhere('answer_es', $op, $term)
+                    ->orWhere('answer_en', $op, $term);
             });
         }
 

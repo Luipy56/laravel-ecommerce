@@ -7,6 +7,7 @@ use App\Http\Resources\AdminPackResource;
 use App\Models\Pack;
 use App\Models\PackImage;
 use App\Models\PackItem;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
@@ -19,11 +20,12 @@ class AdminPackController extends Controller
         $query = Pack::query()->withCount('packItems')->with('translations')->orderByTranslatedName();
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->whereHas('translations', fn ($t) => $t->where('locale', $loc)->where(function ($x) use ($term) {
-                    $x->where('name', 'like', $term)->orWhere('description', 'like', $term);
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->whereHas('translations', fn ($t) => $t->where('locale', $loc)->where(function ($x) use ($term, $op) {
+                    $x->where('name', $op, $term)->orWhere('description', $op, $term);
                 }));
             });
         }
@@ -75,6 +77,8 @@ class AdminPackController extends Controller
             'contains_keys' => ['boolean'],
             'product_ids' => ['nullable', 'array'],
             'product_ids.*' => ['integer', 'exists:products,id'],
+            'key_color_ids' => ['nullable', 'array'],
+            'key_color_ids.*' => ['integer', 'exists:key_colors,id'],
             'images' => ['nullable', 'array'],
             'images.*' => ['file', 'image', 'max:10240'],
         ]);
@@ -83,7 +87,7 @@ class AdminPackController extends Controller
         }
 
         $defaults = ['is_trending' => false, 'is_active' => true, 'contains_keys' => false];
-        $pack = Pack::create(array_merge($defaults, collect($validated)->except(['product_ids', 'images', 'name', 'description', 'translations'])->all()));
+        $pack = Pack::create(array_merge($defaults, collect($validated)->except(['product_ids', 'key_color_ids', 'images', 'name', 'description', 'translations'])->all()));
 
         $by = ['ca' => ['name' => $validated['name'], 'description' => $validated['description'] ?? null]];
         if (is_array($request->input('translations'))) {
@@ -96,6 +100,7 @@ class AdminPackController extends Controller
         CatalogTranslationSync::syncPackTranslations($pack, $by);
 
         $this->syncPackItems($pack, $validated['product_ids'] ?? []);
+        $this->syncKeyColorIds($pack, $validated['key_color_ids'] ?? []);
 
         if ($request->hasFile('images')) {
             $this->storePackImages($pack, $request->file('images'));
@@ -103,13 +108,13 @@ class AdminPackController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminPackResource($pack->load(['packItems.product.category.translations', 'packItems.product.translations', 'images', 'translations'])),
+            'data' => new AdminPackResource($pack->load(['packItems.product.category.translations', 'packItems.product.translations', 'keyColors.translations', 'images', 'translations'])),
         ], 201);
     }
 
     public function show(Pack $pack): JsonResponse
     {
-        $pack->load(['packItems.product.category.translations', 'packItems.product.translations', 'packItems.product.images', 'images', 'translations']);
+        $pack->load(['packItems.product.category.translations', 'packItems.product.translations', 'packItems.product.images', 'keyColors.translations', 'images', 'translations']);
 
         return response()->json([
             'success' => true,
@@ -133,12 +138,14 @@ class AdminPackController extends Controller
             'contains_keys' => ['boolean'],
             'product_ids' => ['nullable', 'array'],
             'product_ids.*' => ['integer', 'exists:products,id'],
+            'key_color_ids' => ['nullable', 'array'],
+            'key_color_ids.*' => ['integer', 'exists:key_colors,id'],
         ]);
         if (! array_key_exists('discount_percent', $validated) || $validated['discount_percent'] === '' || $validated['discount_percent'] === null) {
             $validated['discount_percent'] = null;
         }
 
-        $pack->update(collect($validated)->except(['product_ids', 'name', 'description', 'translations'])->all());
+        $pack->update(collect($validated)->except(['product_ids', 'key_color_ids', 'name', 'description', 'translations'])->all());
         $by = ['ca' => ['name' => $validated['name'], 'description' => $validated['description'] ?? null]];
         if (is_array($request->input('translations'))) {
             foreach ($request->input('translations') as $loc => $payload) {
@@ -149,10 +156,11 @@ class AdminPackController extends Controller
         }
         CatalogTranslationSync::syncPackTranslations($pack, $by);
         $this->syncPackItems($pack, $validated['product_ids'] ?? []);
+        $this->syncKeyColorIds($pack, $validated['key_color_ids'] ?? []);
 
         return response()->json([
             'success' => true,
-            'data' => new AdminPackResource($pack->fresh()->load(['packItems.product.category.translations', 'packItems.product.translations', 'images', 'translations'])),
+            'data' => new AdminPackResource($pack->fresh()->load(['packItems.product.category.translations', 'packItems.product.translations', 'keyColors.translations', 'images', 'translations'])),
         ]);
     }
 
@@ -167,7 +175,7 @@ class AdminPackController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminPackResource($pack->load(['packItems.product', 'images', 'translations'])),
+            'data' => new AdminPackResource($pack->load(['packItems.product', 'keyColors.translations', 'images', 'translations'])),
         ]);
     }
 
@@ -217,5 +225,17 @@ class AdminPackController extends Controller
                 'is_active' => true,
             ]);
         }
+    }
+
+    /** @param  list<int|string>  $ids */
+    private function syncKeyColorIds(Pack $pack, array $ids): void
+    {
+        $sync = [];
+        foreach (array_values(array_unique(array_map('intval', $ids))) as $i => $id) {
+            if ($id > 0) {
+                $sync[$id] = ['sort_order' => $i];
+            }
+        }
+        $pack->keyColors()->sync($sync);
     }
 }

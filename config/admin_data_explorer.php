@@ -68,7 +68,7 @@ return [
                 'id', 'category_id', 'variant_group_id', 'code', 'name', 'description',
                 'price', 'discount_percent', 'purchase_price', 'stock', 'weight_kg',
                 'is_double_clutch', 'has_card', 'security_level', 'competitor_url',
-                'is_extra_keys_available', 'extra_key_unit_price', 'is_featured',
+                'contains_keys', 'is_extra_keys_available', 'extra_key_unit_price', 'is_featured',
                 'is_trending', 'is_active', 'search_text', 'created_at', 'updated_at',
             ],
             'search_columns' => ['code', 'name', 'search_text'],

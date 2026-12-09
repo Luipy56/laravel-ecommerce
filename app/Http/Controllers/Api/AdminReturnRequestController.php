@@ -8,6 +8,7 @@ use App\Events\ReturnRequestRefundedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\ReturnRequest;
 use App\Services\ReturnRequestService;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -33,7 +34,9 @@ class AdminReturnRequestController extends Controller
             if (is_numeric($term)) {
                 $query->where('order_id', (int) $term);
             } else {
-                $query->whereHas('client', fn ($q) => $q->where('login_email', 'like', '%'.$term.'%'));
+                $pattern = CaseInsensitiveLike::containsPattern($term);
+                $op = CaseInsensitiveLike::operator();
+                $query->whereHas('client', fn ($q) => $q->where('login_email', $op, $pattern));
             }
         }
 

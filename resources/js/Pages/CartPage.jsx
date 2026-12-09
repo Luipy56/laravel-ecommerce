@@ -4,11 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { useCart } from '../contexts/CartContext';
 import PageTitle from '../components/PageTitle';
 import KeyColorSelect from '../components/KeyColorSelect';
-import { useKeyColors } from '../hooks/useKeyColors';
 import { trackViewCart } from '../analytics';
 
 function lineInvolvesKeys(line) {
-  return !!line.product?.is_extra_keys_available || !!line.pack?.contains_keys;
+  return !!line.product?.contains_keys || !!line.pack?.contains_keys;
+}
+
+function lineKeyColors(line) {
+  if (line.product?.contains_keys) return line.product.key_colors ?? [];
+  if (line.pack?.contains_keys) return line.pack.key_colors ?? [];
+  return [];
 }
 
 function lineCanChooseKeysAllSame(line) {
@@ -19,7 +24,7 @@ function lineCanHaveExtraKeys(line) {
   return !!line.product?.is_extra_keys_available;
 }
 
-function CartLine({ line, updateLine, removeLine, keyColors, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
+function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
   const isProduct = !!line.product;
   const isPack = !!line.pack;
   const packContainsKeys = !!line.pack?.contains_keys;
@@ -30,6 +35,7 @@ function CartLine({ line, updateLine, removeLine, keyColors, showExtraKeysColumn
   const isIncluded = line.is_included !== false;
   const isExtraKeysAvailable = !!line.product?.is_extra_keys_available;
   const involvesKeys = lineInvolvesKeys(line);
+  const keyColors = lineKeyColors(line);
   const extraKeyUnitPrice = line.product?.extra_key_unit_price ?? null;
   const extraKeysQty = line.extra_keys_qty ?? 0;
   const features = line.product?.features ?? [];
@@ -178,7 +184,7 @@ function CartLine({ line, updateLine, removeLine, keyColors, showExtraKeysColumn
 }
 
 /** Stacked layout for viewports below `md` — avoids wide table horizontal scroll. */
-function CartLineMobile({ line, updateLine, removeLine, keyColors, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
+function CartLineMobile({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
   const isProduct = !!line.product;
   const isPack = !!line.pack;
   const packContainsKeys = !!line.pack?.contains_keys;
@@ -189,6 +195,7 @@ function CartLineMobile({ line, updateLine, removeLine, keyColors, showExtraKeys
   const isIncluded = line.is_included !== false;
   const isExtraKeysAvailable = !!line.product?.is_extra_keys_available;
   const involvesKeys = lineInvolvesKeys(line);
+  const keyColors = lineKeyColors(line);
   const extraKeyUnitPrice = line.product?.extra_key_unit_price ?? null;
   const extraKeysQty = line.extra_keys_qty ?? 0;
   const features = line.product?.features ?? [];
@@ -343,7 +350,6 @@ function CartLineMobile({ line, updateLine, removeLine, keyColors, showExtraKeys
 export default function CartPage() {
   const { t } = useTranslation();
   const { cart, loading, updateLine, removeLine, setInstallationRequested } = useCart();
-  const { data: keyColors = [] } = useKeyColors(true);
   const [installSaving, setInstallSaving] = useState(false);
   const shipFlatCart = Number(cart.shipping_flat_eur ?? 9);
   const installationFeeCart =
@@ -353,8 +359,9 @@ export default function CartPage() {
     ? t('shop.cart.installation_quote_only_hint')
     : t('shop.cart.installation_tiers_hint');
   const showExtraKeysColumn = cart.lines?.some((line) => lineCanHaveExtraKeys(line));
-  const showKeyColorColumn =
-    keyColors.length > 0 && cart.lines?.some((line) => lineInvolvesKeys(line));
+  const showKeyColorColumn = cart.lines?.some(
+    (line) => lineInvolvesKeys(line) && lineKeyColors(line).length > 0,
+  );
   const showKeysAllSameColumn = cart.lines?.some((line) => lineCanChooseKeysAllSame(line));
 
   useEffect(() => {
@@ -446,7 +453,6 @@ export default function CartPage() {
               line={line}
               updateLine={updateLine}
               removeLine={removeLine}
-              keyColors={keyColors}
               showExtraKeysColumn={showExtraKeysColumn}
               showKeyColorColumn={showKeyColorColumn}
               showKeysAllSameColumn={showKeysAllSameColumn}
@@ -484,7 +490,6 @@ export default function CartPage() {
                   line={line}
                   updateLine={updateLine}
                   removeLine={removeLine}
-                  keyColors={keyColors}
                   showExtraKeysColumn={showExtraKeysColumn}
                   showKeyColorColumn={showKeyColorColumn}
                   showKeysAllSameColumn={showKeysAllSameColumn}

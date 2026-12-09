@@ -13,6 +13,7 @@ export default function AdminProductNewPage() {
   const [categories, setCategories] = useState([]);
   const [variantGroups, setVariantGroups] = useState([]);
   const [features, setFeatures] = useState([]);
+  const [keyColors, setKeyColors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -46,11 +47,22 @@ export default function AdminProductNewPage() {
     }
   }, [navigate]);
 
+  const fetchKeyColors = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/key-colors', { params: { is_active: 1, per_page: 100 } });
+      if (data.success) setKeyColors(data.data || []);
+    } catch (err) {
+      if (err.response?.status === 401) navigate('/admin/login');
+      else setKeyColors([]);
+    }
+  }, [navigate]);
+
   useEffect(() => {
     fetchCategories();
     fetchVariantGroups();
     fetchFeatures();
-  }, [fetchCategories, fetchVariantGroups, fetchFeatures]);
+    fetchKeyColors();
+  }, [fetchCategories, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setError('');
@@ -113,6 +125,7 @@ export default function AdminProductNewPage() {
             categories={categories}
             variantGroups={variantGroups}
             features={features}
+            keyColors={keyColors}
             onSubmit={handleSubmit}
             loading={loading}
             error={error}

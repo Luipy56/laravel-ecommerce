@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\CatalogLocale;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -73,6 +74,16 @@ class Pack extends Model
     public function images(): HasMany
     {
         return $this->hasMany(PackImage::class)->where('is_active', true)->orderBy('sort_order');
+    }
+
+    /** Assigned catalog key colors for this pack (order by pivot then catalog sort). */
+    public function keyColors(): BelongsToMany
+    {
+        return $this->belongsToMany(KeyColor::class, 'pack_key_color')
+            ->withPivot('sort_order')
+            ->orderByPivot('sort_order')
+            ->orderBy('key_colors.sort_order')
+            ->orderBy('key_colors.id');
     }
 
     public function orderLines(): HasMany

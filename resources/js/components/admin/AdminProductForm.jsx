@@ -22,6 +22,7 @@ const defaultProduct = {
   has_card: false,
   security_level: '',
   competitor_url: '',
+  contains_keys: false,
   is_extra_keys_available: false,
   extra_key_unit_price: '',
   is_featured: false,
@@ -46,6 +47,7 @@ export default function AdminProductForm({
   categories = [],
   variantGroups = [],
   features = [],
+  keyColors = [],
   onSubmit,
   onAddImages = null,
   onRemoveImage = null,
@@ -78,6 +80,7 @@ export default function AdminProductForm({
         has_card: product.has_card ?? false,
         security_level: product.security_level ?? '',
         competitor_url: product.competitor_url ?? '',
+        contains_keys: product.contains_keys ?? false,
         is_extra_keys_available: product.is_extra_keys_available ?? false,
         extra_key_unit_price: product.extra_key_unit_price ?? '',
         is_featured: product.is_featured ?? false,
@@ -87,6 +90,7 @@ export default function AdminProductForm({
     return { ...defaultProduct };
   });
   const [featureIds, setFeatureIds] = useState(() => (product?.features ?? []).map((f) => f.id) ?? []);
+  const [keyColorIds, setKeyColorIds] = useState(() => (product?.key_colors ?? []).map((c) => c.id) ?? []);
   const [featuresExpanded, setFeaturesExpanded] = useState({});
   const [featuresSectionOpen, setFeaturesSectionOpen] = useState(false);
   const [pendingFiles, setPendingFiles] = useState([]);
@@ -95,6 +99,10 @@ export default function AdminProductForm({
   const update = (key, value) => {
     setClientError('');
     setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const toggleKeyColor = (id) => {
+    setKeyColorIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const updateTranslation = (locale, field, value) => {
@@ -162,11 +170,13 @@ export default function AdminProductForm({
       has_card: !!form.has_card,
       security_level: form.security_level || null,
       competitor_url: form.competitor_url?.trim() ? form.competitor_url.trim() : null,
+      contains_keys: !!form.contains_keys,
       is_extra_keys_available: !!form.is_extra_keys_available,
       extra_key_unit_price: form.extra_key_unit_price !== '' ? Number(form.extra_key_unit_price) : null,
       is_featured: !!form.is_featured,
       is_active: !!form.is_active,
       feature_ids: featureIds,
+      key_color_ids: keyColorIds,
     };
     const parsed = parseWithZod(adminProductPayloadSchema, payload, t);
     if (!parsed.ok) {
@@ -575,7 +585,16 @@ export default function AdminProductForm({
 
       <div className="divider" />
 
-      <div className="flex w-full flex-col gap-2">
+      <div className="flex w-full flex-col gap-3">
+        <div className="label cursor-pointer gap-2">
+          <input
+            type="checkbox"
+            className="checkbox checkbox-sm"
+            checked={form.contains_keys}
+            onChange={(e) => update('contains_keys', e.target.checked)}
+          />
+          <span className="label-text">{t('admin.products.contains_keys')}</span>
+        </div>
         <div className="label cursor-pointer gap-2">
           <input
             type="checkbox"
@@ -585,6 +604,11 @@ export default function AdminProductForm({
           />
           <span className="label-text">{t('admin.products.is_extra_keys_available')}</span>
         </div>
+        {form.is_extra_keys_available && !form.contains_keys && (
+          <div role="alert" className="alert alert-warning text-sm max-w-xl">
+            {t('admin.products.extra_keys_without_contains_keys_warning')}
+          </div>
+        )}
         {form.is_extra_keys_available && (
           <label className="form-field max-w-xs">
             <span className="form-label">{t('admin.products.extra_key_unit_price')} (€)</span>
@@ -598,6 +622,31 @@ export default function AdminProductForm({
               aria-label={t('admin.products.extra_key_unit_price')}
             />
           </label>
+        )}
+        {form.contains_keys && keyColors.length > 0 && (
+          <div className="form-field">
+            <span className="form-label">{t('admin.products.key_colors')}</span>
+            <p className="text-sm text-base-content/70 mb-2">{t('admin.products.key_colors_hint')}</p>
+            <div className="flex flex-wrap gap-2">
+              {keyColors.map((c) => (
+                <label key={c.id} className="label cursor-pointer gap-2 bg-base-100 px-3 py-2 rounded-lg border border-base-300">
+                  <input
+                    type="checkbox"
+                    className="checkbox checkbox-sm"
+                    checked={keyColorIds.includes(c.id)}
+                    onChange={() => toggleKeyColor(c.id)}
+                    aria-label={c.name || c.rgb_code}
+                  />
+                  <span
+                    className="inline-block h-4 w-4 rounded-full border border-base-300 shrink-0"
+                    style={{ backgroundColor: c.rgb_code }}
+                    aria-hidden="true"
+                  />
+                  <span className="label-text text-sm">{c.name || c.rgb_code}</span>
+                </label>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 

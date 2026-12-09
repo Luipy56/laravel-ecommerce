@@ -103,8 +103,16 @@ export default function AdminProductShowPage() {
                 <p className="text-sm text-base-content/60 mt-1">{t('admin.products.is_trending_managed_by_settings')}</p>
               </dd>
             </div>
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.contains_keys')}</dt><dd>{product.contains_keys ? t('common.yes') : t('common.no')}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.is_extra_keys_available')}</dt><dd>{product.is_extra_keys_available ? t('common.yes') : t('common.no')}</dd></div>
             {product.is_extra_keys_available && <div><dt className="text-sm text-base-content/70">{t('admin.products.extra_key_unit_price')} (€)</dt><dd>{product.extra_key_unit_price != null ? Number(product.extra_key_unit_price).toFixed(2) : ''}</dd></div>}
+            {product.is_extra_keys_available && !product.contains_keys && (
+              <div className="sm:col-span-2">
+                <div role="alert" className="alert alert-warning text-sm">
+                  {t('admin.products.extra_keys_without_contains_keys_warning')}
+                </div>
+              </div>
+            )}
           </dl>
           {product.features?.length > 0 && (
             <div className="mt-4 pt-4 border-t border-base-300">
@@ -120,6 +128,23 @@ export default function AdminProductShowPage() {
                     <span key={f.id} className="badge badge-outline badge-neutral">{text}</span>
                   );
                 })}
+              </dd>
+            </div>
+          )}
+          {product.contains_keys && product.key_colors?.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-base-300">
+              <dt className="text-sm text-base-content/70 mb-1">{t('admin.products.key_colors')}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {product.key_colors.map((c) => (
+                  <span key={c.id} className="badge badge-outline badge-neutral gap-2">
+                    <span
+                      className="inline-block h-3 w-3 rounded-full border border-base-300"
+                      style={{ backgroundColor: c.rgb_code }}
+                      aria-hidden="true"
+                    />
+                    {c.name || c.rgb_code}
+                  </span>
+                ))}
               </dd>
             </div>
           )}

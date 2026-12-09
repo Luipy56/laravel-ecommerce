@@ -8,6 +8,7 @@ import FavoriteToggle from './FavoriteToggle';
 import { usePublicShopSettings } from '../hooks/usePublicShopSettings';
 import { catalogFeatureTypeLabel } from '../lib/catalogFeatureTypeLabel';
 import ProductPreviewModal from './ProductPreviewModal';
+import StrikethroughPrice from './StrikethroughPrice';
 import { trackSelectItem } from '../analytics';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
@@ -81,13 +82,20 @@ export default function ProductCard({ product, pack }) {
     ? (pack.primaryImageUrl ?? primaryImage?.url ?? FALLBACK_IMAGE)
     : product.primaryImageUrl;
   const imageContentType = primaryImage?.content_type ?? null;
-  const hasDiscount = !isPack && product.discount_percent > 0;
+  const packHasDiscount = isPack && pack.discount_percent != null && Number(pack.discount_percent) > 0;
+  const productHasDiscount = !isPack && product.discount_percent > 0;
+  const hasDiscount = packHasDiscount || productHasDiscount;
+  const discountPercent = isPack ? pack.discount_percent : product.discount_percent;
   const formattedPrice = isPack
     ? (pack.formattedPrice ?? (pack.price != null
         ? new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(Number(pack.price))
         : ''))
     : product.formattedPrice;
-  const showListPrice = !isPack && product.formattedListPrice && !hasDiscount;
+  const packFormattedListPrice = packHasDiscount && pack.list_price != null
+    ? new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(Number(pack.list_price))
+    : null;
+  const showProductListPrice = !isPack && product.formattedListPrice && !productHasDiscount;
+  const showPackListPrice = Boolean(packFormattedListPrice);
 
   const packProductNames = isPack && Array.isArray(pack.items)
     ? pack.items
@@ -116,7 +124,7 @@ export default function ProductCard({ product, pack }) {
           )}
           {hasDiscount && (
             <span className="product-card__discount-badge">
-              −{Math.round(Number(product.discount_percent))}%
+              −{Math.round(Number(discountPercent))}%
             </span>
           )}
           {isLowStock && (
@@ -150,8 +158,13 @@ export default function ProductCard({ product, pack }) {
           <div className="product-card__name-row">
             <h3>{name}</h3>
             <div className="product-card__prices">
-              {showListPrice && (
+              {showProductListPrice && (
                 <span className="product-card__old-price">{product.formattedListPrice}</span>
+              )}
+              {showPackListPrice && (
+                <StrikethroughPrice className="product-card__old-price product-card__old-price--match">
+                  {packFormattedListPrice}
+                </StrikethroughPrice>
               )}
               <span className="price">{formattedPrice}</span>
             </div>

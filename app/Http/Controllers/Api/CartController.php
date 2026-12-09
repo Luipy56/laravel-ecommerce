@@ -69,7 +69,15 @@ class CartController extends Controller
         $cart = Order::query()
             ->where('client_id', $client->id)
             ->where('kind', Order::KIND_CART)
-            ->with(['lines.product.images', 'lines.product.features.featureName', 'lines.pack.images', 'lines.keyColor.translations', 'payments'])
+            ->with([
+                'lines.product.images',
+                'lines.product.features.featureName',
+                'lines.product.keyColors.translations',
+                'lines.pack.images',
+                'lines.pack.keyColors.translations',
+                'lines.keyColor.translations',
+                'payments',
+            ])
             ->first();
         $lines = $cart ? $this->formatLines($cart->lines) : [];
         $total = $cart ? $cart->lines->sum(fn ($l) => $l->line_total) : 0;
@@ -118,7 +126,7 @@ class CartController extends Controller
             $qty = (int) ($item['quantity'] ?? 1);
             $included = $item['included'] ?? true;
             if ($item['product_id'] ?? null) {
-                $product = Product::with(['images', 'features.featureName'])->find($item['product_id']);
+                $product = Product::with(['images', 'features.featureName', 'keyColors.translations'])->find($item['product_id']);
                 if ($product && $product->is_active) {
                     $unitPrice = $product->effectivePrice();
                     $extraKeysQty = (int) ($item['extra_keys_qty'] ?? 0);
@@ -145,7 +153,7 @@ class CartController extends Controller
                     ];
                 }
             } elseif ($item['pack_id'] ?? null) {
-                $pack = Pack::with('images')->find($item['pack_id']);
+                $pack = Pack::with(['images', 'keyColors.translations'])->find($item['pack_id']);
                 if ($pack && $pack->is_active) {
                     $unitPrice = (float) $pack->price;
                     $lineTotal = $included ? round($qty * $unitPrice, 2) : 0;
@@ -192,6 +200,7 @@ class CartController extends Controller
             'price' => (float) $pack->price,
             'image_url' => $firstImage ? $firstImage->url : null,
             'contains_keys' => (bool) ($pack->contains_keys ?? false),
+            'key_colors' => $this->formatAssignedKeyColors($pack),
         ];
     }
 
@@ -205,13 +214,29 @@ class CartController extends Controller
             'name' => $product->name,
             'price' => $product->effectivePrice(),
             'image_url' => $firstImage ? $firstImage->url : null,
+            'contains_keys' => (bool) $product->contains_keys,
             'is_extra_keys_available' => (bool) $product->is_extra_keys_available,
             'extra_key_unit_price' => $product->extra_key_unit_price ? (float) $product->extra_key_unit_price : null,
             'features' => $product->features->take(2)->map(fn ($f) => [
                 'name' => $f->featureName?->name,
                 'value' => $f->value,
             ])->values()->all(),
+            'key_colors' => $this->formatAssignedKeyColors($product),
         ];
+    }
+
+    /** @return list<array{id: int, rgb_code: string, name: string|null}> */
+    private function formatAssignedKeyColors(Product|Pack $owner): array
+    {
+        if (! $owner->relationLoaded('keyColors')) {
+            $owner->load('keyColors.translations');
+        }
+
+        return $owner->keyColors
+            ->filter(fn (KeyColor $c) => $c->is_active)
+            ->map(fn (KeyColor $c) => $c->toPublicArray())
+            ->values()
+            ->all();
     }
 
     public function updateInstallation(Request $request): JsonResponse
@@ -321,7 +346,15 @@ class CartController extends Controller
             ]);
         }
 
-        $cart->load(['lines.product.images', 'lines.product.features.featureName', 'lines.pack', 'lines.keyColor.translations', 'payments']);
+        $cart->load([
+            'lines.product.images',
+            'lines.product.features.featureName',
+            'lines.product.keyColors.translations',
+            'lines.pack.keyColors.translations',
+            'lines.pack.images',
+            'lines.keyColor.translations',
+            'payments',
+        ]);
         $lines = $this->formatLines($cart->lines);
         $total = $cart->lines->sum(fn ($l) => $l->line_total);
         $installationRequested = (bool) $cart->installation_requested;
@@ -427,6 +460,13 @@ class CartController extends Controller
         $lines = $session->get(self::SESSION_CART_KEY, []);
         if (! isset($lines[$line])) {
             return response()->json(['success' => false, 'message' => 'Line not found.'], 404);
+        }
+        if (array_key_exists('key_color_id', $validated)) {
+            $sessionProduct = ! empty($lines[$line]['product_id']) ? Product::find($lines[$line]['product_id']) : null;
+            $sessionPack = ! empty($lines[$line]['pack_id']) ? Pack::find($lines[$line]['pack_id']) : null;
+            if ($error = $this->validateKeyColorForLine($sessionProduct, $sessionPack, $validated['key_color_id'])) {
+                return $error;
+            }
         }
         if ($quantity === 0) {
             unset($lines[$line]);
@@ -603,7 +643,7 @@ class CartController extends Controller
     private function lineInvolvesKeys(?Product $product, ?Pack $pack): bool
     {
         if ($product) {
-            return (bool) $product->is_extra_keys_available;
+            return (bool) $product->contains_keys;
         }
         if ($pack) {
             return (bool) $pack->contains_keys;
@@ -620,9 +660,11 @@ class CartController extends Controller
         if (! $this->lineInvolvesKeys($product, $pack)) {
             return response()->json(['success' => false, 'message' => 'Key color is not applicable to this item.'], 422);
         }
-        $active = KeyColor::query()->active()->whereKey($keyColorId)->exists();
-        if (! $active) {
-            return response()->json(['success' => false, 'message' => 'Key color is not available.'], 422);
+        $owner = $product ?? $pack;
+        $assigned = $owner
+            && $owner->keyColors()->where('key_colors.id', (int) $keyColorId)->where('key_colors.is_active', true)->exists();
+        if (! $assigned) {
+            return response()->json(['success' => false, 'message' => 'Key color is not available for this item.'], 422);
         }
 
         return null;

@@ -20,6 +20,7 @@ class SearchDemoProductSeeder extends Seeder
         $base = [
             'variant_group_id' => null,
             'category_id' => 1,
+            'contains_keys' => false,
             'is_extra_keys_available' => false,
             'extra_key_unit_price' => null,
             'is_featured' => false,

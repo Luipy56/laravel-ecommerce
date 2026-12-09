@@ -17,7 +17,7 @@ function groupProductsByCategory(products) {
     .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 }
 
-export default function AdminPackForm({ pack = null, products = [], onSubmit, onAddImages = null, onRemoveImage = null, loading = false, imagesLoading = false, error = '' }) {
+export default function AdminPackForm({ pack = null, products = [], keyColors = [], onSubmit, onAddImages = null, onRemoveImage = null, loading = false, imagesLoading = false, error = '' }) {
   const { t } = useTranslation();
   const [name, setName] = useState(pack?.name ?? '');
   const [description, setDescription] = useState(pack?.description ?? '');
@@ -29,6 +29,7 @@ export default function AdminPackForm({ pack = null, products = [], onSubmit, on
   const [isActive, setIsActive] = useState(pack?.is_active ?? true);
   const [containsKeys, setContainsKeys] = useState(pack?.contains_keys ?? false);
   const [productIds, setProductIds] = useState(() => pack?.product_ids ?? []);
+  const [keyColorIds, setKeyColorIds] = useState(() => (pack?.key_colors ?? []).map((c) => c.id) ?? []);
   const [productsSectionOpen, setProductsSectionOpen] = useState(false);
   const [pendingFiles, setPendingFiles] = useState([]);
 
@@ -54,6 +55,10 @@ export default function AdminPackForm({ pack = null, products = [], onSubmit, on
     setProductIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const toggleKeyColor = (id) => {
+    setKeyColorIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const payload = {
@@ -65,6 +70,7 @@ export default function AdminPackForm({ pack = null, products = [], onSubmit, on
       is_active: !!isActive,
       contains_keys: !!containsKeys,
       product_ids: productIds,
+      key_color_ids: keyColorIds,
     };
     if (!pack && pendingFiles.length > 0) payload.files = pendingFiles;
     onSubmit(payload);
@@ -275,6 +281,32 @@ export default function AdminPackForm({ pack = null, products = [], onSubmit, on
           <span className="label-text">{t('admin.packs.contains_keys')}</span>
         </label>
       </div>
+
+      {containsKeys && keyColors.length > 0 && (
+        <div className="form-field">
+          <span className="form-label">{t('admin.packs.key_colors')}</span>
+          <p className="text-sm text-base-content/70 mb-2">{t('admin.packs.key_colors_hint')}</p>
+          <div className="flex flex-wrap gap-2">
+            {keyColors.map((c) => (
+              <label key={c.id} className="label cursor-pointer gap-2 bg-base-100 px-3 py-2 rounded-lg border border-base-300">
+                <input
+                  type="checkbox"
+                  className="checkbox checkbox-sm"
+                  checked={keyColorIds.includes(c.id)}
+                  onChange={() => toggleKeyColor(c.id)}
+                  aria-label={c.name || c.rgb_code}
+                />
+                <span
+                  className="inline-block h-4 w-4 rounded-full border border-base-300 shrink-0"
+                  style={{ backgroundColor: c.rgb_code }}
+                  aria-hidden="true"
+                />
+                <span className="label-text text-sm">{c.name || c.rgb_code}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="flex justify-between gap-2 pt-4">
         <Link to="/admin/packs" className="btn btn-ghost">

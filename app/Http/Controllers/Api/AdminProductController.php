@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminProductResource;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
@@ -22,11 +23,12 @@ class AdminProductController extends Controller
             $query->where('category_id', $request->get('category_id'));
         }
         if ($request->filled('search')) {
-            $term = '%'.$request->get('search').'%';
+            $term = CaseInsensitiveLike::containsPattern((string) $request->get('search'));
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->where('code', 'like', $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', 'like', $term));
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->where('code', $op, $term)
+                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', $op, $term));
             });
         }
         if ($request->has('is_active')) {
@@ -75,12 +77,15 @@ class AdminProductController extends Controller
             'has_card' => ['boolean'],
             'security_level' => ['nullable', 'string', 'in:standard,high,very_high'],
             'competitor_url' => ['nullable', 'string', 'max:2048', 'url'],
+            'contains_keys' => ['boolean'],
             'is_extra_keys_available' => ['boolean'],
             'extra_key_unit_price' => ['nullable', 'numeric', 'min:0'],
             'is_featured' => ['boolean'],
             'is_active' => ['boolean'],
             'feature_ids' => ['nullable', 'array'],
             'feature_ids.*' => ['integer', 'exists:features,id'],
+            'key_color_ids' => ['nullable', 'array'],
+            'key_color_ids.*' => ['integer', 'exists:key_colors,id'],
             'images' => ['nullable', 'array'],
             'images.*' => ['file', 'image', 'max:10240'],
         ]);
@@ -88,13 +93,14 @@ class AdminProductController extends Controller
         $defaults = [
             'is_double_clutch' => false,
             'has_card' => false,
+            'contains_keys' => false,
             'is_extra_keys_available' => false,
             'is_featured' => false,
             'is_trending' => false,
             'is_active' => true,
             'discount_percent' => null,
         ];
-        $row = array_merge($defaults, collect($validated)->except(['feature_ids', 'images', 'name', 'description', 'translations'])->all());
+        $row = array_merge($defaults, collect($validated)->except(['feature_ids', 'key_color_ids', 'images', 'name', 'description', 'translations'])->all());
         if (! array_key_exists('discount_percent', $row) || $row['discount_percent'] === '' || $row['discount_percent'] === null) {
             $row['discount_percent'] = null;
         }
@@ -109,6 +115,7 @@ class AdminProductController extends Controller
         }
         CatalogTranslationSync::syncProductTranslations($product, $byLocale);
         $product->features()->sync($validated['feature_ids'] ?? []);
+        $this->syncKeyColorIds($product, $validated['key_color_ids'] ?? []);
 
         if ($request->hasFile('images')) {
             $this->storeProductImages($product, $request->file('images'));
@@ -116,7 +123,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ], 201);
     }
 
@@ -131,7 +138,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 
@@ -164,9 +171,21 @@ class AdminProductController extends Controller
         }
     }
 
+    /** @param  list<int|string>  $ids */
+    private function syncKeyColorIds(Product $product, array $ids): void
+    {
+        $sync = [];
+        foreach (array_values(array_unique(array_map('intval', $ids))) as $i => $id) {
+            if ($id > 0) {
+                $sync[$id] = ['sort_order' => $i];
+            }
+        }
+        $product->keyColors()->sync($sync);
+    }
+
     public function show(Product $product): JsonResponse
     {
-        $product->load(['category.translations', 'features.featureName.translations', 'translations', 'images']);
+        $product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images']);
 
         return response()->json([
             'success' => true,
@@ -202,15 +221,18 @@ class AdminProductController extends Controller
             'has_card' => ['boolean'],
             'security_level' => ['nullable', 'string', 'in:standard,high,very_high'],
             'competitor_url' => ['nullable', 'string', 'max:2048', 'url'],
+            'contains_keys' => ['boolean'],
             'is_extra_keys_available' => ['boolean'],
             'extra_key_unit_price' => ['nullable', 'numeric', 'min:0'],
             'is_featured' => ['boolean'],
             'is_active' => ['boolean'],
             'feature_ids' => ['nullable', 'array'],
             'feature_ids.*' => ['integer', 'exists:features,id'],
+            'key_color_ids' => ['nullable', 'array'],
+            'key_color_ids.*' => ['integer', 'exists:key_colors,id'],
         ]);
 
-        $product->update(collect($validated)->except(['feature_ids', 'name', 'description', 'translations'])->all());
+        $product->update(collect($validated)->except(['feature_ids', 'key_color_ids', 'name', 'description', 'translations'])->all());
         $byLocale = ['ca' => ['name' => $validated['name'], 'description' => $validated['description'] ?? null]];
         if (is_array($request->input('translations'))) {
             foreach ($request->input('translations') as $loc => $payload) {
@@ -221,10 +243,11 @@ class AdminProductController extends Controller
         }
         CatalogTranslationSync::syncProductTranslations($product, $byLocale);
         $product->features()->sync($validated['feature_ids'] ?? []);
+        $this->syncKeyColorIds($product, $validated['key_color_ids'] ?? []);
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'features.featureName.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 

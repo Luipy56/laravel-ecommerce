@@ -152,10 +152,9 @@
 }
 
 .pack-detail__old-price {
-  font-size: fluid(14, 16);
-  color: #bbb;
-  text-decoration: line-through;
-  font-variant-numeric: tabular-nums;
+  /* Match selling price size; colour + red diagonal come from StrikethroughPrice */
+  font-size: fluid(24, 34);
+  font-weight: 800;
 }
 
 .pack-detail__discount {

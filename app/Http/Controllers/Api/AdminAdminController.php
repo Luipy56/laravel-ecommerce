@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
@@ -19,8 +20,8 @@ class AdminAdminController extends Controller
         $query = Admin::query()->orderBy('username');
 
         if ($request->filled('search')) {
-            $term = '%' . $request->string('search')->trim() . '%';
-            $query->where('username', 'like', $term);
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $query->where('username', CaseInsensitiveLike::operator(), $term);
         }
         if ($request->has('is_active')) {
             $query->where('is_active', $request->boolean('is_active'));

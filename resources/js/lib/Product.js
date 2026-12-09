@@ -20,8 +20,10 @@ export class Product {
     images = [],
     features = [],
     variant_options = [],
+    contains_keys = false,
     is_extra_keys_available = false,
     extra_key_unit_price = null,
+    key_colors = [],
   } = {}) {
     this.id = id;
     this.code = code;
@@ -44,8 +46,10 @@ export class Product {
     this.images = Array.isArray(images) ? images : [];
     this.features = Array.isArray(features) ? features : [];
     this.variant_options = Array.isArray(variant_options) ? variant_options : [];
+    this.contains_keys = Boolean(contains_keys);
     this.is_extra_keys_available = Boolean(is_extra_keys_available);
     this.extra_key_unit_price = extra_key_unit_price != null ? Number(extra_key_unit_price) : null;
+    this.key_colors = Array.isArray(key_colors) ? key_colors : [];
   }
 
   /** Fallback image when product has no image or URL is empty. */
@@ -96,8 +100,10 @@ export class Product {
       category: data?.category,
       images: data?.images ?? [],
       features: data?.features ?? [],
+      contains_keys: data?.contains_keys,
       is_extra_keys_available: data?.is_extra_keys_available,
       extra_key_unit_price: data?.extra_key_unit_price,
+      key_colors: data?.key_colors ?? [],
       variant_options: data?.variant_options ?? [],
     });
   }

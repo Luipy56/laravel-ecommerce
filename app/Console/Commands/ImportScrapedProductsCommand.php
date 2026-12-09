@@ -238,6 +238,7 @@ class ImportScrapedProductsCommand extends Command
                 'has_card' => false,
                 'security_level' => null,
                 'competitor_url' => $sourceUrl,
+                'contains_keys' => false,
                 'is_extra_keys_available' => false,
                 'extra_key_unit_price' => null,
                 'is_featured' => false,

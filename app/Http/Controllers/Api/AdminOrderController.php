@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\ShopSetting;
 use App\Models\OrderLine;
+use App\Support\CaseInsensitiveLike;
 use App\Support\MailLocale;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -33,8 +34,9 @@ class AdminOrderController extends Controller
             if (is_numeric($term)) {
                 $query->where('id', (int) $term);
             } else {
-                $term = '%'.$term.'%';
-                $query->whereHas('client', fn ($q) => $q->where('login_email', 'like', $term));
+                $pattern = CaseInsensitiveLike::containsPattern($term);
+                $op = CaseInsensitiveLike::operator();
+                $query->whereHas('client', fn ($q) => $q->where('login_email', $op, $pattern));
             }
         }
         if ($request->filled('kind')) {
@@ -125,7 +127,7 @@ class AdminOrderController extends Controller
                 'id' => $l->id,
                 'product_id' => $l->product_id,
                 'pack_id' => $l->pack_id,
-                'product' => $l->product ? ['id' => $l->product->id, 'name' => $l->product->name, 'code' => $l->product->code, 'is_extra_keys_available' => (bool) $l->product->is_extra_keys_available] : null,
+                'product' => $l->product ? ['id' => $l->product->id, 'name' => $l->product->name, 'code' => $l->product->code, 'contains_keys' => (bool) $l->product->contains_keys, 'is_extra_keys_available' => (bool) $l->product->is_extra_keys_available] : null,
                 'pack' => $l->pack ? ['id' => $l->pack->id, 'name' => $l->pack->name, 'contains_keys' => (bool) $l->pack->contains_keys] : null,
                 'keys_all_same' => (bool) ($l->keys_all_same ?? false),
                 'image_url' => $imageUrl,

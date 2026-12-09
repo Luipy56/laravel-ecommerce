@@ -71,6 +71,23 @@ export default function AdminPackShowPage() {
             <div><dt className="text-sm text-base-content/70">{t('admin.products.is_active')}</dt><dd>{pack.is_active ? t('common.yes') : t('common.no')}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.packs.contains_keys')}</dt><dd>{pack.contains_keys ? t('common.yes') : t('common.no')}</dd></div>
           </dl>
+          {pack.contains_keys && pack.key_colors?.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-base-300">
+              <dt className="text-sm text-base-content/70 mb-1">{t('admin.packs.key_colors')}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {pack.key_colors.map((c) => (
+                  <span key={c.id} className="badge badge-outline badge-neutral gap-2">
+                    <span
+                      className="inline-block h-3 w-3 rounded-full border border-base-300"
+                      style={{ backgroundColor: c.rgb_code }}
+                      aria-hidden="true"
+                    />
+                    {c.name || c.rgb_code}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
           {pack.items?.length > 0 && (
             <div className="mt-4 pt-2 border-t border-base-300">
               <h2 className="font-semibold text-lg border-b border-base-300 pb-2 mb-4">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Feature;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
@@ -32,11 +33,12 @@ class AdminFeatureController extends Controller
             $query->where('feature_name_id', $request->integer('feature_name_id'));
         }
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', 'like', $term))
-                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', 'like', $term));
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->whereHas('translations', fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $term))
+                    ->orWhereHas('featureName.translations', fn ($nt) => $nt->where('locale', $loc)->where('name', $op, $term));
             });
         }
 

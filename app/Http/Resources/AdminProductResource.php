@@ -26,6 +26,7 @@ class AdminProductResource extends JsonResource
             'has_card' => (bool) $this->has_card,
             'security_level' => $this->security_level,
             'competitor_url' => $this->competitor_url,
+            'contains_keys' => (bool) $this->contains_keys,
             'is_extra_keys_available' => (bool) $this->is_extra_keys_available,
             'extra_key_unit_price' => $this->extra_key_unit_price ? (float) $this->extra_key_unit_price : null,
             'is_featured' => (bool) $this->is_featured,
@@ -43,6 +44,12 @@ class AdminProductResource extends JsonResource
                 'type' => $f->featureName?->name,
                 'feature_name_code' => $f->featureName?->code,
             ])),
+            'key_colors' => $this->whenLoaded('keyColors', fn () => $this->keyColors->map(fn ($c) => [
+                'id' => $c->id,
+                'rgb_code' => $c->rgb_code,
+                'name' => $c->name,
+                'is_active' => (bool) $c->is_active,
+            ])->values()->all()),
             'images' => $this->whenLoaded('images', fn () => $this->images->map(fn ($img) => [
                 'id' => $img->id,
                 'url' => $img->url,

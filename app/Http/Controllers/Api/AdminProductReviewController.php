@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminProductReviewResource;
 use App\Models\ProductReview;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -27,14 +28,15 @@ class AdminProductReviewController extends Controller
         }
 
         if ($request->filled('search')) {
-            $term = $request->get('search');
-            $query->where(function ($q) use ($term) {
-                $q->where('comment', 'like', '%'.$term.'%')
-                    ->orWhereHas('client', function ($cq) use ($term) {
-                        $cq->where('login_email', 'like', '%'.$term.'%')
-                            ->orWhereHas('contacts', function ($ccq) use ($term) {
-                                $ccq->where('name', 'like', '%'.$term.'%')
-                                    ->orWhere('surname', 'like', '%'.$term.'%');
+            $term = CaseInsensitiveLike::containsPattern((string) $request->get('search'));
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($term, $op) {
+                $q->where('comment', $op, $term)
+                    ->orWhereHas('client', function ($cq) use ($term, $op) {
+                        $cq->where('login_email', $op, $term)
+                            ->orWhereHas('contacts', function ($ccq) use ($term, $op) {
+                                $ccq->where('name', $op, $term)
+                                    ->orWhere('surname', $op, $term);
                             });
                     });
             });

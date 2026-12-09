@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\FeatureName;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
@@ -20,11 +21,12 @@ class AdminFeatureNameController extends Controller
         $query = FeatureName::query()->with('translations')->orderByTranslatedName();
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->where('code', 'like', $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', 'like', $term));
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->where('code', $op, $term)
+                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', $op, $term));
             });
         }
         if ($request->has('is_active')) {
@@ -151,13 +153,14 @@ class AdminFeatureNameController extends Controller
             ->with(['translations', 'features' => fn ($q) => $q->orderByTranslatedValue()->with('translations')]);
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
-            $query->where(function ($q) use ($term, $loc) {
-                $q->where('code', 'like', $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', 'like', $term))
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->where('code', $op, $term)
+                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', $op, $term))
                     ->orWhereHas('features', fn ($sub) => $sub->whereHas(
                         'translations',
-                        fn ($ft) => $ft->where('locale', $loc)->where('value', 'like', $term)
+                        fn ($ft) => $ft->where('locale', $loc)->where('value', $op, $term)
                     ));
             });
         }

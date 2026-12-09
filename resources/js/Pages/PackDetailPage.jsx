@@ -11,7 +11,7 @@ import CatalogCardImage from '../components/CatalogCardImage';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { trackViewItem } from '../analytics';
 import KeyColorPicker from '../components/KeyColorPicker';
-import { useKeyColors } from '../hooks/useKeyColors';
+import StrikethroughPrice from '../components/StrikethroughPrice';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
 const ZOOM_SCALE = 3.5;
@@ -65,8 +65,7 @@ export default function PackDetailPage() {
   const { addLine } = useCart();
   const [selectedKeyColorId, setSelectedKeyColorId] = useState(null);
   const [pack, setPack] = useState(null);
-  const hasKeyOptions = !!pack?.contains_keys;
-  const { data: keyColors = [] } = useKeyColors(hasKeyOptions);
+  const keyColors = pack?.contains_keys ? (pack.key_colors ?? []) : [];
   const [loading, setLoading] = useState(true);
   const [qty, setQty] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -272,10 +271,14 @@ export default function PackDetailPage() {
           {/* Price */}
           <div className="pack-detail__price-row">
             {formattedListPrice && (
-              <span className="pack-detail__old-price">{formattedListPrice}</span>
+              <StrikethroughPrice className="pack-detail__old-price">
+                {formattedListPrice}
+              </StrikethroughPrice>
             )}
             {!formattedListPrice && hasSavings && (
-              <span className="pack-detail__old-price">{formatEur(totalIfSeparate)}</span>
+              <StrikethroughPrice className="pack-detail__old-price">
+                {formatEur(totalIfSeparate)}
+              </StrikethroughPrice>
             )}
             <span className="pack-detail__price">{formattedPrice}</span>
           </div>

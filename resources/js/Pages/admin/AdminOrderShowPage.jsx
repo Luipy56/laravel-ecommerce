@@ -148,7 +148,7 @@ function OrderLinesDesktopTable({ productLines, packLines, navigate, t }) {
                     <td className="text-end tabular-nums">{extraKeysTotal != null ? `${Number(extraKeysTotal).toFixed(2)} €` : ''}</td>
                     <td className="text-center w-24 min-w-[6rem]">{keysSameLabel(line, t)}</td>
                     <td className="text-center">
-                      {(line.product?.is_extra_keys_available || line.pack?.contains_keys) ? (
+                      {(line.product?.contains_keys || line.pack?.contains_keys) ? (
                         <span className="inline-flex items-center gap-1.5">
                           {(line.key_color_rgb || line.key_color?.rgb_code) && (
                             <span

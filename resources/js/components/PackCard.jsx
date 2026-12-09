@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useCart } from '../contexts/CartContext';
 import { IconCart } from './icons';
 import CatalogCardImage from './CatalogCardImage';
+import StrikethroughPrice from './StrikethroughPrice';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
 
@@ -80,9 +81,11 @@ export default function PackCard({ pack }) {
         <div className="flex items-center justify-between gap-2 mt-auto pt-2">
           <div className="product-card__prices">
             {formattedListPrice && (
-              <span className="product-card__old-price">{formattedListPrice}</span>
+              <StrikethroughPrice className="text-base font-semibold tabular-nums">
+                {formattedListPrice}
+              </StrikethroughPrice>
             )}
-            <p className="text-primary font-semibold">{formattedPrice}</p>
+            <p className="text-primary font-semibold text-base tabular-nums">{formattedPrice}</p>
           </div>
           <button
             type="button"

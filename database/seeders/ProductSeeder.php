@@ -21,6 +21,7 @@ class ProductSeeder extends Seeder
 
         $base = [
             'variant_group_id' => null,
+            'contains_keys' => false,
             'is_extra_keys_available' => false,
             'extra_key_unit_price' => null,
             'is_featured' => false,
@@ -169,7 +170,7 @@ class ProductSeeder extends Seeder
                 ],
                 'is_double_clutch' => true, 'purchase_price' => null, 'price' => 181.74,
                 'stock' => 1, 'security_level' => 'very_high', 'is_trending' => false, 'is_featured' => true,
-                'is_extra_keys_available' => true, 'extra_key_unit_price' => 26.00, 'has_card' => true,
+                'contains_keys' => true, 'is_extra_keys_available' => true, 'extra_key_unit_price' => 26.00, 'has_card' => true,
                 'competitor_url' => 'https://www.seguridadbilma.com/catalogo/keso-cilindro-8000-omega-2-europeo-a-master-cromo-60-30-30-5-llaves-combi-extralarga/',
             ],
             [
@@ -181,7 +182,7 @@ class ProductSeeder extends Seeder
                 ],
                 'is_double_clutch' => true, 'purchase_price' => null, 'price' => 181.74,
                 'stock' => 1, 'security_level' => 'very_high', 'is_trending' => false, 'is_featured' => false,
-                'is_extra_keys_available' => true, 'extra_key_unit_price' => 26.00, 'has_card' => true,
+                'contains_keys' => true, 'is_extra_keys_available' => true, 'extra_key_unit_price' => 26.00, 'has_card' => true,
             ],
         ];
 
@@ -388,6 +389,21 @@ class ProductSeeder extends Seeder
                         'search_text' => Product::normalizeSearchText($name, $item['code'], $desc),
                         'created_at' => $now,
                         'updated_at' => $now,
+                    ]);
+                }
+            }
+        }
+
+        $colorIds = DB::table('key_colors')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->pluck('id');
+        if ($colorIds->isNotEmpty()) {
+            $productIds = DB::table('products')->where('contains_keys', true)->pluck('id');
+            foreach ($productIds as $productId) {
+                $sort = 0;
+                foreach ($colorIds as $colorId) {
+                    DB::table('product_key_color')->insertOrIgnore([
+                        'product_id' => $productId,
+                        'key_color_id' => $colorId,
+                        'sort_order' => $sort++,
                     ]);
                 }
             }

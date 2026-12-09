@@ -7,6 +7,7 @@ use App\Models\Client;
 use App\Models\ClientAddress;
 use App\Models\ClientContact;
 use App\Services\ClientAnonymizationService;
+use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -25,16 +26,17 @@ class AdminClientController extends Controller
             ->orderBy('login_email');
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
-            $query->where(function ($q) use ($term) {
-                $q->where('login_email', 'like', $term)
-                    ->orWhere('identification', 'like', $term)
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
+            $query->where(function ($q) use ($term, $op) {
+                $q->where('login_email', $op, $term)
+                    ->orWhere('identification', $op, $term)
                     ->orWhereHas('contacts', fn ($sub) => $sub->where('is_active', true)
-                        ->where(function ($s) use ($term) {
-                            $s->where('name', 'like', $term)
-                                ->orWhere('surname', 'like', $term)
-                                ->orWhere('email', 'like', $term)
-                                ->orWhere('phone', 'like', $term);
+                        ->where(function ($s) use ($term, $op) {
+                            $s->where('name', $op, $term)
+                                ->orWhere('surname', $op, $term)
+                                ->orWhere('email', $op, $term)
+                                ->orWhere('phone', $op, $term);
                         }));
             });
         }

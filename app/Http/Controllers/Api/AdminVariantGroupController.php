@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductVariantGroup;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,13 +21,14 @@ class AdminVariantGroupController extends Controller
         $query = ProductVariantGroup::query()->with(['products' => fn ($q) => $q->orderByTranslatedName()->with('translations')]);
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->where('name', 'like', $term)
-                    ->orWhereHas('products', function ($pq) use ($term, $loc) {
-                        $pq->where('code', 'like', $term)
-                            ->orWhereHas('translations', fn ($pt) => $pt->where('locale', $loc)->where('name', 'like', $term));
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->where('name', $op, $term)
+                    ->orWhereHas('products', function ($pq) use ($term, $loc, $op) {
+                        $pq->where('code', $op, $term)
+                            ->orWhereHas('translations', fn ($pt) => $pt->where('locale', $loc)->where('name', $op, $term));
                     });
             });
         }

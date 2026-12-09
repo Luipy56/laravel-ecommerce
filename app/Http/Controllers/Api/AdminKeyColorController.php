@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\KeyColor;
+use App\Support\CaseInsensitiveLike;
 use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
@@ -16,11 +17,12 @@ class AdminKeyColorController extends Controller
         $query = KeyColor::query()->with('translations')->orderBySort();
 
         if ($request->filled('search')) {
-            $term = '%'.$request->string('search')->trim().'%';
+            $term = CaseInsensitiveLike::containsPattern($request->string('search')->trim()->toString());
+            $op = CaseInsensitiveLike::operator();
             $loc = CatalogLocale::normalize(app()->getLocale());
-            $query->where(function ($q) use ($term, $loc) {
-                $q->where('rgb_code', 'like', $term)
-                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', 'like', $term));
+            $query->where(function ($q) use ($term, $loc, $op) {
+                $q->where('rgb_code', $op, $term)
+                    ->orWhereHas('translations', fn ($t) => $t->where('locale', $loc)->where('name', $op, $term));
             });
         }
         if ($request->has('is_active')) {

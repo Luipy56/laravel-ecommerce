@@ -13,6 +13,7 @@ export default function AdminPackEditPage() {
   const { id } = useParams();
   const [pack, setPack] = useState(null);
   const [products, setProducts] = useState([]);
+  const [keyColors, setKeyColors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [imagesLoading, setImagesLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -42,13 +43,23 @@ export default function AdminPackEditPage() {
     }
   }, []);
 
+  const fetchKeyColors = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/key-colors', { params: { is_active: 1, per_page: 100 } });
+      if (data.success) setKeyColors(data.data || []);
+    } catch {
+      setKeyColors([]);
+    }
+  }, []);
+
   useEffect(() => {
     fetchPack();
   }, [fetchPack]);
 
   useEffect(() => {
     fetchProducts();
-  }, [fetchProducts]);
+    fetchKeyColors();
+  }, [fetchProducts, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setSubmitError('');
@@ -139,6 +150,7 @@ export default function AdminPackEditPage() {
           <AdminPackForm
             pack={pack}
             products={products}
+            keyColors={keyColors}
             onSubmit={handleSubmit}
             onAddImages={handleAddImages}
             onRemoveImage={handleRemoveImage}

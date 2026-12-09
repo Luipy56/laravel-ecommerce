@@ -102,6 +102,18 @@ class PackSeeder extends Seeder
                     'updated_at' => $now,
                 ]);
             }
+
+            if (! empty($entry['row']['contains_keys'])) {
+                $colorIds = DB::table('key_colors')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->pluck('id');
+                $sort = 0;
+                foreach ($colorIds as $colorId) {
+                    DB::table('pack_key_color')->insertOrIgnore([
+                        'pack_id' => $id,
+                        'key_color_id' => $colorId,
+                        'sort_order' => $sort++,
+                    ]);
+                }
+            }
         }
     }
 }

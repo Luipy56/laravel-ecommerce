@@ -31,6 +31,7 @@ class ProductResource extends JsonResource
             'contains_keys' => (bool) $this->contains_keys,
             'is_extra_keys_available' => (bool) $this->is_extra_keys_available,
             'extra_key_unit_price' => $this->extra_key_unit_price ? (float) $this->extra_key_unit_price : null,
+            'requires_door_hand' => (bool) $this->requires_door_hand,
             'is_featured' => (bool) $this->is_featured,
             'category' => $this->whenLoaded('category', fn () => [
                 'id' => $this->category->id,

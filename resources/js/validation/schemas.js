@@ -205,6 +205,8 @@ export const adminProductPayloadSchema = z.object({
   contains_keys: z.boolean(),
   is_extra_keys_available: z.boolean(),
   extra_key_unit_price: z.number().finite().min(0).nullable(),
+  requires_door_hand: z.boolean(),
+  door_hand_admin_label: z.string().max(100).nullable(),
   is_featured: z.boolean(),
   is_active: z.boolean(),
   feature_ids: z.array(z.number().int()),

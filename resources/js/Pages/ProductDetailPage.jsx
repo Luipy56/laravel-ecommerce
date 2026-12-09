@@ -15,6 +15,7 @@ import { usePublicShopSettings } from '../hooks/usePublicShopSettings';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { catalogFeatureTypeLabel } from '../lib/catalogFeatureTypeLabel';
 import KeyColorPicker from '../components/KeyColorPicker';
+import DoorHandPicker from '../components/DoorHandPicker';
 import { trackViewItem } from '../analytics';
 
 const ZOOM_SCALE = 3.5;
@@ -40,6 +41,8 @@ export default function ProductDetailPage() {
   const { data: publicSettings } = usePublicShopSettings();
   const [selectedKeyColorId, setSelectedKeyColorId] = useState(null);
   const [extraKeysQty, setExtraKeysQty] = useState(0);
+  const [doorHand, setDoorHand] = useState(null);
+  const [doorHandError, setDoorHandError] = useState('');
 
   const productQuery = useQuery({
     queryKey: ['product', 'detail', id],
@@ -69,10 +72,18 @@ export default function ProductDetailPage() {
     });
   }, [product?.id]);
 
-  const handleAdd = () => addLine(product.id, null, qty, {
-    key_color_id: selectedKeyColorId,
-    extra_keys_qty: extraKeysQty,
-  });
+  const handleAdd = () => {
+    if (product.requires_door_hand && !doorHand) {
+      setDoorHandError(t('shop.door_hand.required'));
+      return;
+    }
+    setDoorHandError('');
+    addLine(product.id, null, product.requires_door_hand ? 1 : qty, {
+      key_color_id: selectedKeyColorId,
+      extra_keys_qty: extraKeysQty,
+      door_hand: doorHand,
+    });
+  };
 
   const galleryImages = useMemo(() => {
     if (!product) return [];
@@ -398,19 +409,37 @@ export default function ProductDetailPage() {
             </div>
           )}
 
+          {product.requires_door_hand && (
+            <div className="space-y-2">
+              <DoorHandPicker
+                value={doorHand}
+                onChange={(v) => {
+                  setDoorHand(v);
+                  setDoorHandError('');
+                }}
+              />
+              {doorHandError && (
+                <p className="text-error text-sm" role="alert">{doorHandError}</p>
+              )}
+              <p className="text-xs text-base-content/60">{t('shop.door_hand.qty_fixed_hint')}</p>
+            </div>
+          )}
+
           {/* ── Actions ─────────────────────────────────────────────────── */}
           <div className="product-detail__actions">
-            <div className="product-detail__qty">
-              <span>{t('shop.quantity')}</span>
-              <input
-                type="number"
-                min={1}
-                max={99}
-                value={qty}
-                onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                aria-label={t('shop.quantity')}
-              />
-            </div>
+            {!product.requires_door_hand && (
+              <div className="product-detail__qty">
+                <span>{t('shop.quantity')}</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={99}
+                  value={qty}
+                  onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                  aria-label={t('shop.quantity')}
+                />
+              </div>
+            )}
 
             <button
               type="button"

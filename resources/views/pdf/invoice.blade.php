@@ -327,8 +327,18 @@
             </thead>
             <tbody>
                 @foreach($order->lines as $line)
+                    @php
+                        $doorHandLabel = \App\Support\DoorHand::lineDisplaySummary($line);
+                    @endphp
                     <tr>
-                        <td>{{ $line->product?->name ?? $line->pack?->name }}</td>
+                        <td>
+                            {{ $line->product?->name ?? $line->pack?->name }}
+                            @if($doorHandLabel !== '')
+                                <div style="font-size: 12px; color: var(--muted); margin-top: 0.2rem;">
+                                    {{ __('shop.door_hand.label') }}: {{ $doorHandLabel }}
+                                </div>
+                            @endif
+                        </td>
                         <td class="num">{{ $line->quantity }}</td>
                         <td class="num">{{ number_format($line->unit_price, 2, ',', '.') }} €</td>
                         <td class="num">{{ number_format($line->line_total, 2, ',', '.') }} €</td>

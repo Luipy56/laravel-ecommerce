@@ -158,6 +158,8 @@ Table PRODUCTS {
   contains_keys boolean [not null, default: false, note: 'Product has keys; enables key color options (independent of extra keys)']
   is_extra_keys_available boolean [not null, default: false, note: 'Shopper can choose number of extra/duplicate keys']
   extra_key_unit_price decimal(10,2) [null, note: 'Price per extra key when is_extra_keys_available=true']
+  requires_door_hand boolean [not null, default: false, note: 'Shopper must choose left/right door handing before add-to-cart']
+  door_hand_admin_label varchar(100) [null, note: 'Admin-only internal label/code for door-hand products']
   is_featured boolean [not null, default: false, note: 'Featured on homepage']
   is_trending boolean [not null, default: false, note: 'Homepage automatic highlight; set by admin recalculate from shop_settings rules, not product form']
   is_active boolean [not null, default: true, note: 'Disable without deleting']
@@ -286,6 +288,8 @@ Table ORDER_LINES [note: 'Line items of an order (product or pack, quantity, pri
   key_color_id int [null, ref: > KEY_COLORS.id, note: 'Optional key color chosen by shopper']
   key_color_rgb varchar(7) [null, note: 'Snapshot at checkout']
   key_color_name varchar(255) [null, note: 'Localized snapshot at checkout']
+  door_hand varchar(16) [null, note: 'left | right for product lines that require door hand']
+  pack_door_hands json [null, note: 'Map product_id -> left|right for pack component door hands']
   is_included boolean [not null, default: true, note: 'If false, line is excluded from total (e.g. saved for later)']
 }
 

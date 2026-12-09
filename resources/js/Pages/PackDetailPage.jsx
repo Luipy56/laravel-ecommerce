@@ -11,6 +11,7 @@ import CatalogCardImage from '../components/CatalogCardImage';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { trackViewItem } from '../analytics';
 import KeyColorPicker from '../components/KeyColorPicker';
+import { PackDoorHandPickers } from '../components/DoorHandPicker';
 import StrikethroughPrice from '../components/StrikethroughPrice';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
@@ -64,6 +65,8 @@ export default function PackDetailPage() {
   const { t } = useTranslation();
   const { addLine } = useCart();
   const [selectedKeyColorId, setSelectedKeyColorId] = useState(null);
+  const [packDoorHands, setPackDoorHands] = useState({});
+  const [doorHandError, setDoorHandError] = useState('');
   const [pack, setPack] = useState(null);
   const keyColors = pack?.contains_keys ? (pack.key_colors ?? []) : [];
   const [loading, setLoading] = useState(true);
@@ -168,7 +171,30 @@ export default function PackDetailPage() {
   const savings = totalIfSeparate - price;
   const hasSavings = totalIfSeparate > 0 && savings > 0.005;
 
-  const handleAdd = () => addLine(null, pack.id, qty, { key_color_id: selectedKeyColorId });
+  const doorHandComponents = (pack?.items ?? [])
+    .map((item) => item.product)
+    .filter((p) => p?.requires_door_hand)
+    .map((p) => ({ product_id: p.id, name: p.name, code: p.code }));
+  const packNeedsDoorHands = doorHandComponents.length > 0;
+
+  const handleAdd = () => {
+    if (packNeedsDoorHands) {
+      const missing = doorHandComponents.some((c) => !packDoorHands[c.product_id]);
+      if (missing) {
+        setDoorHandError(t('shop.door_hand.required'));
+        return;
+      }
+    }
+    setDoorHandError('');
+    const payload = { key_color_id: selectedKeyColorId };
+    if (packNeedsDoorHands) {
+      payload.pack_door_hands = doorHandComponents.map((c) => ({
+        product_id: c.product_id,
+        door_hand: packDoorHands[c.product_id],
+      }));
+    }
+    addLine(null, pack.id, packNeedsDoorHands ? 1 : qty, payload);
+  };
 
   return (
     <div className="product-detail-page">
@@ -333,19 +359,38 @@ export default function PackDetailPage() {
             />
           )}
 
+          {packNeedsDoorHands && (
+            <div className="space-y-2">
+              <PackDoorHandPickers
+                components={doorHandComponents}
+                value={packDoorHands}
+                onChange={(next) => {
+                  setPackDoorHands(next);
+                  setDoorHandError('');
+                }}
+              />
+              {doorHandError && (
+                <p className="text-error text-sm" role="alert">{doorHandError}</p>
+              )}
+              <p className="text-xs text-base-content/60">{t('shop.door_hand.qty_fixed_hint')}</p>
+            </div>
+          )}
+
           {/* Actions */}
           <div className="pack-detail__actions">
-            <div className="pack-detail__qty">
-              <span>{t('shop.quantity')}</span>
-              <input
-                type="number"
-                min={1}
-                max={99}
-                value={qty}
-                onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                aria-label={t('shop.quantity')}
-              />
-            </div>
+            {!packNeedsDoorHands && (
+              <div className="pack-detail__qty">
+                <span>{t('shop.quantity')}</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={99}
+                  value={qty}
+                  onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                  aria-label={t('shop.quantity')}
+                />
+              </div>
+            )}
             <button
               type="button"
               className="pack-detail__add-btn"

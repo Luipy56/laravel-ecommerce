@@ -23,6 +23,7 @@ export class Product {
     contains_keys = false,
     is_extra_keys_available = false,
     extra_key_unit_price = null,
+    requires_door_hand = false,
     key_colors = [],
   } = {}) {
     this.id = id;
@@ -49,6 +50,7 @@ export class Product {
     this.contains_keys = Boolean(contains_keys);
     this.is_extra_keys_available = Boolean(is_extra_keys_available);
     this.extra_key_unit_price = extra_key_unit_price != null ? Number(extra_key_unit_price) : null;
+    this.requires_door_hand = Boolean(requires_door_hand);
     this.key_colors = Array.isArray(key_colors) ? key_colors : [];
   }
 
@@ -103,6 +105,7 @@ export class Product {
       contains_keys: data?.contains_keys,
       is_extra_keys_available: data?.is_extra_keys_available,
       extra_key_unit_price: data?.extra_key_unit_price,
+      requires_door_hand: data?.requires_door_hand,
       key_colors: data?.key_colors ?? [],
       variant_options: data?.variant_options ?? [],
     });

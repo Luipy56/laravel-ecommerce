@@ -65,7 +65,14 @@ function StorefrontOrderLinesTable({ lines, nameHeaderKey, t }) {
         <tbody>
           {lines.map((l) => (
             <tr key={l.id} className="border-b border-base-200 last:border-b-0">
-              <td className="min-w-0 break-words">{l.product?.name ?? l.pack?.name}</td>
+              <td className="min-w-0 break-words">
+                <div>{l.product?.name ?? l.pack?.name}</div>
+                {l.door_hand_label ? (
+                  <div className="text-xs text-base-content/70 mt-0.5">
+                    {t('shop.door_hand.label')}: {l.door_hand_label}
+                  </div>
+                ) : null}
+              </td>
               <td className="text-center tabular-nums">{l.quantity}</td>
               <td className="text-center tabular-nums">{Number(l.unit_price).toFixed(2)} €</td>
               <td className="text-end tabular-nums font-medium">{Number(l.line_total).toFixed(2)} €</td>

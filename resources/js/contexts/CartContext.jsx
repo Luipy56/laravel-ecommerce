@@ -100,6 +100,8 @@ export function CartProvider({ children }) {
     const payload = productId ? { product_id: productId, quantity } : { pack_id: packId, quantity };
     if (options.key_color_id !== undefined) payload.key_color_id = options.key_color_id;
     if (options.extra_keys_qty !== undefined) payload.extra_keys_qty = options.extra_keys_qty;
+    if (options.door_hand !== undefined) payload.door_hand = options.door_hand;
+    if (options.pack_door_hands !== undefined) payload.pack_door_hands = options.pack_door_hands;
     const { data } = await api.post('cart/lines', payload);
     if (data.success && data.data) {
       if (Array.isArray(data.data.lines)) {
@@ -137,6 +139,8 @@ export function CartProvider({ children }) {
       if (payload.extra_keys_qty !== undefined) body.extra_keys_qty = payload.extra_keys_qty;
       if (payload.keys_all_same !== undefined) body.keys_all_same = payload.keys_all_same;
       if (payload.key_color_id !== undefined) body.key_color_id = payload.key_color_id;
+      if (payload.door_hand !== undefined) body.door_hand = payload.door_hand;
+      if (payload.pack_door_hands !== undefined) body.pack_door_hands = payload.pack_door_hands;
     }
     const { data } = await api.put(`cart/lines/${lineId}`, body);
     if (data.success && data.data) {

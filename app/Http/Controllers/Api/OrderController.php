@@ -11,6 +11,7 @@ use App\Models\OrderAddress;
 use App\Models\Payment;
 use App\Models\ShopSetting;
 use App\Support\InstallationAutoPricing;
+use App\Support\DoorHand;
 use App\Support\KeyColorSnapshot;
 use App\Services\Payments\PaymentCheckoutService;
 use App\Services\Payments\PaymentCompletionService;
@@ -26,9 +27,21 @@ class OrderController extends Controller
     public function checkout(Request $request, PaymentCheckoutService $paymentCheckoutService, PaymentCompletionService $paymentCompletionService): JsonResponse
     {
         $client = $request->user();
-        $cart = Order::where('client_id', $client->id)->where('kind', Order::KIND_CART)->with('lines')->first();
+        $cart = Order::where('client_id', $client->id)->where('kind', Order::KIND_CART)
+            ->with(['lines.product', 'lines.pack.items.product'])
+            ->first();
         if (! $cart || $cart->lines->isEmpty()) {
             return response()->json(['success' => false, 'message' => 'Cart is empty.'], 422);
+        }
+
+        foreach ($cart->lines as $line) {
+            if (DoorHand::lineMissingRequiredHand($line)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('shop.door_hand.checkout_missing'),
+                    'code' => 'door_hand_required',
+                ], 422);
+            }
         }
 
         $cart->loadMissing('lines');
@@ -424,11 +437,16 @@ class OrderController extends Controller
         $payMethods = PaymentCheckoutService::paymentMethodsAvailability();
         $anyPayMethod = $payMethods['card'] || $payMethods['paypal'] || $payMethods['revolut'];
 
+        $order->loadMissing(['lines.pack.items.product']);
         $lines = $order->lines->map(fn ($l) => [
             'id' => $l->id,
             'product_id' => $l->product_id,
             'pack_id' => $l->pack_id,
-            'product' => $l->product ? ['id' => $l->product->id, 'name' => $l->product->name] : null,
+            'product' => $l->product ? [
+                'id' => $l->product->id,
+                'name' => $l->product->name,
+                'requires_door_hand' => (bool) $l->product->requires_door_hand,
+            ] : null,
             'pack' => $l->pack ? ['id' => $l->pack->id, 'name' => $l->pack->name] : null,
             'quantity' => $l->quantity,
             'unit_price' => (float) $l->unit_price,
@@ -436,6 +454,9 @@ class OrderController extends Controller
             'key_color_id' => $l->key_color_id,
             'key_color_rgb' => $l->key_color_rgb,
             'key_color_name' => $l->key_color_name,
+            'door_hand' => DoorHand::isValid($l->door_hand) ? $l->door_hand : null,
+            'pack_door_hands' => is_array($l->pack_door_hands) ? $l->pack_door_hands : null,
+            'door_hand_label' => DoorHand::lineDisplaySummary($l),
         ]);
 
         return response()->json([
@@ -500,7 +521,7 @@ class OrderController extends Controller
             $locale = config('app.locale');
         }
         app()->setLocale($locale);
-        $order->load(['lines.product', 'lines.pack', 'addresses', 'client.contacts', 'client.addresses', 'payments']);
+        $order->load(['lines.product', 'lines.pack.items.product', 'addresses', 'client.contacts', 'client.addresses', 'payments']);
 
         $html = view('pdf.invoice', ['order' => $order])->render();
 
@@ -528,7 +549,7 @@ class OrderController extends Controller
             $locale = config('app.locale');
         }
         app()->setLocale($locale);
-        $order->load(['lines.product', 'lines.pack', 'addresses', 'client.contacts', 'client.addresses']);
+        $order->load(['lines.product', 'lines.pack.items.product', 'addresses', 'client.contacts', 'client.addresses']);
 
         $html = view('pdf.delivery_note', ['order' => $order])->render();
 

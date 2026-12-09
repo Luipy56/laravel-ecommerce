@@ -12,9 +12,11 @@ use App\Models\Pack;
 use App\Models\Product;
 use App\Models\KeyColor;
 use App\Services\Payments\PaymentCompletionService;
+use App\Support\DoorHand;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class CartController extends Controller
 {
@@ -74,6 +76,7 @@ class CartController extends Controller
                 'lines.product.features.featureName',
                 'lines.product.keyColors.translations',
                 'lines.pack.images',
+                'lines.pack.items.product',
                 'lines.pack.keyColors.translations',
                 'lines.keyColor.translations',
                 'payments',
@@ -134,8 +137,14 @@ class CartController extends Controller
                         ? (float) $product->extra_key_unit_price
                         : null;
                     $extraKeysPrice = $extraKeyPrice !== null ? $extraKeysQty * $extraKeyPrice : 0;
+                    if (DoorHand::productRequires($product)) {
+                        $qty = 1;
+                    }
                     $lineTotal = $included ? round($qty * $unitPrice + $extraKeysPrice, 2) : 0;
                     $total += $lineTotal;
+                    $doorHand = isset($item['door_hand']) && DoorHand::isValid($item['door_hand'])
+                        ? $item['door_hand']
+                        : null;
                     $lines[] = [
                         'id' => $key,
                         'product_id' => $product->id,
@@ -150,14 +159,21 @@ class CartController extends Controller
                         'is_included' => $included,
                         'keys_all_same' => false,
                         'key_color_id' => isset($item['key_color_id']) ? (int) $item['key_color_id'] : null,
+                        'door_hand' => $doorHand,
+                        'pack_door_hands' => null,
+                        'door_hand_label' => DoorHand::label($doorHand),
                     ];
                 }
             } elseif ($item['pack_id'] ?? null) {
-                $pack = Pack::with(['images', 'keyColors.translations'])->find($item['pack_id']);
+                $pack = Pack::with(['images', 'items.product', 'keyColors.translations'])->find($item['pack_id']);
                 if ($pack && $pack->is_active) {
                     $unitPrice = (float) $pack->price;
+                    if (DoorHand::packRequiresDoorHands($pack)) {
+                        $qty = 1;
+                    }
                     $lineTotal = $included ? round($qty * $unitPrice, 2) : 0;
                     $total += $lineTotal;
+                    $packDoorHands = DoorHand::normalizePackDoorHands($item['pack_door_hands'] ?? null);
                     $lines[] = [
                         'id' => $key,
                         'product_id' => null,
@@ -170,6 +186,9 @@ class CartController extends Controller
                         'is_included' => $included,
                         'keys_all_same' => (bool) ($item['keys_all_same'] ?? false),
                         'key_color_id' => isset($item['key_color_id']) ? (int) $item['key_color_id'] : null,
+                        'door_hand' => null,
+                        'pack_door_hands' => $packDoorHands ? DoorHand::encodePackDoorHands($packDoorHands) : null,
+                        'door_hand_label' => $this->formatPackDoorHandLabel($pack, $packDoorHands),
                     ];
                 }
             }
@@ -193,6 +212,9 @@ class CartController extends Controller
     private function formatPackForCart(Pack $pack): array
     {
         $firstImage = $pack->relationLoaded('images') ? $pack->images->first() : $pack->images()->first();
+        if (! $pack->relationLoaded('items')) {
+            $pack->load(['items.product']);
+        }
 
         return [
             'id' => $pack->id,
@@ -201,6 +223,12 @@ class CartController extends Controller
             'image_url' => $firstImage ? $firstImage->url : null,
             'contains_keys' => (bool) ($pack->contains_keys ?? false),
             'key_colors' => $this->formatAssignedKeyColors($pack),
+            'requires_door_hand' => DoorHand::packRequiresDoorHands($pack),
+            'door_hand_components' => DoorHand::packProductsRequiringHand($pack)->map(fn (Product $p) => [
+                'product_id' => $p->id,
+                'name' => $p->name,
+                'code' => $p->code,
+            ])->values()->all(),
         ];
     }
 
@@ -217,6 +245,7 @@ class CartController extends Controller
             'contains_keys' => (bool) $product->contains_keys,
             'is_extra_keys_available' => (bool) $product->is_extra_keys_available,
             'extra_key_unit_price' => $product->extra_key_unit_price ? (float) $product->extra_key_unit_price : null,
+            'requires_door_hand' => (bool) $product->requires_door_hand,
             'features' => $product->features->take(2)->map(fn ($f) => [
                 'name' => $f->featureName?->name,
                 'value' => $f->value,
@@ -276,6 +305,8 @@ class CartController extends Controller
             'quantity' => ['required', 'integer', 'min:1', 'max:99'],
             'key_color_id' => ['nullable', 'integer', 'exists:key_colors,id'],
             'extra_keys_qty' => ['sometimes', 'integer', 'min:0', 'max:99'],
+            'door_hand' => ['nullable', 'string', 'in:left,right'],
+            'pack_door_hands' => ['nullable', 'array'],
         ]);
         if (($validated['product_id'] ?? null) && ($validated['pack_id'] ?? null)) {
             return response()->json(['success' => false, 'message' => 'Specify product_id or pack_id, not both.'], 422);
@@ -285,12 +316,22 @@ class CartController extends Controller
         }
 
         $product = ($validated['product_id'] ?? null) ? Product::find($validated['product_id']) : null;
-        $pack = ($validated['pack_id'] ?? null) ? Pack::find($validated['pack_id']) : null;
+        $pack = ($validated['pack_id'] ?? null)
+            ? Pack::with(['items.product'])->find($validated['pack_id'])
+            : null;
         if ($error = $this->validateKeyColorForLine($product, $pack, $validated['key_color_id'] ?? null)) {
             return $error;
         }
         if ($error = $this->validateExtraKeysForLine($product, $pack, $validated['extra_keys_qty'] ?? 0)) {
             return $error;
+        }
+        $packDoorHands = DoorHand::normalizePackDoorHands($validated['pack_door_hands'] ?? null);
+        if ($error = $this->validateDoorHandForLine($product, $pack, $validated['door_hand'] ?? null, $packDoorHands)) {
+            return $error;
+        }
+        $validated['pack_door_hands'] = $packDoorHands;
+        if (DoorHand::productRequires($product) || DoorHand::packRequiresDoorHands($pack)) {
+            $validated['quantity'] = 1;
         }
 
         if ($request->user()) {
@@ -317,8 +358,14 @@ class CartController extends Controller
         $keyColorId = array_key_exists('key_color_id', $validated) ? $validated['key_color_id'] : null;
         $extraKeysQty = (int) ($validated['extra_keys_qty'] ?? 0);
         $product = $productId ? Product::find($productId) : null;
+        $pack = $packId ? Pack::with(['items.product'])->find($packId) : null;
+        $doorHand = DoorHand::isValid($validated['door_hand'] ?? null) ? $validated['door_hand'] : null;
+        $packDoorHands = $validated['pack_door_hands'] ?? null;
+        $forceSeparateLine = DoorHand::productRequires($product) || DoorHand::packRequiresDoorHands($pack);
 
-        $existing = $cart->lines()->where('product_id', $productId)->where('pack_id', $packId)->first();
+        $existing = $forceSeparateLine
+            ? null
+            : $cart->lines()->where('product_id', $productId)->where('pack_id', $packId)->first();
         if ($existing) {
             $updates = ['quantity' => $existing->quantity + $quantity];
             if ($keyColorId !== null || $this->lineInvolvesKeys($existing->product, $existing->pack)) {
@@ -333,7 +380,7 @@ class CartController extends Controller
             $existing->update($updates);
             $line = $existing;
         } else {
-            $unitPrice = $productId ? $product?->effectivePrice() : Pack::find($packId)?->price;
+            $unitPrice = $productId ? $product?->effectivePrice() : ($pack?->price ?? Pack::find($packId)?->price);
             $line = $cart->lines()->create([
                 'product_id' => $productId,
                 'pack_id' => $packId,
@@ -343,6 +390,8 @@ class CartController extends Controller
                 'key_color_id' => $keyColorId,
                 'extra_keys_qty' => $extraKeysQty,
                 'extra_key_unit_price' => $product?->is_extra_keys_available ? $product->extra_key_unit_price : null,
+                'door_hand' => $doorHand,
+                'pack_door_hands' => $packDoorHands ? DoorHand::encodePackDoorHands($packDoorHands) : null,
             ]);
         }
 
@@ -351,6 +400,7 @@ class CartController extends Controller
             'lines.product.features.featureName',
             'lines.product.keyColors.translations',
             'lines.pack.keyColors.translations',
+            'lines.pack.items.product',
             'lines.pack.images',
             'lines.keyColor.translations',
             'payments',
@@ -381,17 +431,26 @@ class CartController extends Controller
 
     private function addLineSession(Request $request, array $validated): JsonResponse
     {
-        $key = ($validated['product_id'] ?? null) ? 'p-'.$validated['product_id'] : 'k-'.$validated['pack_id'];
+        $productId = $validated['product_id'] ?? null;
+        $packId = $validated['pack_id'] ?? null;
+        $product = $productId ? Product::find($productId) : null;
+        $pack = $packId ? Pack::with(['items.product'])->find($packId) : null;
+        $forceSeparateLine = DoorHand::productRequires($product) || DoorHand::packRequiresDoorHands($pack);
+        $key = $forceSeparateLine
+            ? (($productId ? 'p-'.$productId : 'k-'.$packId).'-dh-'.Str::lower(Str::random(8)))
+            : ($productId ? 'p-'.$productId : 'k-'.$packId);
         $session = $request->session();
         $lines = $session->get(self::SESSION_CART_KEY, []);
-        $current = $lines[$key] ?? [
+        $current = (! $forceSeparateLine && isset($lines[$key])) ? $lines[$key] : [
             'quantity' => 0,
-            'product_id' => $validated['product_id'] ?? null,
-            'pack_id' => $validated['pack_id'] ?? null,
+            'product_id' => $productId,
+            'pack_id' => $packId,
             'included' => true,
             'extra_keys_qty' => 0,
             'keys_all_same' => false,
             'key_color_id' => null,
+            'door_hand' => null,
+            'pack_door_hands' => null,
         ];
         if (array_key_exists('key_color_id', $validated)) {
             $current['key_color_id'] = $validated['key_color_id'];
@@ -399,7 +458,18 @@ class CartController extends Controller
         if (array_key_exists('extra_keys_qty', $validated)) {
             $current['extra_keys_qty'] = (int) $validated['extra_keys_qty'];
         }
-        $current['quantity'] = ($current['quantity'] ?? 0) + (int) $validated['quantity'];
+        if (DoorHand::isValid($validated['door_hand'] ?? null)) {
+            $current['door_hand'] = $validated['door_hand'];
+        }
+        if (! empty($validated['pack_door_hands'])) {
+            $current['pack_door_hands'] = DoorHand::encodePackDoorHands($validated['pack_door_hands']);
+        }
+        $addQty = (int) $validated['quantity'];
+        if ($forceSeparateLine) {
+            $current['quantity'] = 1;
+        } else {
+            $current['quantity'] = ($current['quantity'] ?? 0) + $addQty;
+        }
         $current['included'] = $current['included'] ?? true;
         $lines[$key] = $current;
         $session->put(self::SESSION_CART_KEY, $lines);
@@ -415,11 +485,13 @@ class CartController extends Controller
             'extra_keys_qty' => ['sometimes', 'integer', 'min:0', 'max:99'],
             'keys_all_same' => ['sometimes', 'boolean'],
             'key_color_id' => ['nullable', 'integer', 'exists:key_colors,id'],
+            'door_hand' => ['nullable', 'string', 'in:left,right'],
+            'pack_door_hands' => ['nullable', 'array'],
         ]);
         $quantity = (int) $validated['quantity'];
 
         if ($request->user()) {
-            $orderLine = OrderLine::with(['product', 'pack', 'order.payments'])->find($line);
+            $orderLine = OrderLine::with(['product', 'pack.items.product', 'order.payments'])->find($line);
             if (! $orderLine || $orderLine->order->client_id !== $request->user()->id || $orderLine->order->kind !== Order::KIND_CART) {
                 return response()->json(['success' => false, 'message' => 'Line not found.'], 404);
             }
@@ -429,6 +501,24 @@ class CartController extends Controller
             if (array_key_exists('key_color_id', $validated)) {
                 if ($error = $this->validateKeyColorForLine($orderLine->product, $orderLine->pack, $validated['key_color_id'])) {
                     return $error;
+                }
+            }
+            $packDoorHands = array_key_exists('pack_door_hands', $validated)
+                ? DoorHand::normalizePackDoorHands($validated['pack_door_hands'])
+                : (is_array($orderLine->pack_door_hands)
+                    ? DoorHand::normalizePackDoorHands($orderLine->pack_door_hands)
+                    : null);
+            $doorHand = array_key_exists('door_hand', $validated)
+                ? ($validated['door_hand'] ?? null)
+                : $orderLine->door_hand;
+            if (array_key_exists('door_hand', $validated) || array_key_exists('pack_door_hands', $validated)) {
+                if ($error = $this->validateDoorHandForLine($orderLine->product, $orderLine->pack, $doorHand, $packDoorHands)) {
+                    return $error;
+                }
+            }
+            if (DoorHand::productRequires($orderLine->product) || DoorHand::packRequiresDoorHands($orderLine->pack)) {
+                if ($quantity > 0) {
+                    $quantity = 1;
                 }
             }
             if ($quantity === 0) {
@@ -450,6 +540,12 @@ class CartController extends Controller
                 if (array_key_exists('key_color_id', $validated) && $this->lineInvolvesKeys($orderLine->product, $orderLine->pack)) {
                     $updates['key_color_id'] = $validated['key_color_id'];
                 }
+                if (array_key_exists('door_hand', $validated) && DoorHand::productRequires($orderLine->product)) {
+                    $updates['door_hand'] = $doorHand;
+                }
+                if (array_key_exists('pack_door_hands', $validated) && DoorHand::packRequiresDoorHands($orderLine->pack)) {
+                    $updates['pack_door_hands'] = $packDoorHands ? DoorHand::encodePackDoorHands($packDoorHands) : null;
+                }
                 $orderLine->update($updates);
             }
 
@@ -461,11 +557,29 @@ class CartController extends Controller
         if (! isset($lines[$line])) {
             return response()->json(['success' => false, 'message' => 'Line not found.'], 404);
         }
+        $sessionProduct = ! empty($lines[$line]['product_id']) ? Product::find($lines[$line]['product_id']) : null;
+        $sessionPack = ! empty($lines[$line]['pack_id'])
+            ? Pack::with(['items.product'])->find($lines[$line]['pack_id'])
+            : null;
         if (array_key_exists('key_color_id', $validated)) {
-            $sessionProduct = ! empty($lines[$line]['product_id']) ? Product::find($lines[$line]['product_id']) : null;
-            $sessionPack = ! empty($lines[$line]['pack_id']) ? Pack::find($lines[$line]['pack_id']) : null;
             if ($error = $this->validateKeyColorForLine($sessionProduct, $sessionPack, $validated['key_color_id'])) {
                 return $error;
+            }
+        }
+        $packDoorHands = array_key_exists('pack_door_hands', $validated)
+            ? DoorHand::normalizePackDoorHands($validated['pack_door_hands'])
+            : DoorHand::normalizePackDoorHands($lines[$line]['pack_door_hands'] ?? null);
+        $doorHand = array_key_exists('door_hand', $validated)
+            ? ($validated['door_hand'] ?? null)
+            : ($lines[$line]['door_hand'] ?? null);
+        if (array_key_exists('door_hand', $validated) || array_key_exists('pack_door_hands', $validated)) {
+            if ($error = $this->validateDoorHandForLine($sessionProduct, $sessionPack, $doorHand, $packDoorHands)) {
+                return $error;
+            }
+        }
+        if (DoorHand::productRequires($sessionProduct) || DoorHand::packRequiresDoorHands($sessionPack)) {
+            if ($quantity > 0) {
+                $quantity = 1;
             }
         }
         if ($quantity === 0) {
@@ -483,6 +597,14 @@ class CartController extends Controller
             }
             if (array_key_exists('key_color_id', $validated)) {
                 $lines[$line]['key_color_id'] = $validated['key_color_id'];
+            }
+            if (array_key_exists('door_hand', $validated)) {
+                $lines[$line]['door_hand'] = $doorHand;
+            }
+            if (array_key_exists('pack_door_hands', $validated)) {
+                $lines[$line]['pack_door_hands'] = $packDoorHands
+                    ? DoorHand::encodePackDoorHands($packDoorHands)
+                    : null;
             }
         }
         $session->put(self::SESSION_CART_KEY, $lines);
@@ -539,13 +661,23 @@ class CartController extends Controller
             if (! $productId && ! $packId) {
                 continue;
             }
-            $existing = $cart->lines()->where('product_id', $productId)->where('pack_id', $packId)->first();
+            $product = $productId ? Product::find($productId) : null;
+            $pack = $packId ? Pack::with(['items.product'])->find($packId) : null;
+            $forceSeparateLine = DoorHand::productRequires($product) || DoorHand::packRequiresDoorHands($pack);
+            if ($forceSeparateLine) {
+                $qty = 1;
+            }
+            $doorHand = DoorHand::isValid($item['door_hand'] ?? null) ? $item['door_hand'] : null;
+            $packDoorHands = DoorHand::normalizePackDoorHands($item['pack_door_hands'] ?? null);
+            $existing = $forceSeparateLine
+                ? null
+                : $cart->lines()->where('product_id', $productId)->where('pack_id', $packId)->first();
             if ($existing) {
                 $updates = ['quantity' => $existing->quantity + $qty];
                 if (isset($item['extra_keys_qty'])) {
                     $updates['extra_keys_qty'] = (int) $item['extra_keys_qty'];
-                    $product = $existing->product;
-                    $updates['extra_key_unit_price'] = $product?->is_extra_keys_available ? $product->extra_key_unit_price : null;
+                    $existingProduct = $existing->product;
+                    $updates['extra_key_unit_price'] = $existingProduct?->is_extra_keys_available ? $existingProduct->extra_key_unit_price : null;
                 }
                 if (isset($item['keys_all_same']) && $existing->pack_id && $existing->pack?->contains_keys) {
                     $updates['keys_all_same'] = (bool) $item['keys_all_same'];
@@ -555,9 +687,7 @@ class CartController extends Controller
                 }
                 $existing->update($updates);
             } else {
-                $unitPrice = $productId ? Product::find($productId)?->effectivePrice() : Pack::find($packId)?->price;
-                $product = $productId ? Product::find($productId) : null;
-                $pack = $packId ? Pack::find($packId) : null;
+                $unitPrice = $productId ? $product?->effectivePrice() : $pack?->price;
                 $extraKeysQty = (int) ($item['extra_keys_qty'] ?? 0);
                 $extraKeyUnitPrice = $product?->is_extra_keys_available ? $product->extra_key_unit_price : null;
                 $keysAllSame = $packId && $pack?->contains_keys ? (bool) ($item['keys_all_same'] ?? false) : false;
@@ -570,6 +700,8 @@ class CartController extends Controller
                     'extra_key_unit_price' => $extraKeyUnitPrice,
                     'keys_all_same' => $keysAllSame,
                     'key_color_id' => $item['key_color_id'] ?? null,
+                    'door_hand' => $doorHand,
+                    'pack_door_hands' => $packDoorHands ? DoorHand::encodePackDoorHands($packDoorHands) : null,
                 ]);
             }
         }
@@ -594,6 +726,8 @@ class CartController extends Controller
     {
         $product = $line->product;
         $pack = $line->pack;
+        $packDoorHands = is_array($line->pack_door_hands) ? $line->pack_door_hands : null;
+        $normalizedPackHands = $packDoorHands ? DoorHand::normalizePackDoorHands($packDoorHands) : null;
 
         return [
             'id' => (string) $line->id,
@@ -612,6 +746,11 @@ class CartController extends Controller
             'key_color_rgb' => $line->key_color_rgb,
             'key_color_name' => $line->key_color_name,
             'key_color' => $this->formatKeyColorForLine($line),
+            'door_hand' => DoorHand::isValid($line->door_hand) ? $line->door_hand : null,
+            'pack_door_hands' => $normalizedPackHands ? DoorHand::encodePackDoorHands($normalizedPackHands) : null,
+            'door_hand_label' => DoorHand::isValid($line->door_hand)
+                ? DoorHand::label($line->door_hand)
+                : $this->formatPackDoorHandLabel($pack, $normalizedPackHands),
         ];
     }
 
@@ -680,5 +819,43 @@ class CartController extends Controller
         }
 
         return null;
+    }
+
+    /**
+     * @param  array<int, string>|null  $packDoorHands
+     */
+    private function validateDoorHandForLine(?Product $product, ?Pack $pack, mixed $doorHand, ?array $packDoorHands): ?JsonResponse
+    {
+        if ($product) {
+            $msg = DoorHand::validateProductDoorHand($product, $doorHand);
+            if ($msg !== null) {
+                return response()->json(['success' => false, 'message' => $msg, 'code' => 'door_hand_required'], 422);
+            }
+        }
+        if ($pack) {
+            $msg = DoorHand::validatePackDoorHands($pack, $packDoorHands);
+            if ($msg !== null) {
+                return response()->json(['success' => false, 'message' => $msg, 'code' => 'door_hand_required'], 422);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  array<int, string>|null  $hands
+     */
+    private function formatPackDoorHandLabel(?Pack $pack, ?array $hands): string
+    {
+        if (! $pack || ! $hands) {
+            return '';
+        }
+        $tmp = new OrderLine([
+            'pack_id' => $pack->id,
+            'pack_door_hands' => DoorHand::encodePackDoorHands($hands),
+        ]);
+        $tmp->setRelation('pack', $pack);
+
+        return DoorHand::lineDisplaySummary($tmp);
     }
 }

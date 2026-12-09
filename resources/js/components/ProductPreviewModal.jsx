@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../contexts/CartContext';
@@ -6,6 +6,7 @@ import { IconX, IconCart, IconWarning } from './icons';
 import { usePublicShopSettings } from '../hooks/usePublicShopSettings';
 import { catalogFeatureTypeLabel } from '../lib/catalogFeatureTypeLabel';
 import StrikethroughPrice from './StrikethroughPrice';
+import DoorHandPicker, { PackDoorHandPickers } from './DoorHandPicker';
 
 const FALLBACK_IMAGE = '/images/dummy.jpg';
 
@@ -20,8 +21,19 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
   const { addLine } = useCart();
   const { data: publicSettings } = usePublicShopSettings();
   const dialogRef = useRef(null);
+  const [doorHand, setDoorHand] = useState(null);
+  const [packDoorHands, setPackDoorHands] = useState({});
+  const [doorHandError, setDoorHandError] = useState('');
 
   const isPack = Boolean(pack);
+  const requiresDoorHand = !isPack && !!product?.requires_door_hand;
+  const packDoorComponents = isPack
+    ? (pack.items ?? [])
+        .map((i) => i.product)
+        .filter((p) => p?.requires_door_hand)
+        .map((p) => ({ product_id: p.id, name: p.name, code: p.code }))
+    : [];
+  const packNeedsDoorHands = packDoorComponents.length > 0;
 
   const name = isPack ? pack.name : product.name;
   const imageUrl = isPack
@@ -61,8 +73,27 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
 
   const handleAdd = (e) => {
     e.stopPropagation();
-    if (isPack) addLine(null, pack.id, 1);
-    else addLine(product.id, null, 1);
+    if (requiresDoorHand && !doorHand) {
+      setDoorHandError(t('shop.door_hand.required'));
+      return;
+    }
+    if (packNeedsDoorHands && packDoorComponents.some((c) => !packDoorHands[c.product_id])) {
+      setDoorHandError(t('shop.door_hand.required'));
+      return;
+    }
+    setDoorHandError('');
+    if (isPack) {
+      const options = {};
+      if (packNeedsDoorHands) {
+        options.pack_door_hands = packDoorComponents.map((c) => ({
+          product_id: c.product_id,
+          door_hand: packDoorHands[c.product_id],
+        }));
+      }
+      addLine(null, pack.id, 1, options);
+    } else {
+      addLine(product.id, null, 1, requiresDoorHand ? { door_hand: doorHand } : {});
+    }
   };
 
   const handleClose = () => dialogRef.current?.close();
@@ -191,6 +222,33 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
                   </ul>
                 </div>
               )}
+
+          {requiresDoorHand && (
+            <div className="space-y-1">
+              <DoorHandPicker
+                compact
+                value={doorHand}
+                onChange={(v) => {
+                  setDoorHand(v);
+                  setDoorHandError('');
+                }}
+              />
+              {doorHandError && <p className="text-error text-xs" role="alert">{doorHandError}</p>}
+            </div>
+          )}
+          {packNeedsDoorHands && (
+            <div className="space-y-1">
+              <PackDoorHandPickers
+                components={packDoorComponents}
+                value={packDoorHands}
+                onChange={(next) => {
+                  setPackDoorHands(next);
+                  setDoorHandError('');
+                }}
+              />
+              {doorHandError && <p className="text-error text-xs" role="alert">{doorHandError}</p>}
+            </div>
+          )}
 
           {/* Spacer so actions stick to bottom when content is short */}
           <div className="flex-1" />

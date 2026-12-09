@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.60] - 2026-12-09
+
+### Added
+- **Product door hand (left/right):** Admin flag `requires_door_hand` + optional internal label; shopper must choose Izquierda/Derecha with diagram help before add-to-cart. Cart lines are qty 1 and never merge; packs collect per-component hands. Shown on cart, orders, invoice and delivery note (ca/es/en). Additive migration only.
+
 ## [0.2.59] - 2026-12-09
 
 ### Changed

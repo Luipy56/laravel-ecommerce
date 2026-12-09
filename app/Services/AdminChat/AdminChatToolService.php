@@ -451,7 +451,7 @@ class AdminChatToolService
         if (! in_array($doc, ['invoice', 'delivery_note'], true)) {
             return ['ok' => false, 'error' => 'invalid_doc'];
         }
-        $order = Order::query()->with(['lines.product', 'lines.pack', 'addresses', 'client.contacts', 'client.addresses', 'payments'])->find($id);
+        $order = Order::query()->with(['lines.product', 'lines.pack.items.product', 'addresses', 'client.contacts', 'client.addresses', 'payments'])->find($id);
         if (! $order) {
             return ['ok' => false, 'error' => 'not_found'];
         }

@@ -4,10 +4,19 @@ import { useTranslation } from 'react-i18next';
 import { useCart } from '../contexts/CartContext';
 import PageTitle from '../components/PageTitle';
 import KeyColorSelect from '../components/KeyColorSelect';
+import DoorHandPicker, { PackDoorHandPickers } from '../components/DoorHandPicker';
 import { trackViewCart } from '../analytics';
 
 function lineInvolvesKeys(line) {
   return !!line.product?.contains_keys || !!line.pack?.contains_keys;
+}
+
+function lineRequiresDoorHand(line) {
+  return !!line.product?.requires_door_hand || !!line.pack?.requires_door_hand;
+}
+
+function lineQtyLocked(line) {
+  return lineRequiresDoorHand(line);
 }
 
 function lineKeyColors(line) {
@@ -24,7 +33,7 @@ function lineCanHaveExtraKeys(line) {
   return !!line.product?.is_extra_keys_available;
 }
 
-function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
+function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, showDoorHandColumn, t }) {
   const isProduct = !!line.product;
   const isPack = !!line.pack;
   const packContainsKeys = !!line.pack?.contains_keys;
@@ -39,14 +48,32 @@ function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyCo
   const extraKeyUnitPrice = line.product?.extra_key_unit_price ?? null;
   const extraKeysQty = line.extra_keys_qty ?? 0;
   const features = line.product?.features ?? [];
+  const qtyLocked = lineQtyLocked(line);
+  const needsDoorHand = lineRequiresDoorHand(line);
+  const packComponents = line.pack?.door_hand_components ?? [];
 
   const handleIncludeChange = () => {
     updateLine(line.id, { quantity: line.quantity, included: !isIncluded });
   };
 
   const handleQuantityChange = (e) => {
+    if (qtyLocked) return;
     const v = parseInt(e.target.value, 10);
     if (!Number.isNaN(v)) updateLine(line.id, Math.max(0, Math.min(99, v)));
+  };
+
+  const handleDoorHandChange = (hand) => {
+    updateLine(line.id, { quantity: line.quantity, door_hand: hand });
+  };
+
+  const handlePackDoorHandsChange = (hands) => {
+    updateLine(line.id, {
+      quantity: line.quantity,
+      pack_door_hands: Object.entries(hands).map(([product_id, door_hand]) => ({
+        product_id: Number(product_id),
+        door_hand,
+      })),
+    });
   };
 
   const handleExtraKeysChange = (e) => {
@@ -108,16 +135,36 @@ function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyCo
       <td className="text-center align-middle whitespace-nowrap">{Number(line.unit_price).toFixed(2)} €</td>
       <td className="align-middle">
         <div className="flex justify-center">
-          <input
-            type="number"
-            min={1}
-            max={99}
-            value={line.quantity}
-            onChange={handleQuantityChange}
-            className="input input-bordered input-sm w-16 text-center"
-          />
+          {qtyLocked ? (
+            <span className="tabular-nums text-sm font-medium">{line.quantity}</span>
+          ) : (
+            <input
+              type="number"
+              min={1}
+              max={99}
+              value={line.quantity}
+              onChange={handleQuantityChange}
+              className="input input-bordered input-sm w-16 text-center"
+            />
+          )}
         </div>
       </td>
+      {showDoorHandColumn ? (
+        <td className="align-middle">
+          {needsDoorHand && line.product?.requires_door_hand ? (
+            <DoorHandPicker compact value={line.door_hand ?? null} onChange={handleDoorHandChange} />
+          ) : null}
+          {needsDoorHand && packComponents.length > 0 ? (
+            <PackDoorHandPickers
+              components={packComponents}
+              value={Object.fromEntries(
+                Object.entries(line.pack_door_hands ?? {}).map(([k, v]) => [Number(k), v]),
+              )}
+              onChange={handlePackDoorHandsChange}
+            />
+          ) : null}
+        </td>
+      ) : null}
       {showExtraKeysColumn ? (
         <td className="relative align-middle text-center">
           {isExtraKeysAvailable ? (
@@ -184,7 +231,7 @@ function CartLine({ line, updateLine, removeLine, showExtraKeysColumn, showKeyCo
 }
 
 /** Stacked layout for viewports below `md` — avoids wide table horizontal scroll. */
-function CartLineMobile({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, t }) {
+function CartLineMobile({ line, updateLine, removeLine, showExtraKeysColumn, showKeyColorColumn, showKeysAllSameColumn, showDoorHandColumn, t }) {
   const isProduct = !!line.product;
   const isPack = !!line.pack;
   const packContainsKeys = !!line.pack?.contains_keys;
@@ -199,14 +246,32 @@ function CartLineMobile({ line, updateLine, removeLine, showExtraKeysColumn, sho
   const extraKeyUnitPrice = line.product?.extra_key_unit_price ?? null;
   const extraKeysQty = line.extra_keys_qty ?? 0;
   const features = line.product?.features ?? [];
+  const qtyLocked = lineQtyLocked(line);
+  const needsDoorHand = lineRequiresDoorHand(line);
+  const packComponents = line.pack?.door_hand_components ?? [];
 
   const handleIncludeChange = () => {
     updateLine(line.id, { quantity: line.quantity, included: !isIncluded });
   };
 
   const handleQuantityChange = (e) => {
+    if (qtyLocked) return;
     const v = parseInt(e.target.value, 10);
     if (!Number.isNaN(v)) updateLine(line.id, Math.max(0, Math.min(99, v)));
+  };
+
+  const handleDoorHandChange = (hand) => {
+    updateLine(line.id, { quantity: line.quantity, door_hand: hand });
+  };
+
+  const handlePackDoorHandsChange = (hands) => {
+    updateLine(line.id, {
+      quantity: line.quantity,
+      pack_door_hands: Object.entries(hands).map(([product_id, door_hand]) => ({
+        product_id: Number(product_id),
+        door_hand,
+      })),
+    });
   };
 
   const handleExtraKeysChange = (e) => {
@@ -279,15 +344,41 @@ function CartLineMobile({ line, updateLine, removeLine, showExtraKeysColumn, sho
         <dd className="text-end tabular-nums">{Number(line.unit_price).toFixed(2)} €</dd>
         <dt className="text-base-content/70">{t('shop.quantity')}</dt>
         <dd className="flex justify-end">
-          <input
-            type="number"
-            min={1}
-            max={99}
-            value={line.quantity}
-            onChange={handleQuantityChange}
-            className="input input-bordered input-sm w-16 text-center"
-          />
+          {qtyLocked ? (
+            <span className="tabular-nums font-medium">{line.quantity}</span>
+          ) : (
+            <input
+              type="number"
+              min={1}
+              max={99}
+              value={line.quantity}
+              onChange={handleQuantityChange}
+              className="input input-bordered input-sm w-16 text-center"
+            />
+          )}
         </dd>
+        {showDoorHandColumn && needsDoorHand && line.product?.requires_door_hand ? (
+          <>
+            <dt className="col-span-2 text-base-content/70">{t('shop.cart.door_hand')}</dt>
+            <dd className="col-span-2">
+              <DoorHandPicker compact value={line.door_hand ?? null} onChange={handleDoorHandChange} />
+            </dd>
+          </>
+        ) : null}
+        {showDoorHandColumn && needsDoorHand && packComponents.length > 0 ? (
+          <>
+            <dt className="col-span-2 text-base-content/70">{t('shop.cart.door_hand')}</dt>
+            <dd className="col-span-2">
+              <PackDoorHandPickers
+                components={packComponents}
+                value={Object.fromEntries(
+                  Object.entries(line.pack_door_hands ?? {}).map(([k, v]) => [Number(k), v]),
+                )}
+                onChange={handlePackDoorHandsChange}
+              />
+            </dd>
+          </>
+        ) : null}
         {showExtraKeysColumn && isExtraKeysAvailable ? (
           <>
             <dt className="text-base-content/70">{t('shop.cart.extra_keys')}</dt>
@@ -363,6 +454,7 @@ export default function CartPage() {
     (line) => lineInvolvesKeys(line) && lineKeyColors(line).length > 0,
   );
   const showKeysAllSameColumn = cart.lines?.some((line) => lineCanChooseKeysAllSame(line));
+  const showDoorHandColumn = cart.lines?.some((line) => lineRequiresDoorHand(line));
 
   useEffect(() => {
     if (loading || !cart.lines?.length) return;
@@ -456,6 +548,7 @@ export default function CartPage() {
               showExtraKeysColumn={showExtraKeysColumn}
               showKeyColorColumn={showKeyColorColumn}
               showKeysAllSameColumn={showKeysAllSameColumn}
+              showDoorHandColumn={showDoorHandColumn}
               t={t}
             />
           ))}
@@ -468,6 +561,9 @@ export default function CartPage() {
                 <th>{t('shop.products')}</th>
                 <th className="whitespace-nowrap text-center">{t('shop.price')}</th>
                 <th className="whitespace-nowrap text-center">{t('shop.quantity')}</th>
+                {showDoorHandColumn ? (
+                  <th className="whitespace-nowrap text-center">{t('shop.cart.door_hand')}</th>
+                ) : null}
                 {showExtraKeysColumn ? (
                   <th className="whitespace-nowrap text-center">{t('shop.cart.extra_keys')}</th>
                 ) : null}
@@ -493,6 +589,7 @@ export default function CartPage() {
                   showExtraKeysColumn={showExtraKeysColumn}
                   showKeyColorColumn={showKeyColorColumn}
                   showKeysAllSameColumn={showKeysAllSameColumn}
+                  showDoorHandColumn={showDoorHandColumn}
                   t={t}
                 />
               ))}

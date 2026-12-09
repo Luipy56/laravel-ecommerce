@@ -29,6 +29,8 @@ class AdminProductResource extends JsonResource
             'contains_keys' => (bool) $this->contains_keys,
             'is_extra_keys_available' => (bool) $this->is_extra_keys_available,
             'extra_key_unit_price' => $this->extra_key_unit_price ? (float) $this->extra_key_unit_price : null,
+            'requires_door_hand' => (bool) $this->requires_door_hand,
+            'door_hand_admin_label' => $this->door_hand_admin_label,
             'is_featured' => (bool) $this->is_featured,
             'is_trending' => (bool) $this->is_trending,
             'is_active' => (bool) $this->is_active,

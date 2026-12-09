@@ -25,6 +25,8 @@ const defaultProduct = {
   contains_keys: false,
   is_extra_keys_available: false,
   extra_key_unit_price: '',
+  requires_door_hand: false,
+  door_hand_admin_label: '',
   is_featured: false,
   is_active: true,
 };
@@ -83,6 +85,8 @@ export default function AdminProductForm({
         contains_keys: product.contains_keys ?? false,
         is_extra_keys_available: product.is_extra_keys_available ?? false,
         extra_key_unit_price: product.extra_key_unit_price ?? '',
+        requires_door_hand: product.requires_door_hand ?? false,
+        door_hand_admin_label: product.door_hand_admin_label ?? '',
         is_featured: product.is_featured ?? false,
         is_active: product.is_active ?? true,
       };
@@ -173,6 +177,8 @@ export default function AdminProductForm({
       contains_keys: !!form.contains_keys,
       is_extra_keys_available: !!form.is_extra_keys_available,
       extra_key_unit_price: form.extra_key_unit_price !== '' ? Number(form.extra_key_unit_price) : null,
+      requires_door_hand: !!form.requires_door_hand,
+      door_hand_admin_label: form.door_hand_admin_label?.trim() ? form.door_hand_admin_label.trim() : null,
       is_featured: !!form.is_featured,
       is_active: !!form.is_active,
       feature_ids: featureIds,
@@ -647,6 +653,29 @@ export default function AdminProductForm({
               ))}
             </div>
           </div>
+        )}
+        <div className="label cursor-pointer gap-2">
+          <input
+            type="checkbox"
+            className="checkbox checkbox-sm"
+            checked={form.requires_door_hand}
+            onChange={(e) => update('requires_door_hand', e.target.checked)}
+          />
+          <span className="label-text">{t('admin.products.requires_door_hand')}</span>
+        </div>
+        {form.requires_door_hand && (
+          <label className="form-field max-w-md">
+            <span className="form-label">{t('admin.products.door_hand_admin_label')}</span>
+            <p className="text-sm text-base-content/70 mb-1">{t('admin.products.door_hand_admin_label_hint')}</p>
+            <input
+              type="text"
+              className="input input-bordered w-full"
+              maxLength={100}
+              value={form.door_hand_admin_label}
+              onChange={(e) => update('door_hand_admin_label', e.target.value)}
+              aria-label={t('admin.products.door_hand_admin_label')}
+            />
+          </label>
         )}
       </div>
 

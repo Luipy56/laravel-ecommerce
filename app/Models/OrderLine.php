@@ -22,6 +22,8 @@ class OrderLine extends Model
         'key_color_id',
         'key_color_rgb',
         'key_color_name',
+        'door_hand',
+        'pack_door_hands',
         'is_included',
     ];
 
@@ -33,6 +35,7 @@ class OrderLine extends Model
             'extra_key_unit_price' => 'decimal:2',
             'keys_all_same' => 'boolean',
             'is_included' => 'boolean',
+            'pack_door_hands' => 'array',
         ];
     }
 

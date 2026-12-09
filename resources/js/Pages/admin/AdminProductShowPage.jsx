@@ -113,6 +113,10 @@ export default function AdminProductShowPage() {
                 </div>
               </div>
             )}
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.requires_door_hand')}</dt><dd>{product.requires_door_hand ? t('common.yes') : t('common.no')}</dd></div>
+            {product.requires_door_hand && product.door_hand_admin_label && (
+              <div><dt className="text-sm text-base-content/70">{t('admin.products.door_hand_admin_label')}</dt><dd>{product.door_hand_admin_label}</dd></div>
+            )}
           </dl>
           {product.features?.length > 0 && (
             <div className="mt-4 pt-4 border-t border-base-300">

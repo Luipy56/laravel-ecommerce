@@ -142,6 +142,11 @@ function OrderLinesDesktopTable({ productLines, packLines, navigate, t }) {
                           <span className="badge badge-sm badge-ghost">+{line.extra_keys_qty} {t('admin.orders.extra_keys')}</span>
                         </div>
                       )}
+                      {line.door_hand_label && (
+                        <div className="text-xs text-base-content/70 mt-0.5">
+                          {t('admin.orders.door_hand')}: {line.door_hand_label}
+                        </div>
+                      )}
                     </td>
                     <td className="text-center tabular-nums">{line.quantity}</td>
                     <td className="text-end tabular-nums">{line.unit_price != null ? `${Number(line.unit_price).toFixed(2)} €` : ''}</td>
@@ -196,6 +201,11 @@ function OrderLinesMobileCards({ lines, t }) {
                 <div className="flex flex-wrap gap-1 mt-0.5">
                   <span className="badge badge-sm badge-ghost">+{line.extra_keys_qty} {t('admin.orders.extra_keys')}</span>
                 </div>
+              )}
+              {line.door_hand_label && (
+                <p className="text-sm text-base-content/70 mt-0.5">
+                  {t('admin.orders.door_hand')}: {line.door_hand_label}
+                </p>
               )}
               <p className="text-sm text-base-content/70 mt-0.5">
                 {t('admin.orders.keys_same')}: {keysSameLabel(line, t)}

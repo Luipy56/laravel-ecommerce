@@ -34,6 +34,7 @@ class PackResource extends JsonResource
                     'name' => $i->product->name,
                     'code' => $i->product->code,
                     'price' => (float) $i->product->price,
+                    'requires_door_hand' => (bool) $i->product->requires_door_hand,
                     'image_url' => $i->product->relationLoaded('images')
                         ? ($i->product->images->first()?->url ?? null)
                         : null,

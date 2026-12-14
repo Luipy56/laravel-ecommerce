@@ -11,6 +11,7 @@ export default function AdminProductNewPage() {
   const navigate = useNavigate();
   const { showSuccess } = useAdminToast();
   const [categories, setCategories] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [variantGroups, setVariantGroups] = useState([]);
   const [features, setFeatures] = useState([]);
   const [keyColors, setKeyColors] = useState([]);
@@ -24,6 +25,16 @@ export default function AdminProductNewPage() {
     } catch (err) {
       if (err.response?.status === 401) navigate('/admin/login');
       else setCategories([]);
+    }
+  }, [navigate]);
+
+  const fetchBrands = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/brands', { params: { per_page: 500 } });
+      if (data.success) setBrands(data.data || []);
+    } catch (err) {
+      if (err.response?.status === 401) navigate('/admin/login');
+      else setBrands([]);
     }
   }, [navigate]);
 
@@ -59,10 +70,11 @@ export default function AdminProductNewPage() {
 
   useEffect(() => {
     fetchCategories();
+    fetchBrands();
     fetchVariantGroups();
     fetchFeatures();
     fetchKeyColors();
-  }, [fetchCategories, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
+  }, [fetchCategories, fetchBrands, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setError('');
@@ -123,6 +135,7 @@ export default function AdminProductNewPage() {
         <div className="card-body">
           <AdminProductForm
             categories={categories}
+            brands={brands}
             variantGroups={variantGroups}
             features={features}
             keyColors={keyColors}

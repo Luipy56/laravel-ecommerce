@@ -25,6 +25,8 @@ class Product extends Model
 
     protected $fillable = [
         'category_id',
+        'brand_id',
+        'model',
         'variant_group_id',
         'code',
         'price',
@@ -140,6 +142,11 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'category_id');
+    }
+
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
     }
 
     public function variantGroup(): BelongsTo

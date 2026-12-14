@@ -9,6 +9,8 @@ const emptyLocaleSlice = () => ({ name: '', description: '' });
 
 const defaultProduct = {
   category_id: '',
+  brand_id: '',
+  model: '',
   variant_group_id: '',
   code: '',
   name: '',
@@ -49,6 +51,7 @@ const MAX_IMAGE_SIZE_MB = 10;
 export default function AdminProductForm({
   product = null,
   categories = [],
+  brands = [],
   variantGroups = [],
   features = [],
   keyColors = [],
@@ -68,6 +71,8 @@ export default function AdminProductForm({
       const en = tr.en || {};
       return {
         category_id: product.category_id ?? '',
+        brand_id: product.brand_id ?? '',
+        model: product.model ?? '',
         variant_group_id: product.variant_group_id ?? '',
         code: product.code ?? '',
         name: product.name ?? '',
@@ -103,7 +108,7 @@ export default function AdminProductForm({
   const [featureIds, setFeatureIds] = useState(() => (product?.features ?? []).map((f) => f.id) ?? []);
   const [keyColorIds, setKeyColorIds] = useState(() => (product?.key_colors ?? []).map((c) => c.id) ?? []);
   const [featuresExpanded, setFeaturesExpanded] = useState({});
-  const [featuresSectionOpen, setFeaturesSectionOpen] = useState(false);
+  const [featuresSectionOpen, setFeaturesSectionOpen] = useState(true);
   const [pendingFiles, setPendingFiles] = useState([]);
   const [clientError, setClientError] = useState('');
 
@@ -157,6 +162,8 @@ export default function AdminProductForm({
     setClientError('');
     const payload = {
       category_id: Number(form.category_id),
+      brand_id: form.brand_id ? Number(form.brand_id) : null,
+      model: form.model?.trim() ? form.model.trim() : null,
       variant_group_id: form.variant_group_id ? Number(form.variant_group_id) : null,
       code: form.code || null,
       name: form.name,
@@ -232,6 +239,32 @@ export default function AdminProductForm({
               </option>
             ))}
           </select>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{t('admin.products.brand')}</span>
+          <select
+            className="select select-bordered w-full"
+            value={form.brand_id}
+            onChange={(e) => update('brand_id', e.target.value)}
+            aria-label={t('admin.products.brand')}
+          >
+            <option value="">{t('admin.products.brand_none')}</option>
+            {brands.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{t('admin.products.model')}</span>
+          <input
+            type="text"
+            className="input input-bordered w-full"
+            value={form.model}
+            onChange={(e) => update('model', e.target.value)}
+            aria-label={t('admin.products.model')}
+          />
         </label>
         <label className="form-field">
           <span className="form-label">{t('admin.products.code')}</span>

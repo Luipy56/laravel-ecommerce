@@ -13,6 +13,8 @@ class AdminProductResource extends JsonResource
         return [
             'id' => $this->id,
             'category_id' => $this->category_id,
+            'brand_id' => $this->brand_id,
+            'model' => $this->model,
             'variant_group_id' => $this->variant_group_id,
             'code' => $this->code,
             'name' => $this->name,
@@ -40,6 +42,11 @@ class AdminProductResource extends JsonResource
                 'code' => $this->category->code,
                 'name' => $this->category->name,
             ]),
+            'brand' => $this->whenLoaded('brand', fn () => $this->brand ? [
+                'id' => $this->brand->id,
+                'code' => $this->brand->code,
+                'name' => $this->brand->name,
+            ] : null),
             'features' => $this->whenLoaded('features', fn () => $this->features->map(fn ($f) => [
                 'id' => $f->id,
                 'feature_name_id' => $f->feature_name_id,

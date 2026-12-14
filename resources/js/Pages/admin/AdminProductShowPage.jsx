@@ -73,6 +73,8 @@ export default function AdminProductShowPage() {
         <div className="card-body">
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div><dt className="text-sm text-base-content/70">{t('admin.products.category')}</dt><dd>{product.category?.name}</dd></div>
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.brand')}</dt><dd>{product.brand?.name}</dd></div>
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.model')}</dt><dd>{product.model}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.code')}</dt><dd>{product.code}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.name')}</dt><dd>{product.name}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.description')}</dt><dd>{product.description}</dd></div>

@@ -29,6 +29,10 @@ import AdminCategoriesPage from './Pages/admin/AdminCategoriesPage';
 import AdminCategoryNewPage from './Pages/admin/AdminCategoryNewPage';
 import AdminCategoryShowPage from './Pages/admin/AdminCategoryShowPage';
 import AdminCategoryEditPage from './Pages/admin/AdminCategoryEditPage';
+import AdminBrandsPage from './Pages/admin/AdminBrandsPage';
+import AdminBrandNewPage from './Pages/admin/AdminBrandNewPage';
+import AdminBrandShowPage from './Pages/admin/AdminBrandShowPage';
+import AdminBrandEditPage from './Pages/admin/AdminBrandEditPage';
 import AdminProductsPage from './Pages/admin/AdminProductsPage';
 import AdminProductNewPage from './Pages/admin/AdminProductNewPage';
 import AdminProductShowPage from './Pages/admin/AdminProductShowPage';
@@ -163,6 +167,10 @@ export default function App() {
                   <Route path="categories/new" element={<AdminCategoryNewPage />} />
                   <Route path="categories/:id/edit" element={<AdminCategoryEditPage />} />
                   <Route path="categories/:id" element={<AdminCategoryShowPage />} />
+                  <Route path="brands" element={<AdminBrandsPage />} />
+                  <Route path="brands/new" element={<AdminBrandNewPage />} />
+                  <Route path="brands/:id/edit" element={<AdminBrandEditPage />} />
+                  <Route path="brands/:id" element={<AdminBrandShowPage />} />
                   <Route path="products" element={<AdminProductsPage />} />
                   <Route path="products/new" element={<AdminProductNewPage />} />
                   <Route path="products/:id/edit" element={<AdminProductEditPage />} />

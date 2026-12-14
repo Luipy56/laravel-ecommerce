@@ -36,6 +36,7 @@ class AdminUserJourneyTest extends TestCase
             '/api/v1/admin/products/1',
             '/api/v1/admin/categories',
             '/api/v1/admin/categories/1',
+            '/api/v1/admin/brands',
             '/api/v1/admin/packs',
             '/api/v1/admin/packs/1',
             '/api/v1/admin/orders',

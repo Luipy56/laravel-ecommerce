@@ -77,7 +77,7 @@ class ProductController extends Controller
     private function indexProductsOnly(Request $request, int $perPage): JsonResponse
     {
         $query = $this->buildProductQuery($request);
-        $products = $query->with(['category.translations', 'features.featureName.translations', 'translations', 'images'])->orderByTranslatedName()->paginate($perPage);
+        $products = $query->with(['category.translations', 'brand.translations', 'features.featureName.translations', 'translations', 'images'])->orderByTranslatedName()->paginate($perPage);
 
         return response()->json([
             'success' => true,
@@ -111,7 +111,7 @@ class ProductController extends Controller
         $packIds = $slice->where('type', 'pack')->pluck('id')->all();
 
         $productsById = Product::query()->active()
-            ->with(['category.translations', 'features.featureName.translations', 'translations', 'images'])
+            ->with(['category.translations', 'brand.translations', 'features.featureName.translations', 'translations', 'images'])
             ->whereIn('id', $productIds)
             ->get()
             ->keyBy('id');
@@ -338,7 +338,7 @@ class ProductController extends Controller
 
         $products = Product::query()->active()
             ->whereIn('id', $ids)
-            ->with(['category.translations', 'features.featureName.translations', 'translations', 'images'])
+            ->with(['category.translations', 'brand.translations', 'features.featureName.translations', 'translations', 'images'])
             ->get();
 
         $byId = $products->keyBy('id');
@@ -382,7 +382,7 @@ class ProductController extends Controller
         }
 
         $products = $result['products'];
-        $products->loadMissing(['category.translations', 'translations', 'images']);
+        $products->loadMissing(['category.translations', 'brand.translations', 'translations', 'images']);
 
         return response()->json([
             'success' => true,
@@ -435,6 +435,7 @@ class ProductController extends Controller
         }
         $product->load([
             'category.translations',
+            'brand.translations',
             'translations',
             'features.featureName.translations',
             'keyColors.translations',

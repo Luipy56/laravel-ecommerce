@@ -17,6 +17,7 @@ class ProductResource extends JsonResource
         return [
             'id' => $this->id,
             'code' => $this->code,
+            'model' => $this->model,
             'name' => $this->name,
             'description' => $this->description,
             'price' => $effective,
@@ -39,6 +40,11 @@ class ProductResource extends JsonResource
                 'code' => $this->category->code,
                 'name' => $this->category->name,
             ]),
+            'brand' => $this->whenLoaded('brand', fn () => $this->brand ? [
+                'id' => $this->brand->id,
+                'code' => $this->brand->code,
+                'name' => $this->brand->name,
+            ] : null),
             'features' => $this->whenLoaded('features', fn () => $this->features->map(fn ($f) => [
                 'id' => $f->id,
                 'type' => $f->featureName?->name,

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Models\Brand;
+use App\Models\BrandTranslation;
 use App\Models\Feature;
 use App\Models\FeatureName;
 use App\Models\FeatureTranslation;
@@ -102,6 +104,32 @@ final class CatalogTranslationSync
             }
             ProductCategoryTranslation::query()->updateOrCreate(
                 ['product_category_id' => $category->id, 'locale' => $locale],
+                ['name' => $nameStr],
+            );
+        }
+    }
+
+    /**
+     * @param  array<string, array{name?: mixed}>  $byLocale
+     */
+    public static function syncBrandTranslations(Brand $brand, array $byLocale): void
+    {
+        foreach (CatalogLocale::SUPPORTED as $locale) {
+            if (! isset($byLocale[$locale]) || ! is_array($byLocale[$locale])) {
+                continue;
+            }
+            $name = $byLocale[$locale]['name'] ?? null;
+            $nameStr = is_string($name) ? trim($name) : (is_numeric($name) ? (string) $name : null);
+            if ($nameStr === null || $nameStr === '') {
+                BrandTranslation::query()
+                    ->where('brand_id', $brand->id)
+                    ->where('locale', $locale)
+                    ->delete();
+
+                continue;
+            }
+            BrandTranslation::query()->updateOrCreate(
+                ['brand_id' => $brand->id, 'locale' => $locale],
                 ['name' => $nameStr],
             );
         }

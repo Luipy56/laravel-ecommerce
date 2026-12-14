@@ -17,6 +17,8 @@ export class Product {
     security_level = null,
     competitor_url = null,
     category,
+    brand = null,
+    model = null,
     images = [],
     features = [],
     variant_options = [],
@@ -45,6 +47,8 @@ export class Product {
     this.security_level = security_level || null;
     this.competitor_url = competitor_url && String(competitor_url).trim() ? String(competitor_url).trim() : null;
     this.category = category;
+    this.brand = brand;
+    this.model = model && String(model).trim() ? String(model).trim() : null;
     this.images = Array.isArray(images) ? images : [];
     this.features = Array.isArray(features) ? features : [];
     this.variant_options = Array.isArray(variant_options) ? variant_options : [];
@@ -105,6 +109,8 @@ export class Product {
       security_level: data?.security_level,
       competitor_url: data?.competitor_url,
       category: data?.category,
+      brand: data?.brand,
+      model: data?.model,
       images: data?.images ?? [],
       features: data?.features ?? [],
       contains_keys: data?.contains_keys,

@@ -14,6 +14,7 @@ const SECTION_NAV_KEYS = {
   settings: 'admin.nav.settings',
   admins: 'admin.nav.admins',
   categories: 'admin.nav.categories',
+  brands: 'admin.nav.brands',
   products: 'admin.nav.products',
   'variant-groups': 'admin.nav.variant_groups',
   'key-colors': 'admin.nav.key_colors',
@@ -31,6 +32,7 @@ const SECTION_NAV_KEYS = {
 const SECTION_NEW_KEYS = {
   admins: 'admin.admins.new',
   categories: 'admin.categories.new',
+  brands: 'admin.brands.new',
   products: 'admin.products.new',
   features: 'admin.features.new',
   faqs: 'admin.faqs.new',
@@ -141,6 +143,7 @@ export default function AdminLayout() {
     const catalogSource = [
       { to: '/admin/admins', labelKey: 'admin.nav.admins', alertKey: null },
       { to: '/admin/categories', labelKey: 'admin.nav.categories', alertKey: null },
+      { to: '/admin/brands', labelKey: 'admin.nav.brands', alertKey: null },
       { to: '/admin/clients', labelKey: 'admin.nav.clients', alertKey: null },
       { to: '/admin/features', labelKey: 'admin.nav.features', alertKey: null },
       { to: '/admin/key-colors', labelKey: 'admin.nav.key_colors', alertKey: null },

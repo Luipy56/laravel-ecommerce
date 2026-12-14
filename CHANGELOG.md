@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.67] - 2026-12-14
+
+### Added
+- **Product brands + model:** First-class `brands` (+ translations) with admin CRUD (`/admin/brands`); `products.brand_id` and free-text `products.model`. Product form leads with category · brand · model · code. Storefront product detail meta line shows the four fields (` · ` separators, omit empties). Idempotent `brands:remap-from-features` (also after seed) copies feature `brand` values into brands and sets `brand_id`; feature `brand` kept. Additive migration only.
+
+## [0.2.66] - 2026-12-14
+
+### Changed
+- **Cart installation CTA:** Removed the thin top «Solicitar instalación» bar; large selectable panel now sits bottom-left of the cart card (left of totals/checkout). Info **i** tooltip moved into the panel; same `installation_requested` API behaviour.
+
+## [0.2.65] - 2026-12-14
+
+### Changed
+- **Admin product form:** «Características» / features collapse opens by default on create and edit (toggle still closes).
+
 ## [0.2.64] - 2026-12-14
 
 ### Changed

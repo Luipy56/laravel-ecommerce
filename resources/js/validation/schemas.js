@@ -185,6 +185,8 @@ const adminProductLocaleSliceSchema = z.object({
 /** Validates API payload built in AdminProductForm before submit. */
 export const adminProductPayloadSchema = z.object({
   category_id: z.number().int().positive({ message: 'validation.invalid' }),
+  brand_id: z.number().int().positive().nullable(),
+  model: z.string().max(255).nullable(),
   variant_group_id: z.number().int().positive().nullable(),
   code: z.string().max(50).nullable(),
   name: z.string().trim().min(1, { message: 'validation.required' }).max(255),

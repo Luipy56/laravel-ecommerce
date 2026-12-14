@@ -18,7 +18,7 @@ class AdminProductController extends Controller
     public function index(Request $request): JsonResponse
     {
         $perPage = max(1, min(100, (int) $request->get('per_page', 20)));
-        $query = Product::query()->with(['category.translations', 'translations'])->orderByTranslatedName();
+        $query = Product::query()->with(['category.translations', 'brand.translations', 'translations'])->orderByTranslatedName();
 
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->get('category_id'));
@@ -61,9 +61,17 @@ class AdminProductController extends Controller
         if ($request->input('discount_percent') === '' || $request->input('discount_percent') === null) {
             $request->merge(['discount_percent' => null]);
         }
+        if ($request->input('brand_id') === '' || $request->input('brand_id') === null) {
+            $request->merge(['brand_id' => null]);
+        }
+        if ($request->input('model') === '') {
+            $request->merge(['model' => null]);
+        }
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:product_categories,id'],
+            'brand_id' => ['nullable', 'exists:brands,id'],
+            'model' => ['nullable', 'string', 'max:255'],
             'variant_group_id' => ['nullable', 'exists:product_variant_groups,id'],
             'code' => ['nullable', 'string', 'max:50', 'unique:products,code'],
             'name' => ['required', 'string', 'max:255'],
@@ -137,7 +145,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ], 201);
     }
 
@@ -152,7 +160,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 
@@ -207,7 +215,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 
@@ -261,7 +269,7 @@ class AdminProductController extends Controller
 
     public function show(Product $product): JsonResponse
     {
-        $product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images']);
+        $product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images']);
 
         return response()->json([
             'success' => true,
@@ -280,9 +288,17 @@ class AdminProductController extends Controller
         if ($request->input('discount_percent') === '' || $request->input('discount_percent') === null) {
             $request->merge(['discount_percent' => null]);
         }
+        if ($request->input('brand_id') === '' || $request->input('brand_id') === null) {
+            $request->merge(['brand_id' => null]);
+        }
+        if ($request->input('model') === '') {
+            $request->merge(['model' => null]);
+        }
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:product_categories,id'],
+            'brand_id' => ['nullable', 'exists:brands,id'],
+            'model' => ['nullable', 'string', 'max:255'],
             'variant_group_id' => ['nullable', 'exists:product_variant_groups,id'],
             'code' => ['nullable', 'string', 'max:50', 'unique:products,code,'.$product->id],
             'name' => ['required', 'string', 'max:255'],
@@ -334,7 +350,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 

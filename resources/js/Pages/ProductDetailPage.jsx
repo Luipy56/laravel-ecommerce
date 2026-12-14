@@ -233,22 +233,54 @@ export default function ProductDetailPage() {
         {/* ── RIGHT: Info panel — no background, sits on page ────────────── */}
         <div className="product-detail__info">
 
-          {product.category?.name && (
-            <Link
-              to={`/categories/${product.category.id}/products`}
-              className="product-detail__category"
-            >
-              {product.category.name}
-            </Link>
-          )}
+          {(() => {
+            const metaParts = [];
+            if (product.category?.name) {
+              metaParts.push(
+                <Link
+                  key="category"
+                  to={`/categories/${product.category.id}/products`}
+                  className="product-detail__category"
+                >
+                  {product.category.name}
+                </Link>,
+              );
+            }
+            if (product.brand?.name) {
+              metaParts.push(
+                <span key="brand" className="product-detail__meta-text">
+                  {product.brand.name}
+                </span>,
+              );
+            }
+            if (product.model) {
+              metaParts.push(
+                <span key="model" className="product-detail__meta-text">
+                  {product.model}
+                </span>,
+              );
+            }
+            if (product.code) {
+              metaParts.push(
+                <span key="code" className="product-detail__meta-text">
+                  {product.code}
+                </span>,
+              );
+            }
+            if (metaParts.length === 0) return null;
+            return (
+              <p className="product-detail__meta">
+                {metaParts.map((part, i) => (
+                  <React.Fragment key={part.key}>
+                    {i > 0 ? <span className="product-detail__meta-sep" aria-hidden="true"> · </span> : null}
+                    {part}
+                  </React.Fragment>
+                ))}
+              </p>
+            );
+          })()}
 
           <h1 className="product-detail__name">{product.name}</h1>
-
-          {product.code && (
-            <p className="product-detail__code">
-              {t('shop.product.code')}: {product.code}
-            </p>
-          )}
 
           <hr className="product-detail__divider" />
 

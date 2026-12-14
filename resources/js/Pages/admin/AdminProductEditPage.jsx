@@ -13,6 +13,7 @@ export default function AdminProductEditPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [categories, setCategories] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [variantGroups, setVariantGroups] = useState([]);
   const [features, setFeatures] = useState([]);
   const [keyColors, setKeyColors] = useState([]);
@@ -39,6 +40,15 @@ export default function AdminProductEditPage() {
       if (data.success) setCategories(data.data || []);
     } catch {
       setCategories([]);
+    }
+  }, []);
+
+  const fetchBrands = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/brands', { params: { per_page: 500 } });
+      if (data.success) setBrands(data.data || []);
+    } catch {
+      setBrands([]);
     }
   }, []);
 
@@ -75,10 +85,11 @@ export default function AdminProductEditPage() {
 
   useEffect(() => {
     fetchCategories();
+    fetchBrands();
     fetchVariantGroups();
     fetchFeatures();
     fetchKeyColors();
-  }, [fetchCategories, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
+  }, [fetchCategories, fetchBrands, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setSubmitError('');
@@ -203,6 +214,7 @@ export default function AdminProductEditPage() {
           <AdminProductForm
             product={product}
             categories={categories}
+            brands={brands}
             variantGroups={variantGroups}
             features={features}
             keyColors={keyColors}

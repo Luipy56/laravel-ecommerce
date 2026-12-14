@@ -128,6 +128,23 @@ Table PRODUCT_CATEGORY_TRANSLATIONS [note: 'Display name per locale (ca|es|en). 
   }
 }
 
+Table BRANDS {
+  id int [pk, increment]
+  code varchar(50) [null, unique, note: 'Brand code / slug']
+  is_active boolean [not null, default: true, note: 'Disable without deleting']
+}
+
+Table BRAND_TRANSLATIONS [note: 'Display name per locale (ca|es|en). CHECK(locale) in app + PostgreSQL.'] {
+  id int [pk, increment]
+  brand_id int [not null, ref: > BRANDS.id]
+  locale varchar(5) [not null, note: 'ca | es | en']
+  name varchar(255) [null]
+
+  indexes {
+    (brand_id, locale) [unique]
+  }
+}
+
 Table SHOP_SETTINGS [note: 'Key-value JSON settings for storefront and admin configuration panel'] {
   id int [pk, increment]
   key varchar(128) [not null, unique, note: 'Setting identifier']
@@ -144,6 +161,8 @@ Table PRODUCT_VARIANT_GROUPS [note: 'Optional grouping of products as siblings (
 Table PRODUCTS {
   id int [pk, increment]
   category_id int [not null, ref: > PRODUCT_CATEGORIES.id]
+  brand_id int [null, ref: > BRANDS.id, note: 'Optional first-class brand (not a soft feature)']
+  model varchar(255) [null, note: 'Free-text product model']
   variant_group_id int [null, ref: > PRODUCT_VARIANT_GROUPS.id, note: 'Optional; products with same id are siblings/variants']
   code varchar(50) [null, unique, note: 'Product code (non-translatable; searchable in all UI locales)']
   price decimal(10,2) [not null, note: 'List/catalog price (storefront base before discount)']

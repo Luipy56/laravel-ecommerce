@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Services\BrandFromFeatureRemapper;
 use App\Support\PostgresSequenceHelper;
 use Illuminate\Database\Seeder;
 
@@ -27,6 +28,12 @@ class DatabaseSeeder extends Seeder
             ProductVariantGroupSeeder::class,
             FeatureSeeder::class,
             ProductFeatureSeeder::class,
+        ]);
+
+        // After product↔feature brand links exist: copy into brands + products.brand_id (idempotent).
+        app(BrandFromFeatureRemapper::class)->remap();
+
+        $this->call([
             ProductImageSeeder::class,
             AddressSeeder::class,
             PackSeeder::class,

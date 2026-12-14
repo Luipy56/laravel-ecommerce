@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.64] - 2026-12-14
+
+### Changed
+- **autoagents:** Archived CLOSED task `included-keys-count` under `autoagents/tasks/done/2026/12/14/`; queued FEAT tasks for product brand/model special fields and cart installation CTA visual; added cart CTA mockup under `docs/ui-refs/`.
+
 ## [0.2.63] - 2026-12-14
 
 ### Added

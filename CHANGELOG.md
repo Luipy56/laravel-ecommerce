@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.70] - 2026-12-14
+
+### Changed
+- **Cart installation CTA (light theme):** White/light card with dark title and muted subtitle so the control matches the light cart page. Off: soft grey border, neutral wrench, grey switch. On: brand orange→rust gradient border/icon/switch on the same light fill (no dark `#1c1c1e` inset). Layout and API unchanged.
+
 ## [0.2.69] - 2026-12-14
 
 ### Changed

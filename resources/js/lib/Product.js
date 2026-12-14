@@ -21,6 +21,7 @@ export class Product {
     features = [],
     variant_options = [],
     contains_keys = false,
+    included_keys_count = null,
     is_extra_keys_available = false,
     extra_key_unit_price = null,
     requires_door_hand = false,
@@ -48,6 +49,10 @@ export class Product {
     this.features = Array.isArray(features) ? features : [];
     this.variant_options = Array.isArray(variant_options) ? variant_options : [];
     this.contains_keys = Boolean(contains_keys);
+    this.included_keys_count =
+      included_keys_count != null && included_keys_count !== '' && Number(included_keys_count) >= 1
+        ? Number(included_keys_count)
+        : null;
     this.is_extra_keys_available = Boolean(is_extra_keys_available);
     this.extra_key_unit_price = extra_key_unit_price != null ? Number(extra_key_unit_price) : null;
     this.requires_door_hand = Boolean(requires_door_hand);
@@ -103,6 +108,7 @@ export class Product {
       images: data?.images ?? [],
       features: data?.features ?? [],
       contains_keys: data?.contains_keys,
+      included_keys_count: data?.included_keys_count,
       is_extra_keys_available: data?.is_extra_keys_available,
       extra_key_unit_price: data?.extra_key_unit_price,
       requires_door_hand: data?.requires_door_hand,

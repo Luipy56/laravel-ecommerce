@@ -189,6 +189,51 @@ class AdminPackController extends Controller
         return response()->json(['success' => true]);
     }
 
+    /**
+     * Persist gallery order. First id becomes sort_order 1 (primary / storefront first).
+     */
+    public function reorderImages(Request $request, Pack $pack): JsonResponse
+    {
+        $validated = $request->validate([
+            'image_ids' => ['required', 'array', 'min:1'],
+            'image_ids.*' => ['integer', 'distinct'],
+        ]);
+
+        $activeIds = PackImage::query()
+            ->where('pack_id', $pack->id)
+            ->where('is_active', true)
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->sort()
+            ->values()
+            ->all();
+
+        $requested = collect($validated['image_ids'])->map(fn ($id) => (int) $id)->values()->all();
+        $sortedRequested = collect($requested)->sort()->values()->all();
+
+        if ($sortedRequested !== $activeIds) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid image_ids for this pack.',
+                'errors' => [
+                    'image_ids' => ['Must list every active image for this pack exactly once.'],
+                ],
+            ], 422);
+        }
+
+        foreach ($requested as $index => $imageId) {
+            PackImage::query()
+                ->where('id', $imageId)
+                ->where('pack_id', $pack->id)
+                ->update(['sort_order' => $index + 1]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => new AdminPackResource($pack->load(['packItems.product', 'keyColors.translations', 'images', 'translations'])),
+        ]);
+    }
+
     private function storePackImages(Pack $pack, array $files): void
     {
         $maxSort = (int) PackImage::where('pack_id', $pack->id)->max('sort_order');

@@ -104,6 +104,12 @@ export default function AdminProductShowPage() {
               </dd>
             </div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.contains_keys')}</dt><dd>{product.contains_keys ? t('common.yes') : t('common.no')}</dd></div>
+            {product.contains_keys && (
+              <div>
+                <dt className="text-sm text-base-content/70">{t('admin.products.included_keys_count')}</dt>
+                <dd>{product.included_keys_count != null ? product.included_keys_count : ''}</dd>
+              </div>
+            )}
             <div><dt className="text-sm text-base-content/70">{t('admin.products.is_extra_keys_available')}</dt><dd>{product.is_extra_keys_available ? t('common.yes') : t('common.no')}</dd></div>
             {product.is_extra_keys_available && <div><dt className="text-sm text-base-content/70">{t('admin.products.extra_key_unit_price')} (€)</dt><dd>{product.extra_key_unit_price != null ? Number(product.extra_key_unit_price).toFixed(2) : ''}</dd></div>}
             {product.is_extra_keys_available && !product.contains_keys && (

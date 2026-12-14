@@ -140,6 +140,35 @@ export default function AdminProductEditPage() {
     }
   };
 
+  const handleReorderImages = async (imageIds) => {
+    if (!imageIds?.length) return;
+    setSubmitError('');
+    const previousImages = product?.images ?? [];
+    setProduct((p) => ({
+      ...p,
+      images: imageIds
+        .map((imageId) => (p.images || []).find((img) => img.id === imageId))
+        .filter(Boolean),
+    }));
+    setImagesLoading(true);
+    try {
+      const { data } = await api.put(`admin/products/${id}/images/reorder`, {
+        image_ids: imageIds,
+      });
+      if (data.success) {
+        setProduct(data.data);
+      } else {
+        setProduct((p) => ({ ...p, images: previousImages }));
+        setSubmitError(data.message || t('common.error'));
+      }
+    } catch (err) {
+      setProduct((p) => ({ ...p, images: previousImages }));
+      setSubmitError(err.response?.data?.message || t('common.error'));
+    } finally {
+      setImagesLoading(false);
+    }
+  };
+
   if (loadError) {
     return (
       <div className="space-y-4">
@@ -180,6 +209,7 @@ export default function AdminProductEditPage() {
             onSubmit={handleSubmit}
             onAddImages={handleAddImages}
             onRemoveImage={handleRemoveImage}
+            onReorderImages={handleReorderImages}
             loading={loading}
             imagesLoading={imagesLoading}
             error={submitError}

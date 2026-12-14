@@ -381,6 +381,7 @@ class KeyColorCartTest extends TestCase
             'price' => 20,
             'stock' => 5,
             'contains_keys' => true,
+            'included_keys_count' => 1,
             'is_extra_keys_available' => false,
             'is_active' => true,
             'is_featured' => false,

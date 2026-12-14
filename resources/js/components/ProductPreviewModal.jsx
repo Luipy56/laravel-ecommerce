@@ -179,6 +179,12 @@ export default function ProductPreviewModal({ product, pack, detailUrl, onClose 
             </div>
           )}
 
+          {!isPack && product.contains_keys && product.included_keys_count != null && (
+            <p className="text-sm text-base-content/80">
+              {t('shop.product.included_keys_count', { count: product.included_keys_count })}
+            </p>
+          )}
+
           {/* Description */}
           {!isPack && product.description && (
             <p className="text-base-content/80 text-sm leading-relaxed">

@@ -206,9 +206,11 @@ Route::middleware(['auth:admin'])->prefix('admin')->group(function () {
     Route::patch('features/{feature}/toggle', [AdminFeatureController::class, 'toggle']);
     Route::apiResource('products', AdminProductController::class);
     Route::post('products/{product}/images', [AdminProductController::class, 'storeImages']);
+    Route::put('products/{product}/images/reorder', [AdminProductController::class, 'reorderImages']);
     Route::delete('products/{product}/images/{productImage}', [AdminProductController::class, 'destroyImage']);
     Route::apiResource('packs', AdminPackController::class);
     Route::post('packs/{pack}/images', [AdminPackController::class, 'storeImages']);
+    Route::put('packs/{pack}/images/reorder', [AdminPackController::class, 'reorderImages']);
     Route::delete('packs/{pack}/images/{packImage}', [AdminPackController::class, 'destroyImage']);
     Route::apiResource('variant-groups', AdminVariantGroupController::class);
     Route::get('clients', [AdminClientController::class, 'index']);

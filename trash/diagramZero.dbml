@@ -156,6 +156,7 @@ Table PRODUCTS {
   security_level varchar(32) [null, note: 'standard | high | very_high']
   competitor_url varchar(2048) [null]
   contains_keys boolean [not null, default: false, note: 'Product has keys; enables key color options (independent of extra keys)']
+  included_keys_count smallint [null, note: 'Keys included with product when contains_keys; null when unchecked or not yet set']
   is_extra_keys_available boolean [not null, default: false, note: 'Shopper can choose number of extra/duplicate keys']
   extra_key_unit_price decimal(10,2) [null, note: 'Price per extra key when is_extra_keys_available=true']
   requires_door_hand boolean [not null, default: false, note: 'Shopper must choose left/right door handing before add-to-cart']

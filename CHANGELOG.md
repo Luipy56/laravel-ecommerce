@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.63] - 2026-12-14
+
+### Added
+- **Admin image drag-reorder:** Product and pack edit forms support `@dnd-kit` drag-and-drop on gallery thumbnails. `PUT admin/products|packs/{id}/images/reorder` rewrites `sort_order` (first = primary). Pending create files reorder locally only. Hint strings ca/es/en.
+
+## [0.2.62] - 2026-12-14
+
+### Added
+- **Product included keys count:** Nullable `products.included_keys_count` when «Contiene llaves» (`contains_keys`) is on; admin requires integer ≥ 1, clears to null when unchecked. Exposed on admin/public product JSON; storefront detail and preview show “+ N keys” (ca/es/en). Additive migration only.
+
 ## [0.2.61] - 2026-12-09
 
 ### Fixed

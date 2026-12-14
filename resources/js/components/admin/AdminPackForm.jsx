@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import AdminSortableImageGrid from './AdminSortableImageGrid';
 
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_IMAGE_SIZE_MB = 10;
@@ -17,7 +18,7 @@ function groupProductsByCategory(products) {
     .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 }
 
-export default function AdminPackForm({ pack = null, products = [], keyColors = [], onSubmit, onAddImages = null, onRemoveImage = null, loading = false, imagesLoading = false, error = '' }) {
+export default function AdminPackForm({ pack = null, products = [], keyColors = [], onSubmit, onAddImages = null, onRemoveImage = null, onReorderImages = null, loading = false, imagesLoading = false, error = '' }) {
   const { t } = useTranslation();
   const [name, setName] = useState(pack?.name ?? '');
   const [description, setDescription] = useState(pack?.description ?? '');
@@ -141,49 +142,28 @@ export default function AdminPackForm({ pack = null, products = [], keyColors = 
         <span className="form-label">{t('admin.products.images')}</span>
         <div className="space-y-3 rounded-box border border-base-300 bg-base-200/50 p-4">
           {pack?.images?.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {pack.images.map((img) => (
-                <div key={img.id} className="relative group">
-                  <img
-                    src={img.url}
-                    alt={t('admin.packs.thumbnail_alt')}
-                    className="size-20 object-cover rounded-lg border border-base-300"
-                  />
-                  {onRemoveImage && (
-                    <button
-                      type="button"
-                      className="btn btn-error btn-xs btn-circle absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                      onClick={() => onRemoveImage(img.id)}
-                      disabled={imagesLoading}
-                      aria-label={t('admin.products.remove_image')}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+            <AdminSortableImageGrid
+              images={pack.images}
+              onReorderImages={onReorderImages}
+              onRemoveImage={onRemoveImage}
+              disabled={imagesLoading}
+              thumbnailAlt={t('admin.packs.thumbnail_alt')}
+              dragLabel={t('admin.products.image_drag_handle')}
+              removeLabel={t('admin.products.remove_image')}
+              reorderHint={t('admin.products.images_reorder_hint')}
+            />
           )}
           {!pack && pendingFiles.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {pendingFiles.map((file, i) => (
-                <div key={i} className="relative group">
-                  <img
-                    src={URL.createObjectURL(file)}
-                    alt={t('admin.packs.thumbnail_pending_alt')}
-                    className="size-20 object-cover rounded-lg border border-base-300"
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-error btn-xs btn-circle absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                    onClick={() => removePendingFile(i)}
-                    aria-label={t('admin.products.remove_image')}
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-            </div>
+            <AdminSortableImageGrid
+              pendingFiles={pendingFiles}
+              onReorderPending={setPendingFiles}
+              onRemovePending={removePendingFile}
+              disabled={imagesLoading}
+              pendingAlt={t('admin.packs.thumbnail_pending_alt')}
+              dragLabel={t('admin.products.image_drag_handle')}
+              removeLabel={t('admin.products.remove_image')}
+              reorderHint={t('admin.products.images_reorder_hint')}
+            />
           )}
           <label className="cursor-pointer block">
             <input

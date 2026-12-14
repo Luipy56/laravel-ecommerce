@@ -29,6 +29,7 @@ class ProductResource extends JsonResource
             'security_level' => $this->security_level,
             'competitor_url' => $this->competitor_url,
             'contains_keys' => (bool) $this->contains_keys,
+            'included_keys_count' => $this->included_keys_count !== null ? (int) $this->included_keys_count : null,
             'is_extra_keys_available' => (bool) $this->is_extra_keys_available,
             'extra_key_unit_price' => $this->extra_key_unit_price ? (float) $this->extra_key_unit_price : null,
             'requires_door_hand' => (bool) $this->requires_door_hand,

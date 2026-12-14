@@ -342,7 +342,7 @@ export default function ProductDetailPage() {
           )}
 
           {/* Specs */}
-          {(product.features?.length > 0 || product.weight_kg != null || product.is_double_clutch || product.has_card || product.security_level) && (
+          {(product.features?.length > 0 || product.weight_kg != null || product.is_double_clutch || product.has_card || product.security_level || (product.contains_keys && product.included_keys_count != null)) && (
             <div>
               <p className="product-detail__section-label">{t('shop.product.specifications')}</p>
               <ul className="product-detail__specs">
@@ -361,6 +361,13 @@ export default function ProductDetailPage() {
                 )}
                 {product.is_double_clutch && <li><span className="font-medium">{t('shop.product.double_clutch')}</span></li>}
                 {product.has_card && <li><span className="font-medium">{t('shop.product.has_card')}</span></li>}
+                {product.contains_keys && product.included_keys_count != null && (
+                  <li>
+                    <span className="font-medium">
+                      {t('shop.product.included_keys_count', { count: product.included_keys_count })}
+                    </span>
+                  </li>
+                )}
                 {product.security_level && (
                   <li><span className="font-medium">{t('shop.product.security_level')}:</span>{' '}
                     {t(`shop.product.security_level.${product.security_level}`)}

@@ -6,6 +6,8 @@ import PageTitle from '../components/PageTitle';
 import KeyColorSelect from '../components/KeyColorSelect';
 import DoorHandPicker, { PackDoorHandPickers } from '../components/DoorHandPicker';
 import { trackViewCart } from '../analytics';
+import { IconCheck } from '../components/icons';
+import './CartPage.scss';
 
 function lineInvolvesKeys(line) {
   return !!line.product?.contains_keys || !!line.pack?.contains_keys;
@@ -573,31 +575,38 @@ export default function CartPage() {
 
         <div className="flex flex-col gap-4 border-t border-base-300 bg-base-100 p-4 sm:flex-row sm:items-end sm:justify-between">
           <label
-            className={`flex min-w-0 w-full max-w-md cursor-pointer items-start gap-3 rounded-xl border-2 p-4 transition-colors sm:shrink-0 ${
-              cart.installation_requested
-                ? 'border-primary bg-primary/10'
-                : 'border-base-300 bg-base-200/70 hover:border-primary/40'
-            } ${installSaving ? 'opacity-70' : ''}`}
+            className={[
+              'cart-install-cta sm:shrink-0',
+              cart.installation_requested ? 'cart-install-cta--on' : '',
+              installSaving ? 'cart-install-cta--saving' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
           >
             <input
               type="checkbox"
-              className="checkbox checkbox-primary checkbox-md mt-0.5 shrink-0"
+              className="cart-install-cta__input"
+              role="switch"
               checked={!!cart.installation_requested}
               onChange={onInstallationChange}
               disabled={installSaving}
+              aria-checked={!!cart.installation_requested}
               aria-label={t('shop.cart.request_installation')}
             />
-            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <span className="text-base font-semibold leading-snug sm:text-lg">
-                {t('shop.cart.request_installation')}
+            <span className="cart-install-cta__switch" aria-hidden="true">
+              <span className="cart-install-cta__thumb">
+                <IconCheck className="cart-install-cta__check" strokeWidth={2.5} aria-hidden="true" />
               </span>
+            </span>
+            <span className="cart-install-cta__body">
+              <span className="cart-install-cta__title">{t('shop.cart.request_installation')}</span>
               <span
-                className="tooltip tooltip-top inline-block max-w-full shrink-0 whitespace-normal text-left sm:tooltip-right"
+                className="cart-install-cta__info tooltip tooltip-top sm:tooltip-right"
                 data-tip={installationTooltip}
               >
                 <button
                   type="button"
-                  className="btn btn-ghost btn-sm btn-circle font-serif italic"
+                  className="cart-install-cta__info-btn"
                   aria-label={installationTooltip}
                   onClick={(e) => {
                     e.preventDefault();

@@ -92,6 +92,15 @@ export function IconX({ className, strokeWidth, ...rest }) {
   );
 }
 
+/** Check mark (confirm / selected). */
+export function IconCheck({ className, strokeWidth, ...rest }) {
+  return (
+    <IconWrapper className={className} strokeWidth={strokeWidth} {...rest}>
+      <path strokeWidth={strokeWidth ?? 2} d="M5 12l5 5L20 7" />
+    </IconWrapper>
+  );
+}
+
 /** Hamburger menu (three horizontal lines). */
 export function IconMenu({ className, strokeWidth, ...rest }) {
   return (

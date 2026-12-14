@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.68] - 2026-12-14
+
+### Changed
+- **Cart installation CTA polish:** Featured panel uses Serra brand gradient (`#f75211` → `#8b2400`) with a custom switch (check thumb when on). Soft wash when off; filled gradient + glow when on. Info **i** restyled for contrast; same toggle API behaviour and bottom-left placement.
+
 ## [0.2.67] - 2026-12-14
 
 ### Added

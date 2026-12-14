@@ -233,6 +233,8 @@
   "shop.cart.psp_checkout_in_progress": "Tiene un pago pendiente. Complételo o espere a que caduque antes de modificar el carrito.",
   "shop.cart.include": "Incluir en el pedido",
   "shop.cart.request_installation": "Solicitar instalación",
+  "shop.cart.installation_cta_off_subtitle": "Añade un servicio de instalación profesional.",
+  "shop.cart.installation_cta_on_subtitle": "Servicio de instalación seleccionado.",
   "shop.cart.installation_quote_hint": "Instalación: tarifas por tramos hasta 1.000 € de productos; por encima, presupuesto personalizado.",
   "shop.cart.installation_quote_only_hint": "Con productos por encima de 1.000 € (sin envío ni instalación), el equipo preparará un presupuesto de instalación y te contactará por correo.",
   "shop.cart.installation_tiers_hint": "Tarifas según total de productos (sin envío ni instalación): hasta 250 € → 90 €; 251–500 € → 120 €; 501–1.000 € → 180 €. Por encima de 1.000 € hace falta presupuesto.",

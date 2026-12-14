@@ -6,7 +6,7 @@ import PageTitle from '../components/PageTitle';
 import KeyColorSelect from '../components/KeyColorSelect';
 import DoorHandPicker, { PackDoorHandPickers } from '../components/DoorHandPicker';
 import { trackViewCart } from '../analytics';
-import { IconCheck } from '../components/icons';
+import { IconWrench } from '../components/icons';
 import './CartPage.scss';
 
 function lineInvolvesKeys(line) {
@@ -592,30 +592,51 @@ export default function CartPage() {
               disabled={installSaving}
               aria-checked={!!cart.installation_requested}
               aria-label={t('shop.cart.request_installation')}
+              aria-describedby="cart-install-cta-subtitle"
             />
-            <span className="cart-install-cta__switch" aria-hidden="true">
-              <span className="cart-install-cta__thumb">
-                <IconCheck className="cart-install-cta__check" strokeWidth={2.5} aria-hidden="true" />
-              </span>
+            <span className="cart-install-cta__icon" aria-hidden="true">
+              <svg width={0} height={0} className="absolute" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="cart-install-wrench-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f75211" />
+                    <stop offset="100%" stopColor="#8b2400" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <IconWrench
+                className="cart-install-cta__wrench"
+                strokeWidth={2}
+                stroke={cart.installation_requested ? 'url(#cart-install-wrench-grad)' : 'currentColor'}
+              />
             </span>
             <span className="cart-install-cta__body">
-              <span className="cart-install-cta__title">{t('shop.cart.request_installation')}</span>
-              <span
-                className="cart-install-cta__info tooltip tooltip-top sm:tooltip-right"
-                data-tip={installationTooltip}
-              >
-                <button
-                  type="button"
-                  className="cart-install-cta__info-btn"
-                  aria-label={installationTooltip}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }}
+              <span className="cart-install-cta__title-row">
+                <span className="cart-install-cta__title">{t('shop.cart.request_installation')}</span>
+                <span
+                  className="cart-install-cta__info tooltip tooltip-top sm:tooltip-right"
+                  data-tip={installationTooltip}
                 >
-                  i
-                </button>
+                  <button
+                    type="button"
+                    className="cart-install-cta__info-btn"
+                    aria-label={installationTooltip}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    i
+                  </button>
+                </span>
               </span>
+              <span id="cart-install-cta-subtitle" className="cart-install-cta__subtitle">
+                {cart.installation_requested
+                  ? t('shop.cart.installation_cta_on_subtitle')
+                  : t('shop.cart.installation_cta_off_subtitle')}
+              </span>
+            </span>
+            <span className="cart-install-cta__switch" aria-hidden="true">
+              <span className="cart-install-cta__thumb" />
             </span>
           </label>
 

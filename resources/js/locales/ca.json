@@ -233,6 +233,8 @@
   "shop.cart.psp_checkout_in_progress": "Teniu un pagament pendent. Completeu-lo o espereu que expiri abans de modificar la cistella.",
   "shop.cart.include": "Incloure en la comanda",
   "shop.cart.request_installation": "Sol·licitar instal·lació",
+  "shop.cart.installation_cta_off_subtitle": "Afegeix un servei d'instal·lació professional.",
+  "shop.cart.installation_cta_on_subtitle": "Servei d'instal·lació seleccionat.",
   "shop.cart.installation_quote_hint": "Instal·lació: tarifes per franges fins a 1.000 € de productes; per sobre, pressupost personalitzat.",
   "shop.cart.installation_quote_only_hint": "Amb productes per sobre de 1.000 € (sense enviament ni instal·lació), l’equip prepararà un pressupost d’instal·lació i et contactarà per correu.",
   "shop.cart.installation_tiers_hint": "Tarifes segons total de productes (sense enviament ni instal·lació): fins a 250 € → 90 €; 251–500 € → 120 €; 501–1.000 € → 180 €. Per sobre de 1.000 € cal pressupost.",

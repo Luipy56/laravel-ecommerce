@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.69] - 2026-12-14
+
+### Changed
+- **Cart installation CTA (proposal match):** Dark inset card with wrench icon · title/subtitle · switch. Off: quiet border + neutral wrench + off subtitle. On: brand orange→rust gradient border and switch track, brand wrench, “selected” subtitle. Info **i** kept beside the title; same `installation_requested` API. New i18n keys ca/es/en.
+
 ## [0.2.68] - 2026-12-14
 
 ### Changed

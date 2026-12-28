@@ -73,6 +73,8 @@ export default function AdminProductShowPage() {
         <div className="card-body">
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div><dt className="text-sm text-base-content/70">{t('admin.products.category')}</dt><dd>{product.category?.name}</dd></div>
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.brand')}</dt><dd>{product.brand?.name}</dd></div>
+            <div><dt className="text-sm text-base-content/70">{t('admin.products.model')}</dt><dd>{product.model}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.code')}</dt><dd>{product.code}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.name')}</dt><dd>{product.name}</dd></div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.description')}</dt><dd>{product.description}</dd></div>
@@ -104,6 +106,12 @@ export default function AdminProductShowPage() {
               </dd>
             </div>
             <div><dt className="text-sm text-base-content/70">{t('admin.products.contains_keys')}</dt><dd>{product.contains_keys ? t('common.yes') : t('common.no')}</dd></div>
+            {product.contains_keys && (
+              <div>
+                <dt className="text-sm text-base-content/70">{t('admin.products.included_keys_count')}</dt>
+                <dd>{product.included_keys_count != null ? product.included_keys_count : ''}</dd>
+              </div>
+            )}
             <div><dt className="text-sm text-base-content/70">{t('admin.products.is_extra_keys_available')}</dt><dd>{product.is_extra_keys_available ? t('common.yes') : t('common.no')}</dd></div>
             {product.is_extra_keys_available && <div><dt className="text-sm text-base-content/70">{t('admin.products.extra_key_unit_price')} (€)</dt><dd>{product.extra_key_unit_price != null ? Number(product.extra_key_unit_price).toFixed(2) : ''}</dd></div>}
             {product.is_extra_keys_available && !product.contains_keys && (

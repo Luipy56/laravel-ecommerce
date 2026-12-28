@@ -24,6 +24,12 @@ export const ADMIN_INDEX_COLUMN_REGISTRY = {
     { id: 'name', labelKey: 'admin.products.name' },
     { id: 'is_active', labelKey: 'admin.products.is_active' },
   ],
+  brands: [
+    { id: 'id', labelKey: 'admin.common.column_id' },
+    { id: 'code', labelKey: 'admin.products.code' },
+    { id: 'name', labelKey: 'admin.products.name' },
+    { id: 'is_active', labelKey: 'admin.products.is_active' },
+  ],
   clients: [
     { id: 'id', labelKey: 'admin.common.column_id' },
     { id: 'email', labelKey: 'admin.clients.email' },
@@ -97,6 +103,7 @@ export const ADMIN_INDEX_COLUMN_REGISTRY = {
 export const ADMIN_INDEX_TABLE_ORDER = [
   'products',
   'categories',
+  'brands',
   'clients',
   'variant_groups',
   'orders',
@@ -110,6 +117,7 @@ export const ADMIN_INDEX_TABLE_ORDER = [
 export const ADMIN_INDEX_TABLE_META = {
   products: { titleKey: 'admin.products.title' },
   categories: { titleKey: 'admin.categories.title' },
+  brands: { titleKey: 'admin.brands.title' },
   clients: { titleKey: 'admin.clients.title' },
   variant_groups: { titleKey: 'admin.variant_groups.title' },
   orders: { titleKey: 'admin.orders.title' },

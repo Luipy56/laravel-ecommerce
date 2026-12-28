@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AdminAboutController;
 use App\Http\Controllers\Api\AdminAdminController;
 use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\AdminBrandController;
 use App\Http\Controllers\Api\AdminCategoryController;
 use App\Http\Controllers\Api\AdminChatController;
 use App\Http\Controllers\Api\AdminClientController;
@@ -191,6 +192,7 @@ Route::middleware(['auth:admin'])->prefix('admin')->group(function () {
     Route::post('data-explorer/aggregate', [AdminDataExplorerController::class, 'aggregate'])->middleware('throttle:20,1');
     Route::apiResource('faqs', AdminFaqController::class);
     Route::apiResource('categories', AdminCategoryController::class);
+    Route::apiResource('brands', AdminBrandController::class);
     Route::get('feature-names', [AdminFeatureNameController::class, 'index']);
     Route::get('feature-names-with-features', [AdminFeatureNameController::class, 'indexWithFeatures']);
     Route::post('feature-names', [AdminFeatureNameController::class, 'store']);
@@ -206,9 +208,11 @@ Route::middleware(['auth:admin'])->prefix('admin')->group(function () {
     Route::patch('features/{feature}/toggle', [AdminFeatureController::class, 'toggle']);
     Route::apiResource('products', AdminProductController::class);
     Route::post('products/{product}/images', [AdminProductController::class, 'storeImages']);
+    Route::put('products/{product}/images/reorder', [AdminProductController::class, 'reorderImages']);
     Route::delete('products/{product}/images/{productImage}', [AdminProductController::class, 'destroyImage']);
     Route::apiResource('packs', AdminPackController::class);
     Route::post('packs/{pack}/images', [AdminPackController::class, 'storeImages']);
+    Route::put('packs/{pack}/images/reorder', [AdminPackController::class, 'reorderImages']);
     Route::delete('packs/{pack}/images/{packImage}', [AdminPackController::class, 'destroyImage']);
     Route::apiResource('variant-groups', AdminVariantGroupController::class);
     Route::get('clients', [AdminClientController::class, 'index']);

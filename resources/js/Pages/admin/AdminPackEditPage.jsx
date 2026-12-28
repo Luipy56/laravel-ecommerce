@@ -116,6 +116,36 @@ export default function AdminPackEditPage() {
     }
   };
 
+  const handleReorderImages = async (imageIds) => {
+    if (!imageIds?.length) return;
+    setSubmitError('');
+    const previousImages = pack?.images ?? [];
+    setPack((p) => ({
+      ...p,
+      images: imageIds
+        .map((imageId) => (p.images || []).find((img) => img.id === imageId))
+        .filter(Boolean),
+    }));
+    setImagesLoading(true);
+    try {
+      const { data } = await api.put(`admin/packs/${id}/images/reorder`, {
+        image_ids: imageIds,
+      });
+      if (data.success) {
+        setPack(data.data);
+      } else {
+        setPack((p) => ({ ...p, images: previousImages }));
+        setSubmitError(data.message || t('common.error'));
+      }
+    } catch (err) {
+      setPack((p) => ({ ...p, images: previousImages }));
+      if (err.response?.status === 401) navigate('/admin/login');
+      else setSubmitError(err.response?.data?.message || t('common.error'));
+    } finally {
+      setImagesLoading(false);
+    }
+  };
+
   if (loadError) {
     return (
       <div className="space-y-4">
@@ -154,6 +184,7 @@ export default function AdminPackEditPage() {
             onSubmit={handleSubmit}
             onAddImages={handleAddImages}
             onRemoveImage={handleRemoveImage}
+            onReorderImages={handleReorderImages}
             loading={loading}
             imagesLoading={imagesLoading}
             error={submitError}

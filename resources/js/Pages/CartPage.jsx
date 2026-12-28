@@ -6,6 +6,8 @@ import PageTitle from '../components/PageTitle';
 import KeyColorSelect from '../components/KeyColorSelect';
 import DoorHandPicker, { PackDoorHandPickers } from '../components/DoorHandPicker';
 import { trackViewCart } from '../analytics';
+import { IconWrench } from '../components/icons';
+import './CartPage.scss';
 
 function lineInvolvesKeys(line) {
   return !!line.product?.contains_keys || !!line.pack?.contains_keys;
@@ -511,32 +513,6 @@ export default function CartPage() {
         <PageTitle className="mb-0">{t('shop.cart')}</PageTitle>
       </div>
 
-      <div className="card mb-4 rounded-2xl border border-base-300 bg-base-100 p-4 shadow">
-        <label className="flex min-w-0 max-w-full cursor-pointer flex-wrap items-center gap-3">
-          <input
-            type="checkbox"
-            className="checkbox checkbox-primary checkbox-sm shrink-0"
-            checked={!!cart.installation_requested}
-            onChange={onInstallationChange}
-            disabled={installSaving}
-            aria-label={t('shop.cart.request_installation')}
-          />
-          <span className="min-w-0 max-w-full flex-1 font-medium">{t('shop.cart.request_installation')}</span>
-          <span
-            className="tooltip tooltip-bottom inline-block max-w-full shrink-0 whitespace-normal text-left"
-            data-tip={installationTooltip}
-          >
-            <button
-              type="button"
-              className="btn btn-ghost btn-xs btn-circle font-serif italic"
-              aria-label={installationTooltip}
-            >
-              i
-            </button>
-          </span>
-        </label>
-      </div>
-
       <div className="card overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow">
         <div className="md:hidden">
           {cart.lines.map((line) => (
@@ -597,35 +573,107 @@ export default function CartPage() {
           </table>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-center sm:justify-end items-stretch sm:items-end gap-4 p-4 bg-base-100 border-t border-base-300">
-          <div className="text-sm sm:text-end space-y-1">
-            <p className="m-0 text-base-content/80">
-              <span className="font-medium text-base-content">{t('shop.subtotal')}:</span>{' '}
-              <span className="tabular-nums">{Number(cart.total).toFixed(2)} €</span>
-            </p>
-            <p className="m-0 text-base-content/80">
-              <span className="font-medium text-base-content">{t('shop.shipping_flat')}:</span>{' '}
-              <span className="tabular-nums">{shipFlatCart.toFixed(2)} €</span>
-            </p>
-            {installationFeeCart > 0 ? (
-              <p className="m-0 text-base-content/80">
-                <span className="font-medium text-base-content">{t('shop.order.installation_fee')}:</span>{' '}
-                <span className="tabular-nums">{installationFeeCart.toFixed(2)} €</span>
-              </p>
-            ) : null}
-            <p className="m-0 text-lg font-bold text-primary">
-              <span className="font-semibold text-base-content">
-                {installationFeeCart > 0 ? t('checkout.total_due_estimate') : t('shop.total_with_shipping')}:
-              </span>{' '}
-              <span className="tabular-nums">
-                {(installationFeeCart > 0 ? cartGrandTotal : Number(cart.total_with_shipping ?? cart.total + shipFlatCart)).toFixed(2)} €
+        <div className="flex flex-col gap-4 border-t border-base-300 bg-base-100 p-4 sm:flex-row sm:items-end sm:justify-between">
+          <label
+            className={[
+              'cart-install-cta sm:shrink-0',
+              cart.installation_requested ? 'cart-install-cta--on' : '',
+              installSaving ? 'cart-install-cta--saving' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <input
+              type="checkbox"
+              className="cart-install-cta__input"
+              role="switch"
+              checked={!!cart.installation_requested}
+              onChange={onInstallationChange}
+              disabled={installSaving}
+              aria-checked={!!cart.installation_requested}
+              aria-label={t('shop.cart.request_installation')}
+              aria-describedby="cart-install-cta-subtitle"
+            />
+            <span className="cart-install-cta__icon" aria-hidden="true">
+              <svg width={0} height={0} className="absolute" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="cart-install-wrench-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f75211" />
+                    <stop offset="100%" stopColor="#8b2400" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <IconWrench
+                className="cart-install-cta__wrench"
+                strokeWidth={2}
+                stroke={cart.installation_requested ? 'url(#cart-install-wrench-grad)' : 'currentColor'}
+              />
+            </span>
+            <span className="cart-install-cta__body">
+              <span className="cart-install-cta__title-row">
+                <span className="cart-install-cta__title">{t('shop.cart.request_installation')}</span>
+                <span
+                  className="cart-install-cta__info tooltip tooltip-top sm:tooltip-right"
+                  data-tip={installationTooltip}
+                >
+                  <button
+                    type="button"
+                    className="cart-install-cta__info-btn"
+                    aria-label={installationTooltip}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    i
+                  </button>
+                </span>
               </span>
-            </p>
-          </div>
-          <div className="flex gap-2 justify-center sm:justify-end sm:items-end">
-            <Link to="/checkout" className="btn btn-brand-gradient">
-              {t('shop.checkout')}
-            </Link>
+              <span id="cart-install-cta-subtitle" className="cart-install-cta__subtitle">
+                {cart.installation_requested
+                  ? t('shop.cart.installation_cta_on_subtitle')
+                  : t('shop.cart.installation_cta_off_subtitle')}
+              </span>
+            </span>
+            <span className="cart-install-cta__switch" aria-hidden="true">
+              <span className="cart-install-cta__thumb" />
+            </span>
+          </label>
+
+          <div className="flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-end sm:justify-end">
+            <div className="space-y-1 text-sm sm:text-end">
+              <p className="m-0 text-base-content/80">
+                <span className="font-medium text-base-content">{t('shop.subtotal')}:</span>{' '}
+                <span className="tabular-nums">{Number(cart.total).toFixed(2)} €</span>
+              </p>
+              <p className="m-0 text-base-content/80">
+                <span className="font-medium text-base-content">{t('shop.shipping_flat')}:</span>{' '}
+                <span className="tabular-nums">{shipFlatCart.toFixed(2)} €</span>
+              </p>
+              {installationFeeCart > 0 ? (
+                <p className="m-0 text-base-content/80">
+                  <span className="font-medium text-base-content">{t('shop.order.installation_fee')}:</span>{' '}
+                  <span className="tabular-nums">{installationFeeCart.toFixed(2)} €</span>
+                </p>
+              ) : null}
+              <p className="m-0 text-lg font-bold text-primary">
+                <span className="font-semibold text-base-content">
+                  {installationFeeCart > 0 ? t('checkout.total_due_estimate') : t('shop.total_with_shipping')}:
+                </span>{' '}
+                <span className="tabular-nums">
+                  {(installationFeeCart > 0
+                    ? cartGrandTotal
+                    : Number(cart.total_with_shipping ?? cart.total + shipFlatCart)
+                  ).toFixed(2)}{' '}
+                  €
+                </span>
+              </p>
+            </div>
+            <div className="flex justify-center gap-2 sm:items-end sm:justify-end">
+              <Link to="/checkout" className="btn btn-brand-gradient">
+                {t('shop.checkout')}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

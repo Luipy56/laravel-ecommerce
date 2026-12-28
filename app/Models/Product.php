@@ -25,6 +25,8 @@ class Product extends Model
 
     protected $fillable = [
         'category_id',
+        'brand_id',
+        'model',
         'variant_group_id',
         'code',
         'price',
@@ -36,6 +38,7 @@ class Product extends Model
         'security_level',
         'competitor_url',
         'contains_keys',
+        'included_keys_count',
         'is_extra_keys_available',
         'extra_key_unit_price',
         'requires_door_hand',
@@ -122,6 +125,7 @@ class Product extends Model
             'is_double_clutch' => 'boolean',
             'has_card' => 'boolean',
             'contains_keys' => 'boolean',
+            'included_keys_count' => 'integer',
             'is_extra_keys_available' => 'boolean',
             'requires_door_hand' => 'boolean',
             'is_featured' => 'boolean',
@@ -138,6 +142,11 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'category_id');
+    }
+
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
     }
 
     public function variantGroup(): BelongsTo

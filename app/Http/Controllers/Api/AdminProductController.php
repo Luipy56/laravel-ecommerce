@@ -11,13 +11,14 @@ use App\Support\CatalogLocale;
 use App\Support\CatalogTranslationSync;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AdminProductController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
         $perPage = max(1, min(100, (int) $request->get('per_page', 20)));
-        $query = Product::query()->with(['category.translations', 'translations'])->orderByTranslatedName();
+        $query = Product::query()->with(['category.translations', 'brand.translations', 'translations'])->orderByTranslatedName();
 
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->get('category_id'));
@@ -60,9 +61,17 @@ class AdminProductController extends Controller
         if ($request->input('discount_percent') === '' || $request->input('discount_percent') === null) {
             $request->merge(['discount_percent' => null]);
         }
+        if ($request->input('brand_id') === '' || $request->input('brand_id') === null) {
+            $request->merge(['brand_id' => null]);
+        }
+        if ($request->input('model') === '') {
+            $request->merge(['model' => null]);
+        }
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:product_categories,id'],
+            'brand_id' => ['nullable', 'exists:brands,id'],
+            'model' => ['nullable', 'string', 'max:255'],
             'variant_group_id' => ['nullable', 'exists:product_variant_groups,id'],
             'code' => ['nullable', 'string', 'max:50', 'unique:products,code'],
             'name' => ['required', 'string', 'max:255'],
@@ -78,6 +87,13 @@ class AdminProductController extends Controller
             'security_level' => ['nullable', 'string', 'in:standard,high,very_high'],
             'competitor_url' => ['nullable', 'string', 'max:2048', 'url'],
             'contains_keys' => ['boolean'],
+            'included_keys_count' => [
+                Rule::requiredIf(fn () => $request->boolean('contains_keys')),
+                'nullable',
+                'integer',
+                'min:1',
+                'max:65535',
+            ],
             'is_extra_keys_available' => ['boolean'],
             'extra_key_unit_price' => ['nullable', 'numeric', 'min:0'],
             'requires_door_hand' => ['boolean'],
@@ -92,10 +108,13 @@ class AdminProductController extends Controller
             'images.*' => ['file', 'image', 'max:10240'],
         ]);
 
+        $validated = $this->normalizeIncludedKeysCount($validated);
+
         $defaults = [
             'is_double_clutch' => false,
             'has_card' => false,
             'contains_keys' => false,
+            'included_keys_count' => null,
             'is_extra_keys_available' => false,
             'requires_door_hand' => false,
             'is_featured' => false,
@@ -126,7 +145,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ], 201);
     }
 
@@ -141,7 +160,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 
@@ -153,6 +172,51 @@ class AdminProductController extends Controller
         $productImage->update(['is_active' => false]);
 
         return response()->json(['success' => true]);
+    }
+
+    /**
+     * Persist gallery order. First id becomes sort_order 1 (primary / storefront first).
+     */
+    public function reorderImages(Request $request, Product $product): JsonResponse
+    {
+        $validated = $request->validate([
+            'image_ids' => ['required', 'array', 'min:1'],
+            'image_ids.*' => ['integer', 'distinct'],
+        ]);
+
+        $activeIds = ProductImage::query()
+            ->where('product_id', $product->id)
+            ->where('is_active', true)
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->sort()
+            ->values()
+            ->all();
+
+        $requested = collect($validated['image_ids'])->map(fn ($id) => (int) $id)->values()->all();
+        $sortedRequested = collect($requested)->sort()->values()->all();
+
+        if ($sortedRequested !== $activeIds) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid image_ids for this product.',
+                'errors' => [
+                    'image_ids' => ['Must list every active image for this product exactly once.'],
+                ],
+            ], 422);
+        }
+
+        foreach ($requested as $index => $imageId) {
+            ProductImage::query()
+                ->where('id', $imageId)
+                ->where('product_id', $product->id)
+                ->update(['sort_order' => $index + 1]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => new AdminProductResource($product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+        ]);
     }
 
     private function storeProductImages(Product $product, array $files): void
@@ -174,6 +238,23 @@ class AdminProductController extends Controller
         }
     }
 
+    /**
+     * When contains_keys is off, force included_keys_count to null.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
+    private function normalizeIncludedKeysCount(array $validated): array
+    {
+        if (! ($validated['contains_keys'] ?? false)) {
+            $validated['included_keys_count'] = null;
+        } elseif (array_key_exists('included_keys_count', $validated) && $validated['included_keys_count'] !== null) {
+            $validated['included_keys_count'] = (int) $validated['included_keys_count'];
+        }
+
+        return $validated;
+    }
+
     /** @param  list<int|string>  $ids */
     private function syncKeyColorIds(Product $product, array $ids): void
     {
@@ -188,7 +269,7 @@ class AdminProductController extends Controller
 
     public function show(Product $product): JsonResponse
     {
-        $product->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images']);
+        $product->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images']);
 
         return response()->json([
             'success' => true,
@@ -207,9 +288,17 @@ class AdminProductController extends Controller
         if ($request->input('discount_percent') === '' || $request->input('discount_percent') === null) {
             $request->merge(['discount_percent' => null]);
         }
+        if ($request->input('brand_id') === '' || $request->input('brand_id') === null) {
+            $request->merge(['brand_id' => null]);
+        }
+        if ($request->input('model') === '') {
+            $request->merge(['model' => null]);
+        }
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:product_categories,id'],
+            'brand_id' => ['nullable', 'exists:brands,id'],
+            'model' => ['nullable', 'string', 'max:255'],
             'variant_group_id' => ['nullable', 'exists:product_variant_groups,id'],
             'code' => ['nullable', 'string', 'max:50', 'unique:products,code,'.$product->id],
             'name' => ['required', 'string', 'max:255'],
@@ -225,6 +314,13 @@ class AdminProductController extends Controller
             'security_level' => ['nullable', 'string', 'in:standard,high,very_high'],
             'competitor_url' => ['nullable', 'string', 'max:2048', 'url'],
             'contains_keys' => ['boolean'],
+            'included_keys_count' => [
+                Rule::requiredIf(fn () => $request->boolean('contains_keys')),
+                'nullable',
+                'integer',
+                'min:1',
+                'max:65535',
+            ],
             'is_extra_keys_available' => ['boolean'],
             'extra_key_unit_price' => ['nullable', 'numeric', 'min:0'],
             'requires_door_hand' => ['boolean'],
@@ -236,6 +332,8 @@ class AdminProductController extends Controller
             'key_color_ids' => ['nullable', 'array'],
             'key_color_ids.*' => ['integer', 'exists:key_colors,id'],
         ]);
+
+        $validated = $this->normalizeIncludedKeysCount($validated);
 
         $product->update(collect($validated)->except(['feature_ids', 'key_color_ids', 'name', 'description', 'translations'])->all());
         $byLocale = ['ca' => ['name' => $validated['name'], 'description' => $validated['description'] ?? null]];
@@ -252,7 +350,7 @@ class AdminProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
+            'data' => new AdminProductResource($product->fresh()->load(['category.translations', 'brand.translations', 'features.featureName.translations', 'keyColors.translations', 'translations', 'images'])),
         ]);
     }
 

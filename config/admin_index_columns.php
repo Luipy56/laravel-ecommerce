@@ -9,6 +9,7 @@
 return [
     'products' => ['id', 'code', 'name', 'category', 'price', 'discount_percent', 'stock', 'is_featured', 'is_trending', 'is_active'],
     'categories' => ['id', 'code', 'name', 'is_active'],
+    'brands' => ['id', 'code', 'name', 'is_active'],
     'clients' => ['id', 'email', 'type', 'identification', 'primary_contact', 'contacts_count', 'addresses_count', 'is_active'],
     'variant_groups' => ['id', 'group_label', 'products_in_group'],
     'orders' => [

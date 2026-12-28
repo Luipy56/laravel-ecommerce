@@ -13,6 +13,7 @@ export default function AdminProductEditPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [categories, setCategories] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [variantGroups, setVariantGroups] = useState([]);
   const [features, setFeatures] = useState([]);
   const [keyColors, setKeyColors] = useState([]);
@@ -39,6 +40,15 @@ export default function AdminProductEditPage() {
       if (data.success) setCategories(data.data || []);
     } catch {
       setCategories([]);
+    }
+  }, []);
+
+  const fetchBrands = useCallback(async () => {
+    try {
+      const { data } = await api.get('admin/brands', { params: { per_page: 500 } });
+      if (data.success) setBrands(data.data || []);
+    } catch {
+      setBrands([]);
     }
   }, []);
 
@@ -75,10 +85,11 @@ export default function AdminProductEditPage() {
 
   useEffect(() => {
     fetchCategories();
+    fetchBrands();
     fetchVariantGroups();
     fetchFeatures();
     fetchKeyColors();
-  }, [fetchCategories, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
+  }, [fetchCategories, fetchBrands, fetchVariantGroups, fetchFeatures, fetchKeyColors]);
 
   const handleSubmit = async (payload) => {
     setSubmitError('');
@@ -140,6 +151,35 @@ export default function AdminProductEditPage() {
     }
   };
 
+  const handleReorderImages = async (imageIds) => {
+    if (!imageIds?.length) return;
+    setSubmitError('');
+    const previousImages = product?.images ?? [];
+    setProduct((p) => ({
+      ...p,
+      images: imageIds
+        .map((imageId) => (p.images || []).find((img) => img.id === imageId))
+        .filter(Boolean),
+    }));
+    setImagesLoading(true);
+    try {
+      const { data } = await api.put(`admin/products/${id}/images/reorder`, {
+        image_ids: imageIds,
+      });
+      if (data.success) {
+        setProduct(data.data);
+      } else {
+        setProduct((p) => ({ ...p, images: previousImages }));
+        setSubmitError(data.message || t('common.error'));
+      }
+    } catch (err) {
+      setProduct((p) => ({ ...p, images: previousImages }));
+      setSubmitError(err.response?.data?.message || t('common.error'));
+    } finally {
+      setImagesLoading(false);
+    }
+  };
+
   if (loadError) {
     return (
       <div className="space-y-4">
@@ -174,12 +214,14 @@ export default function AdminProductEditPage() {
           <AdminProductForm
             product={product}
             categories={categories}
+            brands={brands}
             variantGroups={variantGroups}
             features={features}
             keyColors={keyColors}
             onSubmit={handleSubmit}
             onAddImages={handleAddImages}
             onRemoveImage={handleRemoveImage}
+            onReorderImages={handleReorderImages}
             loading={loading}
             imagesLoading={imagesLoading}
             error={submitError}

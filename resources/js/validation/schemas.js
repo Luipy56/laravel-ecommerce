@@ -185,6 +185,8 @@ const adminProductLocaleSliceSchema = z.object({
 /** Validates API payload built in AdminProductForm before submit. */
 export const adminProductPayloadSchema = z.object({
   category_id: z.number().int().positive({ message: 'validation.invalid' }),
+  brand_id: z.number().int().positive().nullable(),
+  model: z.string().max(255).nullable(),
   variant_group_id: z.number().int().positive().nullable(),
   code: z.string().max(50).nullable(),
   name: z.string().trim().min(1, { message: 'validation.required' }).max(255),
@@ -203,6 +205,7 @@ export const adminProductPayloadSchema = z.object({
   security_level: z.union([securityLevels, z.null()]),
   competitor_url: z.union([z.null(), z.string().url({ message: 'validation.url' }).max(2048)]),
   contains_keys: z.boolean(),
+  included_keys_count: z.number().int().min(1).nullable(),
   is_extra_keys_available: z.boolean(),
   extra_key_unit_price: z.number().finite().min(0).nullable(),
   requires_door_hand: z.boolean(),
@@ -211,4 +214,12 @@ export const adminProductPayloadSchema = z.object({
   is_active: z.boolean(),
   feature_ids: z.array(z.number().int()),
   key_color_ids: z.array(z.number().int()),
+}).superRefine((data, ctx) => {
+  if (data.contains_keys && (data.included_keys_count == null || data.included_keys_count < 1)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'validation.required',
+      path: ['included_keys_count'],
+    });
+  }
 });

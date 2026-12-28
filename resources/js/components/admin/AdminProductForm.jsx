@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { scrollWindowToTopOnFormError } from '../../lib/formScroll';
 import { adminProductPayloadSchema, parseWithZod } from '../../validation';
+import AdminSortableImageGrid from './AdminSortableImageGrid';
 
 const emptyLocaleSlice = () => ({ name: '', description: '' });
 
 const defaultProduct = {
   category_id: '',
+  brand_id: '',
+  model: '',
   variant_group_id: '',
   code: '',
   name: '',
@@ -23,6 +26,7 @@ const defaultProduct = {
   security_level: '',
   competitor_url: '',
   contains_keys: false,
+  included_keys_count: '',
   is_extra_keys_available: false,
   extra_key_unit_price: '',
   requires_door_hand: false,
@@ -47,12 +51,14 @@ const MAX_IMAGE_SIZE_MB = 10;
 export default function AdminProductForm({
   product = null,
   categories = [],
+  brands = [],
   variantGroups = [],
   features = [],
   keyColors = [],
   onSubmit,
   onAddImages = null,
   onRemoveImage = null,
+  onReorderImages = null,
   loading = false,
   imagesLoading = false,
   error = '',
@@ -65,6 +71,8 @@ export default function AdminProductForm({
       const en = tr.en || {};
       return {
         category_id: product.category_id ?? '',
+        brand_id: product.brand_id ?? '',
+        model: product.model ?? '',
         variant_group_id: product.variant_group_id ?? '',
         code: product.code ?? '',
         name: product.name ?? '',
@@ -83,6 +91,10 @@ export default function AdminProductForm({
         security_level: product.security_level ?? '',
         competitor_url: product.competitor_url ?? '',
         contains_keys: product.contains_keys ?? false,
+        included_keys_count:
+          product.included_keys_count != null && product.included_keys_count !== ''
+            ? String(product.included_keys_count)
+            : '',
         is_extra_keys_available: product.is_extra_keys_available ?? false,
         extra_key_unit_price: product.extra_key_unit_price ?? '',
         requires_door_hand: product.requires_door_hand ?? false,
@@ -96,7 +108,7 @@ export default function AdminProductForm({
   const [featureIds, setFeatureIds] = useState(() => (product?.features ?? []).map((f) => f.id) ?? []);
   const [keyColorIds, setKeyColorIds] = useState(() => (product?.key_colors ?? []).map((c) => c.id) ?? []);
   const [featuresExpanded, setFeaturesExpanded] = useState({});
-  const [featuresSectionOpen, setFeaturesSectionOpen] = useState(false);
+  const [featuresSectionOpen, setFeaturesSectionOpen] = useState(true);
   const [pendingFiles, setPendingFiles] = useState([]);
   const [clientError, setClientError] = useState('');
 
@@ -150,6 +162,8 @@ export default function AdminProductForm({
     setClientError('');
     const payload = {
       category_id: Number(form.category_id),
+      brand_id: form.brand_id ? Number(form.brand_id) : null,
+      model: form.model?.trim() ? form.model.trim() : null,
       variant_group_id: form.variant_group_id ? Number(form.variant_group_id) : null,
       code: form.code || null,
       name: form.name,
@@ -175,6 +189,11 @@ export default function AdminProductForm({
       security_level: form.security_level || null,
       competitor_url: form.competitor_url?.trim() ? form.competitor_url.trim() : null,
       contains_keys: !!form.contains_keys,
+      included_keys_count: form.contains_keys
+        ? form.included_keys_count !== '' && form.included_keys_count != null
+          ? Number(form.included_keys_count)
+          : null
+        : null,
       is_extra_keys_available: !!form.is_extra_keys_available,
       extra_key_unit_price: form.extra_key_unit_price !== '' ? Number(form.extra_key_unit_price) : null,
       requires_door_hand: !!form.requires_door_hand,
@@ -220,6 +239,32 @@ export default function AdminProductForm({
               </option>
             ))}
           </select>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{t('admin.products.brand')}</span>
+          <select
+            className="select select-bordered w-full"
+            value={form.brand_id}
+            onChange={(e) => update('brand_id', e.target.value)}
+            aria-label={t('admin.products.brand')}
+          >
+            <option value="">{t('admin.products.brand_none')}</option>
+            {brands.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{t('admin.products.model')}</span>
+          <input
+            type="text"
+            className="input input-bordered w-full"
+            value={form.model}
+            onChange={(e) => update('model', e.target.value)}
+            aria-label={t('admin.products.model')}
+          />
         </label>
         <label className="form-field">
           <span className="form-label">{t('admin.products.code')}</span>
@@ -445,49 +490,28 @@ export default function AdminProductForm({
         <span className="form-label">{t('admin.products.images')}</span>
         <div className="space-y-3 rounded-box border border-base-300 bg-base-200/50 p-4">
           {product?.images?.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {product.images.map((img) => (
-                <div key={img.id} className="relative group">
-                  <img
-                    src={img.url}
-                    alt={t('admin.products.thumbnail_alt')}
-                    className="size-20 object-cover rounded-lg border border-base-300"
-                  />
-                  {onRemoveImage && (
-                    <button
-                      type="button"
-                      className="btn btn-error btn-xs btn-circle absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                      onClick={() => onRemoveImage(img.id)}
-                      disabled={imagesLoading}
-                      aria-label={t('admin.products.remove_image')}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+            <AdminSortableImageGrid
+              images={product.images}
+              onReorderImages={onReorderImages}
+              onRemoveImage={onRemoveImage}
+              disabled={imagesLoading}
+              thumbnailAlt={t('admin.products.thumbnail_alt')}
+              dragLabel={t('admin.products.image_drag_handle')}
+              removeLabel={t('admin.products.remove_image')}
+              reorderHint={t('admin.products.images_reorder_hint')}
+            />
           )}
           {!product && pendingFiles.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {pendingFiles.map((file, i) => (
-                <div key={i} className="relative group">
-                  <img
-                    src={URL.createObjectURL(file)}
-                    alt={t('admin.products.thumbnail_pending_alt')}
-                    className="size-20 object-cover rounded-lg border border-base-300"
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-error btn-xs btn-circle absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                    onClick={() => removePendingFile(i)}
-                    aria-label={t('admin.products.remove_image')}
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-            </div>
+            <AdminSortableImageGrid
+              pendingFiles={pendingFiles}
+              onReorderPending={setPendingFiles}
+              onRemovePending={removePendingFile}
+              disabled={imagesLoading}
+              pendingAlt={t('admin.products.thumbnail_pending_alt')}
+              dragLabel={t('admin.products.image_drag_handle')}
+              removeLabel={t('admin.products.remove_image')}
+              reorderHint={t('admin.products.images_reorder_hint')}
+            />
           )}
           <label className="cursor-pointer block">
               <input
@@ -597,10 +621,36 @@ export default function AdminProductForm({
             type="checkbox"
             className="checkbox checkbox-sm"
             checked={form.contains_keys}
-            onChange={(e) => update('contains_keys', e.target.checked)}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              setClientError('');
+              setForm((prev) => ({
+                ...prev,
+                contains_keys: checked,
+                included_keys_count: checked ? prev.included_keys_count : '',
+              }));
+            }}
           />
           <span className="label-text">{t('admin.products.contains_keys')}</span>
         </div>
+        {form.contains_keys && (
+          <label className="form-field max-w-xs">
+            <span className="form-label">{t('admin.products.included_keys_count')}</span>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              required
+              className="input input-bordered w-full"
+              value={form.included_keys_count}
+              onChange={(e) => update('included_keys_count', e.target.value)}
+              aria-label={t('admin.products.included_keys_count')}
+            />
+            {form.included_keys_count === '' && (
+              <p className="text-sm text-warning mt-1">{t('admin.products.included_keys_count_required')}</p>
+            )}
+          </label>
+        )}
         <div className="label cursor-pointer gap-2">
           <input
             type="checkbox"

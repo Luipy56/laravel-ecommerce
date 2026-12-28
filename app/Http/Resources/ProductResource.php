@@ -17,6 +17,7 @@ class ProductResource extends JsonResource
         return [
             'id' => $this->id,
             'code' => $this->code,
+            'model' => $this->model,
             'name' => $this->name,
             'description' => $this->description,
             'price' => $effective,
@@ -29,6 +30,7 @@ class ProductResource extends JsonResource
             'security_level' => $this->security_level,
             'competitor_url' => $this->competitor_url,
             'contains_keys' => (bool) $this->contains_keys,
+            'included_keys_count' => $this->included_keys_count !== null ? (int) $this->included_keys_count : null,
             'is_extra_keys_available' => (bool) $this->is_extra_keys_available,
             'extra_key_unit_price' => $this->extra_key_unit_price ? (float) $this->extra_key_unit_price : null,
             'requires_door_hand' => (bool) $this->requires_door_hand,
@@ -38,6 +40,11 @@ class ProductResource extends JsonResource
                 'code' => $this->category->code,
                 'name' => $this->category->name,
             ]),
+            'brand' => $this->whenLoaded('brand', fn () => $this->brand ? [
+                'id' => $this->brand->id,
+                'code' => $this->brand->code,
+                'name' => $this->brand->name,
+            ] : null),
             'features' => $this->whenLoaded('features', fn () => $this->features->map(fn ($f) => [
                 'id' => $f->id,
                 'type' => $f->featureName?->name,

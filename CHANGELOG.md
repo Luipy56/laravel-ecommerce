@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.2.70] - 2026-12-14
+
+### Changed
+- **Cart installation CTA (light theme):** White/light card with dark title and muted subtitle so the control matches the light cart page. Off: soft grey border, neutral wrench, grey switch. On: brand orange→rust gradient border/icon/switch on the same light fill (no dark `#1c1c1e` inset). Layout and API unchanged.
+
+## [0.2.69] - 2026-12-14
+
+### Changed
+- **Cart installation CTA (proposal match):** Dark inset card with wrench icon · title/subtitle · switch. Off: quiet border + neutral wrench + off subtitle. On: brand orange→rust gradient border and switch track, brand wrench, “selected” subtitle. Info **i** kept beside the title; same `installation_requested` API. New i18n keys ca/es/en.
+
+## [0.2.68] - 2026-12-14
+
+### Changed
+- **Cart installation CTA polish:** Featured panel uses Serra brand gradient (`#f75211` → `#8b2400`) with a custom switch (check thumb when on). Soft wash when off; filled gradient + glow when on. Info **i** restyled for contrast; same toggle API behaviour and bottom-left placement.
+
+## [0.2.67] - 2026-12-14
+
+### Added
+- **Product brands + model:** First-class `brands` (+ translations) with admin CRUD (`/admin/brands`); `products.brand_id` and free-text `products.model`. Product form leads with category · brand · model · code. Storefront product detail meta line shows the four fields (` · ` separators, omit empties). Idempotent `brands:remap-from-features` (also after seed) copies feature `brand` values into brands and sets `brand_id`; feature `brand` kept. Additive migration only.
+
+## [0.2.66] - 2026-12-14
+
+### Changed
+- **Cart installation CTA:** Removed the thin top «Solicitar instalación» bar; large selectable panel now sits bottom-left of the cart card (left of totals/checkout). Info **i** tooltip moved into the panel; same `installation_requested` API behaviour.
+
+## [0.2.65] - 2026-12-14
+
+### Changed
+- **Admin product form:** «Características» / features collapse opens by default on create and edit (toggle still closes).
+
+## [0.2.64] - 2026-12-14
+
+### Changed
+- **autoagents:** Archived CLOSED task `included-keys-count` under `autoagents/tasks/done/2026/12/14/`; queued FEAT tasks for product brand/model special fields and cart installation CTA visual; added cart CTA mockup under `docs/ui-refs/`.
+
+## [0.2.63] - 2026-12-14
+
+### Added
+- **Admin image drag-reorder:** Product and pack edit forms support `@dnd-kit` drag-and-drop on gallery thumbnails. `PUT admin/products|packs/{id}/images/reorder` rewrites `sort_order` (first = primary). Pending create files reorder locally only. Hint strings ca/es/en.
+
+## [0.2.62] - 2026-12-14
+
+### Added
+- **Product included keys count:** Nullable `products.included_keys_count` when «Contiene llaves» (`contains_keys`) is on; admin requires integer ≥ 1, clears to null when unchecked. Exposed on admin/public product JSON; storefront detail and preview show “+ N keys” (ca/es/en). Additive migration only.
+
 ## [0.2.61] - 2026-12-09
 
 ### Fixed

@@ -194,9 +194,6 @@ def run_workflow() -> bool:
         if "agent:planned" in labels:
             print(f"  skip #{num} — agent:planned")
             continue
-        if "security-police" in labels or "security" in labels:
-            print(f"  skip #{num} — security report-only trial (no FEAT until operator authorizes auto-fix)")
-            continue
         path = create_task(details)
         bn = os.path.basename(path)
         print(f"  created: {bn}")

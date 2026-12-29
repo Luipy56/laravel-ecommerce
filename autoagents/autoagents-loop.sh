@@ -57,8 +57,6 @@ issue_labels_skip_001() {
   local labels="$1"
   [[ "$labels" == *"waiting for human validation"* ]] && return 0
   [[ "$labels" == *"agent:planned"* ]] && return 0
-  [[ "$labels" == *"security-police"* ]] && return 0
-  [[ ",${labels}," == *",security,"* ]] && return 0
   return 1
 }
 

@@ -8,4 +8,4 @@ Report-only trial. Stack is Laravel + React, not Satisfecho POS.
 - Dedupe: fingerprints in issue bodies and `seen-fingerprints.txt`. Open `security-police` issues do not stop the next hunt. Legacy hard-skip: `AGENT_016_SKIP_IF_OPEN=1`
 - Campaign slices: `scripts/security-police-campaign.sh` (client-idor, admin-authz, payments, tokens-uploads-mail)
 - New 016 issues always include `waiting for human validation` plus `security` and `security-police`
-- 001 / issue_checker skip `waiting for human validation`, `security`, and `security-police` until the operator authorizes auto-fix
+- 001 / issue_checker skip only `waiting for human validation` (plus `agent:planned` after intake). `security` / `security-police` do not block pickup.

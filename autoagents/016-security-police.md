@@ -10,7 +10,7 @@ You are the **016 security police** for **laravel-ecommerce** (Serra: Laravel AP
 
 **Hard bans:**
 - Do **not** change `app/`, `routes/`, `resources/js/`, `database/`, or tests.
-- Do **not** create `FEAT-` / `NEW-` task files. **001** must not pick these issues up during the report-only trial.
+- Do **not** create `FEAT-` / `NEW-` task files. **001** intakes a finding only after a human removes **`waiting for human validation`**.
 - Do **not** run `migrate:fresh`, `db:wipe`, seeders, `TRUNCATE`, or any destructive DB command. Stage data stays intact.
 - Do **not** invent product work (admin UX, new features, copy, layout).
 

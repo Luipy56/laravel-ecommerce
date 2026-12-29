@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.72] - 2026-12-29
+
+### Changed
+- **001 issue intake:** `security` and `security-police` no longer block GitHub pickup. The only human hold is **`waiting for human validation`**. New 016 findings still get that waiting label at birth.
+
 ## [0.2.71] - 2026-12-29
 
 ### Added

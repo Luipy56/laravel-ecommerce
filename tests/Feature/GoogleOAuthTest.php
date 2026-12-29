@@ -114,6 +114,29 @@ class GoogleOAuthTest extends TestCase
         Notification::assertSentTo($client, VerifyEmail::class);
     }
 
+    public function test_inactive_client_cannot_sign_in_with_google(): void
+    {
+        $email = 'inactive_google_'.uniqid('', true).'@ietf.org';
+        $client = Client::create([
+            'type' => 'person',
+            'login_email' => $email,
+            'password' => bcrypt('Password123!'),
+            'google_sub' => 'google-sub-inactive-'.uniqid('', true),
+            'is_active' => false,
+            'email_verified_at' => now(),
+        ]);
+
+        $this->fakeGoogleSocialiteUser((string) $client->google_sub, $email, true);
+
+        $this->post('/auth/google/redirect', []);
+        $response = $this->get('/auth/google/callback');
+
+        $response->assertRedirect();
+        $this->assertStringContainsString('oauth=error', $response->headers->get('Location'));
+        $this->assertStringContainsString('code=account_inactive', $response->headers->get('Location'));
+        $this->assertGuest('web');
+    }
+
     public function test_password_login_still_works_for_linked_account(): void
     {
         $email = 'linked_pw_'.uniqid('', true).'@ietf.org';

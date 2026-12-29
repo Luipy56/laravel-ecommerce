@@ -91,6 +91,7 @@
   "auth.google_oauth_provider_error": "No s'ha pogut completar l'inici de sessió amb Google. Torna-ho a provar.",
   "auth.google_oauth_session_expired": "La sessió de Google ha caducat. Torna a prémer «Continuar amb Google».",
   "auth.google_oauth_schema_outdated": "Falta actualitzar la base de dades. Contacta amb suport si persisteix després del desplegament.",
+  "auth.google_oauth_account_inactive": "Aquest compte està desactivat. Contacta amb la botiga si necessites accés.",
   "auth.profile_complete_title": "Completa el teu perfil",
   "auth.profile_complete_body": "Afegeix el telèfon i el codi postal al perfil per facilitar les comandes i el contacte.",
   "auth.profile_complete_cta": "Anar al perfil",

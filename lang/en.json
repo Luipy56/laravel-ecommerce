@@ -14,6 +14,7 @@
   "common.yes": "Yes",
   "common.no": "No",
   "auth.failed": "The credentials do not match.",
+  "auth.account_inactive": "This account is deactivated. Contact the shop if you need access.",
   "auth.google_password_required": "This account uses Google. Sign in with Google or set a password in your profile.",
   "auth.turnstile_failed": "Please complete the security check and try again.",
   "auth.google_oauth_success": "Signed in with Google.",

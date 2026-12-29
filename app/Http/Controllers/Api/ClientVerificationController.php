@@ -23,6 +23,10 @@ class ClientVerificationController extends Controller
             return self::failedRedirect('invalid');
         }
 
+        if (! $client->is_active) {
+            return self::failedRedirect('invalid');
+        }
+
         if ($client->hasVerifiedEmail()) {
             return $this->verifiedRedirect();
         }

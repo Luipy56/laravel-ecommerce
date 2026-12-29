@@ -13,7 +13,15 @@ class AuthenticateClientOrAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user('admin') !== null || $request->user() !== null) {
+        $client = $request->user();
+        if ($client !== null && isset($client->is_active)) {
+            $client->refresh();
+            if (! $client->is_active) {
+                $client = null;
+            }
+        }
+
+        if ($request->user('admin') !== null || $client !== null) {
             return $next($request);
         }
 

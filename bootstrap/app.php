@@ -21,12 +21,16 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(\App\Http\Middleware\SetApiLocaleFromAcceptLanguage::class);
+        $middleware->web(append: [
+            \App\Http\Middleware\EnsureClientIsActive::class,
+        ]);
         $middleware->validateCsrfTokens(except: [
             'api/*',
         ]);
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
             'client.verified' => \App\Http\Middleware\EnsureClientEmailVerified::class,
+            'client.active' => \App\Http\Middleware\EnsureClientIsActive::class,
             'auth.client_or_admin' => \App\Http\Middleware\AuthenticateClientOrAdmin::class,
         ]);
         $middleware->redirectGuestsTo(function (Request $request) {

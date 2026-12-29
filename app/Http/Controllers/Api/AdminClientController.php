@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\ClientAddress;
 use App\Models\ClientContact;
+use App\Services\Auth\ClientAccessRevocation;
 use App\Services\ClientAnonymizationService;
 use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
@@ -86,7 +87,7 @@ class AdminClientController extends Controller
         ]);
     }
 
-    public function update(Request $request, Client $client): JsonResponse
+    public function update(Request $request, Client $client, ClientAccessRevocation $revocation): JsonResponse
     {
         $validated = $request->validate([
             'type' => ['required', 'string', 'in:person,company'],
@@ -101,12 +102,18 @@ class AdminClientController extends Controller
             'is_active' => ['required', 'boolean'],
         ]);
 
+        $wasActive = (bool) $client->is_active;
+
         $client->update([
             'type' => $validated['type'],
             'identification' => $validated['identification'] ?? null,
             'login_email' => $validated['login_email'],
             'is_active' => $validated['is_active'],
         ]);
+
+        if ($wasActive && ! $validated['is_active']) {
+            $revocation->revoke($client->fresh());
+        }
 
         return response()->json([
             'success' => true,

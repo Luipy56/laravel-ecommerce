@@ -14,6 +14,7 @@
   "common.yes": "Sí",
   "common.no": "No",
   "auth.failed": "Les credencials no coincideixen amb els nostres registres.",
+  "auth.account_inactive": "Aquest compte està desactivat. Contacta amb la botiga si necessites accés.",
   "auth.google_password_required": "Aquest compte utilitza Google. Inicia sessió amb Google o defineix una contrasenya al perfil.",
   "auth.turnstile_failed": "Completa la comprovació de seguretat i torna-ho a provar.",
   "auth.google_oauth_success": "Sessió iniciada amb Google.",

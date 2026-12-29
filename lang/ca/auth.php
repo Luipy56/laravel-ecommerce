@@ -3,6 +3,7 @@
 return [
     'unauthenticated' => 'No autenticat.',
     'failed' => 'Aquestes credencials no coincideixen amb els nostres registres.',
+    'account_inactive' => 'Aquest compte està desactivat. Contacta amb la botiga si necessites accés.',
     'verify_email_required' => 'Has de verificar el teu correu electrònic abans de continuar.',
     'email_already_verified' => 'El teu correu ja està verificat.',
     'verification_link_sent' => 'T\'hem enviat un nou enllaç de verificació al teu correu.',

@@ -3,6 +3,7 @@
 return [
     'unauthenticated' => 'No autenticado.',
     'failed' => 'Estas credenciales no coinciden con nuestros registros.',
+    'account_inactive' => 'Esta cuenta está desactivada. Contacta con la tienda si necesitas acceso.',
     'verify_email_required' => 'Debes verificar tu correo electrónico antes de continuar.',
     'email_already_verified' => 'Tu correo ya está verificado.',
     'verification_link_sent' => 'Te hemos enviado un nuevo enlace de verificación a tu correo.',

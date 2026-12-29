@@ -10,6 +10,7 @@ const OAUTH_ERROR_KEYS = {
   sub_conflict: 'auth.google_oauth_sub_conflict',
   session_expired: 'auth.google_oauth_session_expired',
   schema_outdated: 'auth.google_oauth_schema_outdated',
+  account_inactive: 'auth.google_oauth_account_inactive',
   provider_error: 'auth.google_oauth_provider_error',
 };
 

@@ -3,8 +3,7 @@
 namespace App\Services;
 
 use App\Models\Client;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use App\Services\Auth\ClientAccessRevocation;
 use Illuminate\Support\Str;
 
 /**
@@ -56,24 +55,6 @@ class ClientAnonymizationService
             'address_note' => null,
         ]);
 
-        $this->invalidateDatabaseSessions($client->id);
-    }
-
-    /**
-     * Best-effort: remove database sessions for this user id.
-     * Note: sessions.user_id is shared by client and admin guards; collisions are rare.
-     */
-    private function invalidateDatabaseSessions(int $clientId): void
-    {
-        if (config('session.driver') !== 'database') {
-            return;
-        }
-
-        $table = config('session.table', 'sessions');
-        if (! Schema::hasTable($table)) {
-            return;
-        }
-
-        DB::table($table)->where('user_id', $clientId)->delete();
+        app(ClientAccessRevocation::class)->invalidateDatabaseSessions((int) $client->id);
     }
 }

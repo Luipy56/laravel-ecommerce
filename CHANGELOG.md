@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.73] - 2026-12-29
+
+### Fixed
+- **Inactive client access:** Deactivated storefront accounts can no longer sign in with password or Google, keep using an existing session, reset the password, or complete email verification. Admin deactivation rotates `remember_token` and drops matching database sessions. (#65)
+
 ## [0.2.72] - 2026-12-29
 
 ### Changed

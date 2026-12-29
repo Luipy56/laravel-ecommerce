@@ -52,6 +52,7 @@ class GoogleOAuthService
 
         if ($bySub) {
             $client = $bySub;
+            $this->assertClientIsActive($client);
             $this->ensureEmailMatches($client, $email);
             $this->applyEmailVerification($client, $emailVerified);
             $this->recordConsents($client, $acceptMarketing, $ip, $userAgent);
@@ -60,6 +61,8 @@ class GoogleOAuthService
         }
 
         if ($byEmail) {
+            $this->assertClientIsActive($byEmail);
+
             if (! $emailVerified) {
                 throw new GoogleOAuthException('email_not_verified');
             }
@@ -105,6 +108,13 @@ class GoogleOAuthService
 
             return $client;
         });
+    }
+
+    private function assertClientIsActive(Client $client): void
+    {
+        if (! $client->is_active) {
+            throw new GoogleOAuthException('account_inactive');
+        }
     }
 
     public function isProfileIncomplete(Client $client): bool

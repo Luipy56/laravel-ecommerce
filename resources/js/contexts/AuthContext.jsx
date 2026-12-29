@@ -25,6 +25,12 @@ export function AuthProvider({ children }) {
     return () => ac.abort();
   }, [loadUser]);
 
+  useEffect(() => {
+    const handleUnauthenticated = () => setUser(null);
+    window.addEventListener('serra:storefront-unauthenticated', handleUnauthenticated);
+    return () => window.removeEventListener('serra:storefront-unauthenticated', handleUnauthenticated);
+  }, []);
+
   const login = useCallback(async (loginEmail, password, remember = false) => {
     const { data } = await api.post('login', { login_email: loginEmail, password, remember });
     if (data.success) {

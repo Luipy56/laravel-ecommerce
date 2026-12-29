@@ -39,6 +39,19 @@ class AuthController extends Controller
             ], 422);
         }
 
+        $client = Auth::user();
+        if (! $client instanceof Client || ! $client->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return response()->json([
+                'success' => false,
+                'message' => __('auth.account_inactive'),
+                'errors' => ['login_email' => [__('auth.account_inactive')]],
+            ], 422);
+        }
+
         $request->session()->regenerate();
         $client = Auth::user();
         $client->load(['contacts' => fn ($q) => $q->where('is_primary', true)]);
@@ -201,6 +214,17 @@ class AuthController extends Controller
         }
 
         $client = $request->user();
+        if ($client instanceof Client) {
+            $client->refresh();
+        }
+        if (! $client instanceof Client || ! $client->is_active) {
+            Auth::logout();
+            if ($request->hasSession()) {
+                $request->session()->regenerateToken();
+            }
+
+            return response()->json(['success' => true, 'data' => null]);
+        }
         $client->load(['contacts' => fn ($q) => $q->where('is_primary', true), 'addresses']);
 
         $primary = $client->contacts->first();

@@ -131,7 +131,11 @@ api.interceptors.response.use(
     }
 
     if (status === 401) {
-      // Optional: trigger logout in auth context
+      const url = String(config?.url || '');
+      const isAdminApi = url.includes('admin/') || url.startsWith('admin');
+      if (!isAdminApi && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('serra:storefront-unauthenticated'));
+      }
     }
     return Promise.reject(err);
   }

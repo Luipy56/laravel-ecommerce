@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.71] - 2026-12-29
+
+### Added
+- **016 security police (report-only):** Weekly Laravel/React review on stage. Findings open public GitHub issues labeled `security`, `security-police`, and `waiting for human validation`. Mail and Discord `#project-serra` notify without an LLM. Fingerprint dedupe avoids re-filing the same defect. **001** does not intake those issues while the waiting label stays on.
+
+### Changed
+- **Autoagents idle git:** Ignore stray `/var/loop/` digests and treat 016 local stamps as non-committer noise so an idle loop does not ship version-only commits.
+
 ## [0.2.70] - 2026-12-14
 
 ### Changed

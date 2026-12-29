@@ -15,6 +15,9 @@ AGENT_LOOP_TMP="${AGENT_LOOP_TMP:-${SCRIPTDIR}/var/loop}"
 GH_REPO="${AGENT_GH_REPO:-Luipy56/laravel-ecommerce}"
 GIT_BRANCH="${AGENT_GIT_BRANCH:-autoagents}"
 LAST_REVIEW_FILE="${SCRIPTDIR}/001-gh-reviewer/time-of-last-review.txt"
+SECURITY_POLICE_PREFLIGHT="${REPO_ROOT}/scripts/security-police-preflight.sh"
+SECURITY_POLICE_NOTIFY="${REPO_ROOT}/scripts/security-police-notify.sh"
+SECURITY_STAMP_FILE="${SCRIPTDIR}/016-security-police/time-of-last-review.txt"
 ENV_FILE="${SCRIPTDIR}/.env"
 LARAVEL_LOG="${REPO_ROOT}/storage/logs/laravel.log"
 
@@ -48,6 +51,15 @@ _a=(); for _x in "$@"; do [[ "$_x" != "--dashboard" ]] && _a+=("$_x"); done; set
 
 have_cursor_agent() {
   command -v cursor-agent >/dev/null 2>&1
+}
+
+issue_labels_skip_001() {
+  local labels="$1"
+  [[ "$labels" == *"waiting for human validation"* ]] && return 0
+  [[ "$labels" == *"agent:planned"* ]] && return 0
+  [[ "$labels" == *"security-police"* ]] && return 0
+  [[ ",${labels}," == *",security,"* ]] && return 0
+  return 1
 }
 
 issue_linked_in_root_tasks() {
@@ -119,14 +131,18 @@ prepare_001_preflight_context() {
     if gh issue list --repo "$GH_REPO" --state open -L 40 --json number,title,labels,url,updatedAt >>"$ctx" 2>"$gh_list_err"; then
       rm -f "$gh_list_err"
       G001_GH_OK=1
-      local num untracked=0
-      while IFS= read -r num; do
+      local num labels untracked=0
+      while IFS=$'\t' read -r num labels; do
         [[ -z "${num:-}" ]] && continue
+        if issue_labels_skip_001 "$labels"; then
+          echo "SKIPPED_FOR_001 issue #${num} (${labels})" >>"$ctx"
+          continue
+        fi
         if ! issue_linked_in_root_tasks "$num"; then
           untracked=$((untracked + 1))
           echo "UNTRACKED_IN_TASKS issue #$num" >>"$ctx"
         fi
-      done < <(gh issue list --repo "$GH_REPO" --state open -L 40 --json number -q '.[].number' 2>/dev/null || true)
+      done < <(gh issue list --repo "$GH_REPO" --state open -L 40 --json number,labels -q '.[] | "\(.number)\t\([.labels[].name] | join(","))"' 2>/dev/null || true)
       G001_UNTRACKED_ISSUES=$untracked
     else
       {
@@ -147,14 +163,18 @@ prepare_001_preflight_context() {
         rm -f "$gh_api_err"
         G001_GH_OK=1
         G001_GH_AUTH_FAILED=0
-        local num2 untracked2=0
-        while IFS= read -r num2; do
+        local num2 labels2 untracked2=0
+        while IFS=$'\t' read -r num2 labels2; do
           [[ -z "${num2:-}" ]] && continue
+          if issue_labels_skip_001 "$labels2"; then
+            echo "SKIPPED_FOR_001 issue #${num2} (${labels2})" >>"$ctx"
+            continue
+          fi
           if ! issue_linked_in_root_tasks "$num2"; then
             untracked2=$((untracked2 + 1))
             echo "UNTRACKED_IN_TASKS issue #$num2" >>"$ctx"
           fi
-        done < <(gh api "repos/${GH_REPO}/issues?state=open&per_page=40" --jq '.[] | select(.pull_request == null) | .number' 2>/dev/null || true)
+        done < <(gh api "repos/${GH_REPO}/issues?state=open&per_page=40" --jq '.[] | select(.pull_request == null) | "\(.number)\t\([.labels[].name] | join(","))"' 2>/dev/null || true)
         G001_UNTRACKED_ISSUES=$untracked2
       else
         {
@@ -306,7 +326,11 @@ changed_paths_vs_head() {
 is_idle_noise_path() {
   case "$1" in
     autoagents/001-gh-reviewer/time-of-last-review.txt) return 0 ;;
+    autoagents/016-security-police/time-of-last-review.txt) return 0 ;;
+    autoagents/016-security-police/last-run.json) return 0 ;;
+    autoagents/016-security-police/seen-fingerprints.txt) return 0 ;;
     autoagents/var/loop/*) return 0 ;;
+    var/loop/*) return 0 ;;
     package.json|package-lock.json) return 0 ;;
     *) return 1 ;;
   esac
@@ -331,7 +355,11 @@ is_watermark_only_worktree() {
     had=1
     case "$f" in
       autoagents/001-gh-reviewer/time-of-last-review.txt) ;;
+      autoagents/016-security-police/time-of-last-review.txt) ;;
+      autoagents/016-security-police/last-run.json) ;;
+      autoagents/016-security-police/seen-fingerprints.txt) ;;
       autoagents/var/loop/*) ;;
+      var/loop/*) ;;
       *) return 1 ;;
     esac
   done < <(changed_paths_vs_head)
@@ -578,9 +606,78 @@ step_committer() {
     "Check uncommitted changes on ${GIT_BRANCH}. If the only diffs are 001 stamp and/or package.json with no product/CHANGELOG/task work: restore package.json and stop (no commit). Otherwise update CHANGELOG.md and root package.json per .cursor/rules/commit-changelog-version.mdc; commit and push origin ${GIT_BRANCH}. Merge to master only per .cursor/rules/git-agent-branch-workflow.mdc. Do your job."
 }
 
+prepare_016_preflight_context() {
+  local ctx="$1"
+  G016_OK=0
+  G016_GH_OK=0
+  G016_WEEKLY_DUE=0
+  G016_SKIP_OPEN=0
+  G016_OPEN_COUNT=0
+  G016_DAYS_SINCE_LAST_REVIEW=999
+  if [[ ! -f "$SECURITY_POLICE_PREFLIGHT" ]]; then
+    echo "G016 preflight script missing: $SECURITY_POLICE_PREFLIGHT" >"$ctx"
+    return 0
+  fi
+  SECURITY_POLICE_PREFLIGHT_READONLY=1 SERRA_REPO_ROOT="$REPO_ROOT" AGENT_GH_REPO="$GH_REPO" \
+    bash "$SECURITY_POLICE_PREFLIGHT" "$ctx" || true
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    case "$line" in
+      G016_OK=*) G016_OK="${line#G016_OK=}" ;;
+      G016_GH_OK=*) G016_GH_OK="${line#G016_GH_OK=}" ;;
+      G016_WEEKLY_DUE=*) G016_WEEKLY_DUE="${line#G016_WEEKLY_DUE=}" ;;
+      G016_SKIP_OPEN=*) G016_SKIP_OPEN="${line#G016_SKIP_OPEN=}" ;;
+      G016_OPEN_COUNT=*) G016_OPEN_COUNT="${line#G016_OPEN_COUNT=}" ;;
+      G016_DAYS_SINCE_LAST_REVIEW=*) G016_DAYS_SINCE_LAST_REVIEW="${line#G016_DAYS_SINCE_LAST_REVIEW=}" ;;
+    esac
+  done < <(grep -E '^G016_' "$ctx" 2>/dev/null || true)
+}
+
+should_run_016_cursor_agent() {
+  if [[ "${G016_SKIP_OPEN:-0}" == "1" ]]; then
+    return 1
+  fi
+  [[ "${AGENT_SECURITY_POLICE_ALWAYS:-0}" == "1" ]] && return 0
+  [[ "${AGENT_016_SKIP_PREFLIGHT:-0}" == "1" ]] && return 0
+  [[ "${G016_OK:-0}" != "1" ]] && return 1
+  [[ "${G016_WEEKLY_DUE:-0}" != "1" ]] && return 1
+  return 0
+}
+
+step_security_police() {
+  echo "-----> security police (016) <----"
+  mkdir -p "$AGENT_LOOP_TMP" "${SCRIPTDIR}/016-security-police"
+  local ctx="${AGENT_LOOP_TMP}/016-latest-context.txt"
+  prepare_016_preflight_context "$ctx"
+  echo "----- 016 preflight digest: $ctx (due=${G016_WEEKLY_DUE:-0} skip_open=${G016_SKIP_OPEN:-0} open=${G016_OPEN_COUNT:-0})"
+  if [[ "${G016_SKIP_OPEN:-0}" == "1" ]]; then
+    echo "----- security police (016) (skip: AGENT_016_SKIP_IF_OPEN=1 and open security-police issues)"
+    return 0
+  fi
+  if should_run_016_cursor_agent; then
+    if ! have_cursor_agent; then
+      echo "----- security police (016) (skip: cursor-agent not on PATH)" >&2
+      return 0
+    fi
+    local msg
+    msg="Run 016: Read the preflight digest first (absolute path): $ctx
+Then follow 016-security-police.md. Report-only: find 0-2 NEW high-confidence Laravel/React security defects. Do not edit product code. Do not create FEAT/NEW. Public issues stay vague, no secrets, no PoC. Every new issue must have labels security, security-police, and waiting for human validation. Dedupe fingerprints against open+closed issues and seen-fingerprints.txt. Do not re-file payments-checkout-demo-skip or uploads-personalized-solution-public. Open security-police issues are not a reason to skip the hunt. Stamp autoagents/016-security-police/time-of-last-review.txt and write last-run.json. Do your job."
+    run_agent "security police (016)" \
+      "true" \
+      "016-security-police.md" \
+      "$msg"
+    if [[ -x "$SECURITY_POLICE_NOTIFY" ]]; then
+      bash "$SECURITY_POLICE_NOTIFY" || echo "----- 016 notify failed (non-fatal)" >&2
+    fi
+  else
+    echo "----- security police (016) (skip: weekly not due; days=${G016_DAYS_SINCE_LAST_REVIEW:-?})"
+    echo "----- Override: AGENT_SECURITY_POLICE_ALWAYS=1 or AGENT_016_SKIP_PREFLIGHT=1"
+  fi
+}
+
 run_full_cycle() {
   echo "$(date)"
   step_log_reviewer
+  step_security_police
   local i=0
   local has_feat
   while (( i < 5 )); do
@@ -613,6 +710,7 @@ Usage: $(basename "$0") [--dashboard] [COMMAND]
 
   Single run:
     log, 001        Log / GitHub reviewer
+    security-police, security, 016  Weekly security police (report-only)
     feat, feature   Feature coder (FEAT-*.md)
     coder           Coder (NEW-*.md / WIP-*.md)
     handoff, 012    WIP → UNTESTED handoff
@@ -641,6 +739,7 @@ if [[ -n "${1:-}" ]]; then
   case "$1" in
     help | -h | --help) usage; exit 0 ;;
     log | log-reviewer | 001) step_log_reviewer ;;
+    security-police | security | 016) step_security_police ;;
     feat | feature) step_feat ;;
     coder) step_coder ;;
     handoff | 012 | feature-handoff) step_feature_coder_handoff ;;

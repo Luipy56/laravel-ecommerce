@@ -8,6 +8,7 @@ Markdown prompts and orchestration for **`cursor-agent`**. Paths are relative to
 ./autoagents/autoagents-loop.sh                    # full cycle every 5 minutes
 ./autoagents/autoagents-loop.sh --dashboard        # loop + LAN task dashboard (port 8765)
 ./autoagents/autoagents-loop.sh log                # 001 GitHub / log reviewer
+./autoagents/autoagents-loop.sh security-police    # 016 report-only security police
 ./autoagents/autoagents-loop.sh feat               # feature coder (FEAT-*.md)
 ./autoagents/autoagents-loop.sh coder              # main coder (NEW / WIP)
 ./autoagents/autoagents-loop.sh handoff            # 012 WIP → UNTESTED
@@ -42,6 +43,7 @@ Configure in **`autoagents/.env`** (copy from **`.env.example`**):
 | Step | File | Role |
 |------|------|------|
 | 001 | `001-gh-reviewer.md` | GitHub → FEAT; logs → NEW |
+| 016 | `016-security-police.md` | Weekly Laravel/React security report (no auto-fix) |
 | 010 | `010-feature-coder.md` | Implement FEAT queue |
 | 002 | `002-coder/CODER.md` | Implement NEW / WIP |
 | 012 | `012-feature-coder-handoff.md` | WIP handoff check |

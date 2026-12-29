@@ -30,7 +30,13 @@ DEPLOY.md
 /autoissue/drafts/*
 !/autoissue/drafts/.gitkeep
 
+# Stray loop digest if AGENT_LOOP_TMP pointed at repo-root var/ (must not trigger committer)
+/var/loop/
+
 # 001 idle reviewer watermark — local memory only (must not push / trigger Stage CI)
 /autoagents/001-gh-reviewer/time-of-last-review.txt
+/autoagents/016-security-police/time-of-last-review.txt
+/autoagents/016-security-police/last-run.json
+/autoagents/016-security-police/seen-fingerprints.txt
 
 static-site/www/plugins/securimage-master/database/*.sq3

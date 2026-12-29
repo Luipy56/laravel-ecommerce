@@ -41,6 +41,7 @@ Full ops detail: **`docs/DEPLOY.md`**. Deploy toggles: `STAGE_DEPLOY_ENABLED`, `
 | Step | Agent | Typical inputs | Writes |
 |------|-------|----------------|--------|
 | **001** | GitHub / log reviewer | Issues, `laravel.log`, Docker logs | **`autoagents/tasks/`** FEAT / NEW; **`001-gh-reviewer/time-of-last-review.txt`** |
+| **016** | Security police (report-only) | Weekly Laravel/React hot-path review | GitHub issues `security` + `security-police`; stamp + notify mail/Discord. **001 does not open FEAT** for those labels during the trial. |
 | **010** | Feature coder | **FEAT** → **WIP** | `app/`, `resources/js/`, tests |
 | **002** | Main coder | **NEW** / **WIP** | Same |
 | **012** | Feature handoff | **WIP** ready? | Rename → **UNTESTED** |
@@ -75,6 +76,7 @@ See **`autoagents/TASKS-README.md`**.
 ```bash
 ./autoagents/autoagents-loop.sh              # full cycle every 5 min
 ./autoagents/autoagents-loop.sh log          # 001
+./autoagents/autoagents-loop.sh security-police  # 016 report-only
 ./autoagents/autoagents-loop.sh feat         # 010
 ./autoagents/autoagents-loop.sh coder        # 002
 ./autoagents/autoagents-loop.sh handoff      # 012
@@ -110,6 +112,8 @@ Labels: **`agent:planned`**, **`agent:wip`**, **`agent:untested`**, **`agent:tes
 |------|------|--------------|
 | **001** / issue_checker | FEAT created for **#NN** | Comment + **`agent:planned`** |
 | **001** / issue_checker | Issue has **`waiting for human validation`** | **Skip** (admin chose human triage) |
+| **001** / issue_checker | Issue has **`security`** or **`security-police`** | **Skip** (016 report-only trial; no auto-fix) |
+| **016** | Weekly, campaign, or manual `security-police` | Public issue (vague) + mail + Discord `#project-serra`. Labels: `security`, `security-police`, **`waiting for human validation`**. Dedupe by fingerprint. Open `security-police` issues do not block a new hunt. |
 | **010 / 002** | **feat/new → wip** | Comment; **`agent:wip`** |
 | **012** | **wip → untested** | **`agent:untested`** |
 | **020** | **untested → testing** | **`agent:testing`** |

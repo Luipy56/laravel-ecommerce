@@ -46,9 +46,24 @@ export default function AdminLoginPage() {
     await doLogin(parsed.data.username, parsed.data.password);
   };
 
-  const handleAutoLogin = (e) => {
+  const handleAutoLogin = async (e) => {
     e.preventDefault();
-    doLogin('admin', 'admin');
+    setError('');
+    setFieldErrors({});
+    setLoading(true);
+    try {
+      const { data } = await api.post('admin/dev-auto-login');
+      if (data.success) navigate('/admin');
+      else {
+        setError(data.message || t('admin.login.error'));
+        scrollWindowToTopOnFormError();
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || t('admin.login.error'));
+      scrollWindowToTopOnFormError();
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

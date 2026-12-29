@@ -72,12 +72,13 @@ return [
     | Admin login: dev auto-login button (SPA /admin/login)
     |--------------------------------------------------------------------------
     |
-    | When true, the admin login page shows a one-click "Auto login" button.
-    | Set ADMINAUTOLOGIN=true in .env for local/staging only.
+    | When true, the admin login page may show a one-click helper.
+    | Honoured only when APP_ENV=local. Staging and production ignore ADMINAUTOLOGIN.
     |
     */
 
-    'admin_auto_login' => filter_var(env('ADMINAUTOLOGIN', false), FILTER_VALIDATE_BOOLEAN),
+    'admin_auto_login' => filter_var(env('ADMINAUTOLOGIN', false), FILTER_VALIDATE_BOOLEAN)
+        && env('APP_ENV', 'production') === 'local',
 
     /*
     |--------------------------------------------------------------------------

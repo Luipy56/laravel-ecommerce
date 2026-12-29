@@ -27,6 +27,10 @@ function lineKeyColors(line) {
   return [];
 }
 
+function cartLineIncluded(line) {
+  return line.is_included !== false;
+}
+
 function lineCanChooseKeysAllSame(line) {
   return !!line.pack?.contains_keys;
 }
@@ -457,6 +461,7 @@ export default function CartPage() {
   );
   const showKeysAllSameColumn = cart.lines?.some((line) => lineCanChooseKeysAllSame(line));
   const showDoorHandColumn = cart.lines?.some((line) => lineRequiresDoorHand(line));
+  const hasIncludedLines = cart.lines?.some((line) => cartLineIncluded(line));
 
   useEffect(() => {
     if (loading || !cart.lines?.length) return;
@@ -669,10 +674,19 @@ export default function CartPage() {
                 </span>
               </p>
             </div>
-            <div className="flex justify-center gap-2 sm:items-end sm:justify-end">
-              <Link to="/checkout" className="btn btn-brand-gradient">
-                {t('shop.checkout')}
-              </Link>
+            <div className="flex flex-col items-center gap-2 sm:items-end sm:justify-end">
+              {hasIncludedLines ? (
+                <Link to="/checkout" className="btn btn-brand-gradient">
+                  {t('shop.checkout')}
+                </Link>
+              ) : (
+                <>
+                  <p className="m-0 text-sm text-base-content/70">{t('shop.cart.none_included')}</p>
+                  <button type="button" className="btn btn-brand-gradient" disabled>
+                    {t('shop.checkout')}
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

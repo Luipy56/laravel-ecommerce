@@ -1,5 +1,5 @@
 /**
- * Admin login page flags from Laravel (ADMINAUTOLOGIN env → config app.admin_auto_login).
+ * Admin login page flags from Laravel. The helper is local-only (APP_ENV=local).
  */
 function resolveAdminAutoLoginEnabled() {
   if (typeof window !== 'undefined' && typeof window.__LARAVEL_ADMIN_AUTO_LOGIN__ === 'boolean') {

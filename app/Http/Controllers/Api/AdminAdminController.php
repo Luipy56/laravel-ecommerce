@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Support\AdminLoginGuard;
 use App\Support\CaseInsensitiveLike;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Admin CRUD for admin users (list, create, show, update, soft delete).
@@ -58,6 +61,7 @@ class AdminAdminController extends Controller
             'is_active' => ['boolean'],
         ]);
         $validated['is_active'] = $validated['is_active'] ?? true;
+        $this->rejectDefaultPassword($validated['password'] ?? null);
 
         $admin = Admin::create($validated);
 
@@ -95,13 +99,19 @@ class AdminAdminController extends Controller
             $rules['password'] = ['string', 'max:255', Password::defaults()];
         }
         $validated = $request->validate($rules);
+        $this->rejectDefaultPassword($validated['password'] ?? null);
 
+        $wasActive = (bool) $admin->is_active;
         $admin->username = $validated['username'];
         $admin->is_active = $validated['is_active'] ?? $admin->is_active;
         if (! empty($validated['password'])) {
             $admin->password = $validated['password'];
         }
         $admin->save();
+
+        if ($wasActive && ! $admin->is_active) {
+            $this->dropCurrentSessionIfDeactivated($request, $admin);
+        }
 
         return response()->json([
             'success' => true,
@@ -113,10 +123,38 @@ class AdminAdminController extends Controller
         ]);
     }
 
-    public function destroy(Admin $admin): JsonResponse
+    public function destroy(Request $request, Admin $admin): JsonResponse
     {
         $admin->update(['is_active' => false]);
+        $this->dropCurrentSessionIfDeactivated($request, $admin);
 
         return response()->json(['success' => true]);
+    }
+
+    /**
+     * If the operator deactivated their own account, drop this session immediately.
+     * Other sessions for that account are rejected on the next request by EnsureAdminIsActive.
+     */
+    private function dropCurrentSessionIfDeactivated(Request $request, Admin $admin): void
+    {
+        $current = Auth::guard('admin')->user();
+        if (! $current instanceof Admin || (int) $current->id !== (int) $admin->id) {
+            return;
+        }
+
+        Auth::guard('admin')->logout();
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+    }
+
+    private function rejectDefaultPassword(?string $password): void
+    {
+        if (AdminLoginGuard::shouldRejectPassword($password)) {
+            throw ValidationException::withMessages([
+                'password' => ['This password is not allowed.'],
+            ]);
+        }
     }
 }

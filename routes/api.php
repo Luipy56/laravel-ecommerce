@@ -174,7 +174,8 @@ Route::middleware(['auth.client_or_admin'])->group(function () {
 
 /* ------------------------ Admin ------------------------ */
 Route::post('admin/login', [AdminAuthController::class, 'login']);
-Route::middleware(['auth:admin'])->prefix('admin')->group(function () {
+Route::post('admin/dev-auto-login', [AdminAuthController::class, 'devAutoLogin']);
+Route::middleware(['auth:admin', \App\Http\Middleware\RejectDefaultAdminCredentials::class, \App\Http\Middleware\EnsureAdminIsActive::class])->prefix('admin')->group(function () {
     Route::get('changelog', [AdminAboutController::class, 'changelog']);
     Route::get('nav-alerts', [AdminNavAlertsController::class, 'show']);
     Route::post('logout', [AdminAuthController::class, 'logout']);

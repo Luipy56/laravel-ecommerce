@@ -69,10 +69,16 @@ class OrderLine extends Model
         return $this->pack?->name ?? '';
     }
 
+    /** Cart lines default to included; false means saved for later and not payable. */
+    public function isIncluded(): bool
+    {
+        return (bool) ($this->is_included ?? true);
+    }
+
     /** Line total (quantity * unit_price - offer + extra keys). Installation is on the order, not the line. */
     public function getLineTotalAttribute(): float
     {
-        if (isset($this->attributes['is_included']) && ! $this->is_included) {
+        if (! $this->isIncluded()) {
             return 0;
         }
         $sub = (float) $this->unit_price * (int) $this->quantity;

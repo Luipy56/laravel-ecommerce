@@ -29,7 +29,8 @@
         $deliveryYear = $deliveryDate ? $deliveryDate->format('Y') : now()->format('Y');
         $deliveryNumber = sprintf('ALB-%s-%06d', $deliveryYear, (int) $order->id);
 
-        $totalUnits = (int) $order->lines->sum(fn ($l) => (int) $l->quantity);
+        $deliveryLines = $order->payableLines();
+        $totalUnits = (int) $deliveryLines->sum(fn ($l) => (int) $l->quantity);
     @endphp
     <style>
         :root {
@@ -291,7 +292,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($order->lines as $line)
+                @foreach($deliveryLines as $line)
                     @php
                         $doorHandLabel = \App\Support\DoorHand::lineDisplaySummary($line);
                     @endphp

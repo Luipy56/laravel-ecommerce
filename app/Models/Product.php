@@ -49,6 +49,11 @@ class Product extends Model
         'discount_percent',
     ];
 
+    /** Cost price is admin-only; never serialize it on Eloquent JSON dumps. */
+    protected $hidden = [
+        'purchase_price',
+    ];
+
     protected static function booted(): void
     {
         static::saved(function (Product $product): void {

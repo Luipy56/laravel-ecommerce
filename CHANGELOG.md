@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.2.77] - 2026-12-29
+
+### Fixed
+- **Payment confirmation (#64):** Stripe and Revolut checkout confirm now return a customer-safe order stub (`id`, `status`, `kind`) with `has_payment`. Nested catalog rows are omitted. Product JSON hides internal `purchase_price`; admin product APIs still expose it.
+
+## [0.2.76] - 2026-12-29
+
+### Fixed
+- **Checkout cart inclusion (#63):** Unchecked cart lines are no longer copied onto the paid order, invoice, or delivery note. They stay on the customer cart. Checkout is refused when no line is included. Session cart merge keeps the include flag.
+
+## [0.2.75] - 2026-12-29
+
+### Fixed
+- **Inactive admin access (#62):** Deactivating an admin now ends that account’s existing session. Later admin API calls and shared report routes return 401, and a new login is refused until the account is active again.
+
+## [0.2.74] - 2026-12-29
+
+### Fixed
+- **Admin login (#61):** Staging and production no longer show the one-click admin helper, even if `ADMINAUTOLOGIN` is set. The SPA no longer ships default operator credentials. Login and existing admin sessions are rejected when the account still uses the published default password. Local-only helper remains available when `APP_ENV=local`. Operators can set a unique password with `php artisan admin:set-password`.
+
 ## [0.2.73] - 2026-12-29
 
 ### Fixed

@@ -23,12 +23,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\SetApiLocaleFromAcceptLanguage::class);
         $middleware->web(append: [
             \App\Http\Middleware\EnsureClientIsActive::class,
+            \App\Http\Middleware\RejectDefaultAdminCredentials::class,
+            \App\Http\Middleware\EnsureAdminIsActive::class,
         ]);
         $middleware->validateCsrfTokens(except: [
             'api/*',
         ]);
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
+            'admin.active' => \App\Http\Middleware\EnsureAdminIsActive::class,
             'client.verified' => \App\Http\Middleware\EnsureClientEmailVerified::class,
             'client.active' => \App\Http\Middleware\EnsureClientIsActive::class,
             'auth.client_or_admin' => \App\Http\Middleware\AuthenticateClientOrAdmin::class,

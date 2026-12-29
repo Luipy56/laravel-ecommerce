@@ -5,16 +5,18 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Services\Payments\Stripe\StripeCheckoutSessionCompleter;
+use App\Services\Payments\Stripe\StripeCheckoutSessionRetriever;
 use App\Services\Payments\Stripe\StripeCredentials;
+use App\Support\CheckoutConfirmOrderPayload;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Stripe\Exception\ApiErrorException;
-use Stripe\StripeClient;
 
 class StripeCheckoutConfirmController extends Controller
 {
     public function __construct(
         private readonly StripeCheckoutSessionCompleter $stripeCheckoutSessionCompleter,
+        private readonly StripeCheckoutSessionRetriever $stripeCheckoutSessionRetriever,
     ) {}
 
     public function store(Request $request): JsonResponse
@@ -30,12 +32,8 @@ class StripeCheckoutConfirmController extends Controller
             'session_id' => ['required', 'string', 'max:255'],
         ]);
 
-        /** @var string $secret */
-        $secret = config('services.stripe.secret');
-        $stripe = new StripeClient($secret);
-
         try {
-            $session = $stripe->checkout->sessions->retrieve($validated['session_id'], []);
+            $session = $this->stripeCheckoutSessionRetriever->retrieve($validated['session_id']);
         } catch (ApiErrorException) {
             return response()->json([
                 'success' => false,
@@ -72,14 +70,14 @@ class StripeCheckoutConfirmController extends Controller
             ], 422);
         }
 
-        $order = $completed->order()->with(['lines.product', 'lines.pack', 'addresses', 'payments'])->first();
+        $order = $completed->order()->first();
 
         return response()->json([
             'success' => true,
             'data' => [
                 'payment_status' => $session->payment_status ?? null,
                 'has_payment' => $order?->hasSuccessfulPayment() ?? false,
-                'order' => $order,
+                'order' => CheckoutConfirmOrderPayload::from($order),
             ],
         ]);
     }

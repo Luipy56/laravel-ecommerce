@@ -6,6 +6,7 @@ use App\Support\InstallationAutoPricing;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class Order extends Model
 {
@@ -120,6 +121,60 @@ class Order extends Model
     public function isCart(): bool
     {
         return $this->kind === self::KIND_CART;
+    }
+
+    /**
+     * Lines that count toward the payable total (cart “include in order”).
+     *
+     * @return Collection<int, OrderLine>
+     */
+    public function payableLines(): Collection
+    {
+        $lines = $this->relationLoaded('lines') ? $this->lines : $this->lines()->get();
+
+        return $lines->filter(fn (OrderLine $line) => $line->isIncluded())->values();
+    }
+
+    public function hasPayableLines(): bool
+    {
+        return $this->payableLines()->isNotEmpty();
+    }
+
+    /**
+     * After a cart becomes an order, keep unchecked lines on a client cart
+     * so they are not listed or fulfilled with the paid order.
+     */
+    public function detachExcludedLinesToClientCart(): void
+    {
+        if ($this->kind !== self::KIND_ORDER || $this->client_id === null) {
+            return;
+        }
+
+        $excluded = $this->lines()->get()->filter(fn (OrderLine $line) => ! $line->isIncluded());
+        if ($excluded->isEmpty()) {
+            return;
+        }
+
+        $cart = self::query()
+            ->where('client_id', $this->client_id)
+            ->where('kind', self::KIND_CART)
+            ->where('id', '!=', $this->id)
+            ->orderBy('id')
+            ->first();
+
+        if (! $cart) {
+            $cart = self::query()->create([
+                'client_id' => $this->client_id,
+                'kind' => self::KIND_CART,
+                'status' => null,
+            ]);
+        }
+
+        foreach ($excluded as $line) {
+            $line->update(['order_id' => $cart->id]);
+        }
+
+        $this->unsetRelation('lines');
     }
 
     /** Sum of line totals (products/packs only; no order-level installation). */

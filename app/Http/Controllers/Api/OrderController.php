@@ -29,12 +29,13 @@ class OrderController extends Controller
         $client = $request->user();
         $cart = Order::where('client_id', $client->id)->where('kind', Order::KIND_CART)
             ->with(['lines.product', 'lines.pack.items.product'])
+            ->orderBy('id')
             ->first();
-        if (! $cart || $cart->lines->isEmpty()) {
-            return response()->json(['success' => false, 'message' => 'Cart is empty.'], 422);
+        if (! $cart || ! $cart->hasPayableLines()) {
+            return response()->json(['success' => false, 'message' => __('shop.cart.empty')], 422);
         }
 
-        foreach ($cart->lines as $line) {
+        foreach ($cart->payableLines() as $line) {
             if (DoorHand::lineMissingRequiredHand($line)) {
                 return response()->json([
                     'success' => false,
@@ -188,6 +189,8 @@ class OrderController extends Controller
             }
 
             if (! $deferOrderKind) {
+                $cart->refresh();
+                $cart->detachExcludedLinesToClientCart();
                 KeyColorSnapshot::freezeOnOrderLines($cart->fresh(['lines.keyColor.translations']));
             }
         });
@@ -438,7 +441,7 @@ class OrderController extends Controller
         $anyPayMethod = $payMethods['card'] || $payMethods['paypal'] || $payMethods['revolut'];
 
         $order->loadMissing(['lines.pack.items.product']);
-        $lines = $order->lines->map(fn ($l) => [
+        $lines = $order->payableLines()->map(fn ($l) => [
             'id' => $l->id,
             'product_id' => $l->product_id,
             'pack_id' => $l->pack_id,

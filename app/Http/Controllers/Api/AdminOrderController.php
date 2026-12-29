@@ -86,7 +86,9 @@ class AdminOrderController extends Controller
                 'installation_status' => $o->installation_status,
                 'installation_price' => $o->installation_price !== null ? (float) $o->installation_price : null,
                 'total' => round($total, 2),
-                'lines_count' => $o->lines->count(),
+                'lines_count' => $o->kind === Order::KIND_ORDER
+                    ? $o->payableLines()->count()
+                    : $o->lines->count(),
                 'created_at' => $o->created_at?->toIso8601String(),
                 'updated_at' => $o->updated_at?->toIso8601String(),
             ];
@@ -117,7 +119,8 @@ class AdminOrderController extends Controller
             'payments',
         ]);
 
-        $lines = $order->lines->map(function (OrderLine $l) {
+        $sourceLines = $order->kind === Order::KIND_ORDER ? $order->payableLines() : $order->lines;
+        $lines = $sourceLines->map(function (OrderLine $l) {
             $imageUrl = null;
             if ($l->product && $l->product->relationLoaded('images') && $l->product->images->isNotEmpty()) {
                 $imageUrl = $l->product->images->first()->url;

@@ -7,6 +7,7 @@ use App\Models\Payment;
 use App\Services\Payments\Revolut\RevolutClient;
 use App\Services\Payments\Revolut\RevolutCredentials;
 use App\Services\Payments\Revolut\RevolutOrderCompleter;
+use App\Support\CheckoutConfirmOrderPayload;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Throwable;
@@ -88,14 +89,14 @@ class RevolutCheckoutConfirmController extends Controller
             ], 422);
         }
 
-        $order = $completed->order()->with(['lines.product', 'lines.pack', 'addresses', 'payments'])->first();
+        $order = $completed->order()->first();
 
         return response()->json([
             'success' => true,
             'data' => [
                 'revolut_state' => $revolutOrder['state'] ?? null,
                 'has_payment' => $order?->hasSuccessfulPayment() ?? false,
-                'order' => $order,
+                'order' => CheckoutConfirmOrderPayload::from($order),
             ],
         ]);
     }

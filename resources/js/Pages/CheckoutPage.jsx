@@ -15,6 +15,14 @@ import { openPayPalApprovalInNewTab } from '../payments/openPayPalApprovalInNewT
 import { trackBeginCheckout, trackAddShippingInfo, trackAddPaymentInfo } from '../analytics';
 
 
+function cartLineIncluded(line) {
+  return line.is_included !== false;
+}
+
+function payableCartLines(cart) {
+  return (cart?.lines || []).filter(cartLineIncluded);
+}
+
 const INITIAL_FORM = {
   payment_method: 'card',
   shipping_street: '',
@@ -302,7 +310,7 @@ export default function CheckoutPage() {
         payload.checkout_demo_skip_payment = true;
         delete payload.payment_method;
       }
-      const cartItems = (cart.lines || []).map((l) => ({
+      const cartItems = payableCartLines(cart).map((l) => ({
         product_id: l.product_id ?? l.product?.id,
         pack_id: l.pack_id ?? l.pack?.id,
         product_name: l.product?.name,
@@ -403,12 +411,13 @@ export default function CheckoutPage() {
   ]);
 
   useEffect(() => {
-    if (!cart.lines?.length) return;
+    const includedLines = payableCartLines(cart);
+    if (!includedLines.length) return;
     const ship = Number(cart.shipping_flat_eur ?? 9);
     const installFee =
       wantsInstallation && cart.installation_fee_eur != null ? Number(cart.installation_fee_eur) : 0;
     trackBeginCheckout(
-      cart.lines.map((l) => ({
+      includedLines.map((l) => ({
         product_id: l.product_id ?? l.product?.id,
         pack_id: l.pack_id ?? l.pack?.id,
         product_name: l.product?.name,
@@ -461,10 +470,10 @@ export default function CheckoutPage() {
     wantsInstallation && cart.installation_fee_eur != null ? Number(cart.installation_fee_eur) : 0;
   const grandTotalCheckout = Number(cart.total) + shipFlat + installationFeeAmount;
 
-  if (!cart.lines?.length && !activeCheckout) {
+  if (!payableCartLines(cart).length && !activeCheckout) {
     return (
       <div className="text-center py-8">
-        <p className="mb-4">{t('shop.cart.empty')}</p>
+        <p className="mb-4">{cart.lines?.length ? t('shop.cart.none_included') : t('shop.cart.empty')}</p>
         <Link to="/cart" className="btn btn-primary">{t('shop.cart')}</Link>
       </div>
     );

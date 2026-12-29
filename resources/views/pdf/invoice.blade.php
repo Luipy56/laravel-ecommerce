@@ -34,7 +34,8 @@
         // Stored prices are VAT-inclusive (Spanish B2C default). Compute base + VAT from total.
         $vatRate = (float) (config('mail.brand.vat_rate_percent') ?? 21);
         $vatRateLabel = rtrim(rtrim(number_format($vatRate, 2, ',', '.'), '0'), ',');
-        $linesSubtotal = (float) $order->lines->sum(fn ($l) => $l->line_total);
+        $invoiceLines = $order->payableLines();
+        $linesSubtotal = (float) $invoiceLines->sum(fn ($l) => $l->line_total);
         $shippingFee = $order->kind === \App\Models\Order::KIND_ORDER
             ? (float) ($order->shipping_price ?? \App\Models\ShopSetting::shippingFlatEur())
             : 0.0;
@@ -326,7 +327,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($order->lines as $line)
+                @foreach($invoiceLines as $line)
                     @php
                         $doorHandLabel = \App\Support\DoorHand::lineDisplaySummary($line);
                     @endphp

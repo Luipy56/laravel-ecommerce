@@ -32,6 +32,8 @@ class PaymentCompletionService
                     'order_date' => now(),
                     'status' => Order::STATUS_PENDING,
                 ]);
+                $order->refresh();
+                $order->detachExcludedLinesToClientCart();
                 KeyColorSnapshot::freezeOnOrderLines($order->fresh(['lines.keyColor.translations']));
             }
 

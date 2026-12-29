@@ -26,6 +26,10 @@ class PurchasedProductsController extends Controller
             ->where('orders.client_id', $clientId)
             ->where('orders.kind', Order::KIND_ORDER)
             ->where(function ($q) {
+                $q->where('order_lines.is_included', true)
+                    ->orWhereNull('order_lines.is_included');
+            })
+            ->where(function ($q) {
                 $q->whereNotNull('order_lines.product_id')
                     ->orWhereNotNull('order_lines.pack_id');
             });

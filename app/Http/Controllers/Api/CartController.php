@@ -685,6 +685,9 @@ class CartController extends Controller
                 if (array_key_exists('key_color_id', $item)) {
                     $updates['key_color_id'] = $item['key_color_id'];
                 }
+                if (array_key_exists('included', $item)) {
+                    $updates['is_included'] = (bool) $item['included'];
+                }
                 $existing->update($updates);
             } else {
                 $unitPrice = $productId ? $product?->effectivePrice() : $pack?->price;
@@ -696,6 +699,7 @@ class CartController extends Controller
                     'pack_id' => $packId,
                     'quantity' => $qty,
                     'unit_price' => $unitPrice,
+                    'is_included' => (bool) ($item['included'] ?? true),
                     'extra_keys_qty' => $extraKeysQty,
                     'extra_key_unit_price' => $extraKeyUnitPrice,
                     'keys_all_same' => $keysAllSame,
